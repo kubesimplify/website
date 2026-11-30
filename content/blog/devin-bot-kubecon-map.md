@@ -1,17 +1,17 @@
 ---
 title: "I Made a Devin Bot Build a Map of KubeCon NA 2026"
 seoTitle: "I Made a Devin Bot Build a Map of KubeCon NA 2026"
-seoDescription: "I gave a Devin Bot one outcome: own the KubeCon map. It went through 160 talks, wrote timestamped notes for each, and built a free, unofficial map grouped by theme."
-datePublished: 2026-11-25T00:00:00.000Z
+seoDescription: "I gave a Devin Bot one outcome: own the KubeCon map. It went through 435 recordings, wrote timestamped notes for each, and built a free, unofficial map grouped by theme."
+datePublished: 2026-11-30T00:00:00.000Z
 slug: devin-bot-kubecon-map
 author: saiyam-pathak
 tags: ["devin", "ai-agents", "kubecon", "cncf", "kubernetes"]
 cover: /img/blog/devin-bot-kubecon-map/cover.png
 ---
 
-KubeCon NA 2026 put more than 56 hours of talks on YouTube. Nobody has time to watch all of that, so I didn't. I gave the job to a Devin Bot.
+KubeCon NA 2026 put more than 400 recordings on YouTube. Nobody has time to watch all of that, so I didn't. I gave the job to a Devin Bot.
 
-By the end of the day it had gone through 160 talks, written five timestamped moments for each one, and built a website that groups them by theme. Every moment links straight to that point in the recording.
+By the end of the first day it had gone through 160 talks, written five timestamped moments for each one, and built a website that groups them by theme. Three days later it had mapped 435 recordings. Every moment links straight to that point in the recording.
 
 The map is free and unofficial: [saiyam1814.github.io/kubecon-na-2026](https://saiyam1814.github.io/kubecon-na-2026/). If you prefer video, I walk through the whole thing [on YouTube](https://youtu.be/Th2ntxwM2WI).
 
@@ -56,10 +56,6 @@ The interesting part is what happened next, without me.
 
 ![The bot explains that YouTube still blocks captions on its machines, that asking for my YouTube sign-in could get my account flagged, and that transcribing the audio itself works at about 2 minutes per talk.](/img/blog/devin-bot-kubecon-map/02-youtube-blocked.jpg)
 
-**It caught a wrong video.** One recording titled "Life After Strimzi 1.0.0" actually has the audio of a Falco talk. Writing Falco notes under a Strimzi title would be wrong, so it held that one back and told me in its pull request.
-
-![A merged pull request for main sessions 91 to 100. Its description says talk 96, Life After Strimzi 1.0.0, is left out because the downloaded audio is the Falco maintainer session.](/img/blog/devin-bot-kubecon-map/04-strimzi.jpg)
-
 **It stopped when asked.** After the first 62 talks it paused for a credit check, as its instructions said, and carried on once I said yes.
 
 **It fixed its own merge conflicts.** When two of its pull requests clashed after I merged others, it resolved them before I got to it.
@@ -76,19 +72,22 @@ That was the biggest lesson. The bot is fast, but the rules you write at the sta
 
 ## What it built
 
-- 160 talks mapped, with 800 timestamped moments
+- 435 recordings mapped, with 2,175 timestamped moments
 - 11 themes on an island map, where bigger islands mean more talks
 - a page per talk with a summary, five key moments and the projects mentioned
-- the most mentioned projects: Kubernetes in 123 talks, then OpenTelemetry, Prometheus and Helm
+- four topic guides, and a short route for each role (platform engineer, SRE, AI infrastructure) that takes under 30 minutes
+- a technology atlas with 1,103 projects, tools and technologies
+- filters for track, theme, technology, demo, length, level and session type
+- the most mentioned projects: Kubernetes in 357 talks, then MCP (Model Context Protocol) in 69, OpenTelemetry in 65 and Helm in 61
 - a static site with no tracking that works on phones
 
-The home page has the counts, a search box, and a filter for every track and theme.
+The home page starts with the counts and a short route for each role. Below that are the topic guides, a search box and the filters.
 
-![The home page of the KubeCon NA 2026 Map: 160 talks, 16 tracks and 11 themes, a search box, and filter chips for each track and theme.](/img/blog/devin-bot-kubecon-map/05-home.jpg)
+![The home page of the KubeCon NA 2026 Map: 435 talks, 27 tracks and 11 themes, then short routes for a platform engineer, an SRE and AI infrastructure, each four stops long.](/img/blog/devin-bot-kubecon-map/05-home.jpg)
 
-Below that is the map itself. Each island is a theme, each dot is a talk, and the dot's color is its track. AI agents and automation is the biggest island, with 40 talks.
+Below that is the map itself. Each island is a theme, each dot is a talk, and the dot's color is its track. AI agents and automation is the biggest island, with 64 talks.
 
-![The island map. Six of the 11 theme islands, each sized by its number of talks: AI agents and automation is the largest with 40 talks, and Data, storage and state is one of the smallest with 6.](/img/blog/devin-bot-kubecon-map/06-island-map.jpg)
+![The top row of the island map, 435 dots across 11 islands. AI agents and automation is the largest island with 64 talks, next to Accelerators and workload scheduling with 49 and AI inference and serving with 37.](/img/blog/devin-bot-kubecon-map/06-island-map.jpg)
 
 Hover over a dot to preview the talk, click it to open the talk page. This is the part that saves time: a short summary, a line on who should watch it, and five moments that open the recording at that exact second.
 
@@ -98,11 +97,13 @@ It works on a phone too.
 
 ![The map on a phone: the home page, the island map and the key points of a talk.](/img/blog/devin-bot-kubecon-map/08-phones.jpg)
 
-It is still growing. CNCF has uploaded 280 more recordings since then, and the bot is mapping them now, along with a technology atlas, better filters and guided paths per topic.
+Most of this came after the first day. CNCF uploaded 280 more recordings, and I let the bot keep going. YouTube still blocked its machines, so for the later batches it pulled the captions through Apify. It opened 73 pull requests in all, and once its tests were solid I let it merge its own.
 
 ## What it cost
 
 The first 160 talks and the website came out of the quota already in my Devin Max plan, with $0 extra.
+
+Later I raised its on-demand cap to $1,000. Once the plan's quota ran out, the other 275 recordings and the new features used $134.90 of on-demand credit. That number is Devin only, without the Apify caption pulls.
 
 ## Before you try this yourself
 
