@@ -80,5 +80,3 @@ It works on a phone too.
 ![The map on a phone: the home page, the island map and the key points of a talk.](/img/blog/devin-bot-kubecon-map/08-phones.jpg)
 
 The map is unofficial and not affiliated with CNCF or the Linux Foundation. Talks and recordings belong to their speakers and CNCF.
-
-*Disclosure: I'm part of the Devin ambassador program.*
