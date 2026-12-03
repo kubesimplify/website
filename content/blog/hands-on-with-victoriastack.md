@@ -85,7 +85,7 @@ docker compose \
  Container deployment-traffic-1 Started 
 ```
 
-The above commands pull the images and start the stack.
+The above commands pull the images and start the stack. If you ran this demo before, run `make otel-single-down` first, so that you start from a clean stack and your output looks like ours.
 
 > **Warning:** This Compose setup is a demo for your own machine. It publishes its ports on every network interface, and neither the databases nor the entry point ask for a password. So run it only on a laptop or a test machine that cannot be reached from the internet. This is not the way to run VictoriaStack in production. For that, start with the [deployment](https://docs.victoriametrics.com/victoriastack/deployment/) and [access control](https://docs.victoriametrics.com/victoriastack/access-control/) docs.
 
@@ -155,7 +155,7 @@ There is one rule for each database. A rule matches the start of a request path,
 
 There are no users or passwords in this file. In a real setup, vmauth is where you add them, and the [access control page](https://docs.victoriametrics.com/victoriastack/access-control/) shows how.
 
-To keep the commands short, let's save three small helpers in a file called `helpers.sh`:
+To keep the commands short, let's use three small helpers. In the `VictoriaStack` folder, create a file called `helpers.sh` and copy this into it:
 
 ```sh
 # Three small helpers. Each one goes through the same entry point: vmauth on port 8427.
@@ -265,6 +265,8 @@ $ tq '_time:5m name:* | stats by (name) count() as spans'
 {"name":"POST quote","spans":"125"}
 ```
 
+Your counts will be different. `flagSync` comes from `flagd`, which sends one span when it starts, so it drops out of this count after five minutes. If `flagd` starts before the Collector is ready, that span is lost, and `flagd` is missing from the services list too. The rest of the post works the same.
+
 ## Step 5: Break something and find the cause
 
 Now let's create an incident. `shipping` needs the `quote` service for every request, so let's stop it:
@@ -321,6 +323,8 @@ $ tq '_time:5m status_code:2 | stats by (name, status_message) count() as spans'
 ```
 
 There are two kinds of failed spans. `POST /get-quote` is the request that `shipping` received, and it ended with "Internal Server Error". `POST quote` is the call that `shipping` made to `quote`, and its message has the real reason: "failed to lookup address information: Name or service not known". `shipping` cannot find `quote` on the network.
+
+Depending on the timing, you may also see a third line, a `POST quote` span or two with "Connection refused". Those calls came in while `quote` was shutting down: its name could still be found, but nothing answered on its port anymore.
 
 Now let's look at one of these traces in the VictoriaTraces interface:
 
@@ -518,7 +522,7 @@ Set kubectl context to "kind-victoriastack"
 ...
 ```
 
-On Kubernetes, the [VictoriaMetrics operator](https://docs.victoriametrics.com/operator/) runs the databases, and the `victoria-metrics-k8s-stack` Helm chart installs the operator and everything else. By default, the chart installs only the metrics part. Logs, traces, and vmauth are off. So we turn them on in a file called `values.yaml`:
+On Kubernetes, the [VictoriaMetrics operator](https://docs.victoriametrics.com/operator/) runs the databases, and the `victoria-metrics-k8s-stack` Helm chart installs the operator and everything else. By default, the chart installs only the metrics part. Logs, traces, and vmauth are off, so we turn them on in a values file. In the same folder as `helpers.sh`, create a file called `values.yaml` and copy this into it. The `helm install` command below reads it:
 
 ```yaml
 # victoria-metrics-k8s-stack values for the post.
