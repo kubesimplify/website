@@ -420,7 +420,7 @@ You can also do it by hand. Open `http://localhost:8427/metrics/select/vmui/`, p
 
 The red line is status 200, and the blue line is status 500. When `quote` stops, the red line drops to zero, and the blue line takes its place. When `quote` is back, they switch again.
 
-The alert cleared almost six minutes after we started `quote` again. When you are done, stop the stack and delete its data:
+The alert cleared about six minutes after we started `quote` again. When you are done, stop the stack and delete its data:
 
 ```console
 $ make otel-single-down
