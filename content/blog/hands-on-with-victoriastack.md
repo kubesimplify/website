@@ -2,7 +2,7 @@
 title: "Hands-on with VictoriaStack on Docker Compose and Kubernetes"
 seoTitle: "Hands-on with VictoriaStack on Docker Compose and Kubernetes"
 seoDescription: "We run VictoriaStack on a laptop, query metrics, logs, and traces through one entry point, stop a service and find the cause, then try Kubernetes with kind."
-datePublished: 2026-11-19T00:00:00.000Z
+datePublished: 2026-12-03T00:00:00.000Z
 slug: hands-on-with-victoriastack
 author: saiyam-pathak
 tags: ["victoriametrics", "observability", "opentelemetry", "kubernetes", "grafana"]
@@ -68,7 +68,7 @@ The commands in this post were run on a MacBook Pro (Apple M1 Max) with Docker D
 
 ## Step 1: Start the stack
 
-Clone the repo and run one `make` command:
+Clone the repo and run one `make` command. If you ran this demo before, skip the clone and run `make otel-single-down` first, so that you start from a clean stack and your output looks like ours.
 
 ```console
 $ git clone https://github.com/VictoriaMetrics/VictoriaStack.git && cd VictoriaStack
@@ -85,7 +85,7 @@ docker compose \
  Container deployment-traffic-1 Started 
 ```
 
-The above commands pull the images and start the stack. If you ran this demo before, run `make otel-single-down` first, so that you start from a clean stack and your output looks like ours.
+The above commands pull the images and start the stack.
 
 > **Warning:** This Compose setup is a demo for your own machine. It publishes its ports on every network interface, and neither the databases nor the entry point ask for a password. So run it only on a laptop or a test machine that cannot be reached from the internet. This is not the way to run VictoriaStack in production. For that, start with the [deployment](https://docs.victoriametrics.com/victoriastack/deployment/) and [access control](https://docs.victoriametrics.com/victoriastack/access-control/) docs.
 
@@ -212,7 +212,7 @@ If you already run a Collector, this is the part you add to your own setup: one 
 
 ### Metrics
 
-MetricsQL is the query language of VictoriaMetrics. It is [backward-compatible with PromQL](https://docs.victoriametrics.com/victoriametrics/metricsql/), the Prometheus query language, so the PromQL queries you already know should work here. It does not work the other way round, as we will see in a moment. Let's ask how many requests per second each route gets:
+MetricsQL is the query language of VictoriaMetrics. It is [backward-compatible with PromQL](https://docs.victoriametrics.com/victoriametrics/metricsql/), the Prometheus query language, so the PromQL queries you already know should work here. It does not work the other way around, as we will see in a moment. Let's ask how many requests per second each route gets:
 
 ```console
 $ mq 'sum(rate(http.server.request.duration_count[1m])) by (http.route)'
@@ -324,7 +324,7 @@ $ tq '_time:5m status_code:2 | stats by (name, status_message) count() as spans'
 
 There are two kinds of failed spans. `POST /get-quote` is the request that `shipping` received, and it ended with "Internal Server Error". `POST quote` is the call that `shipping` made to `quote`, and its message has the real reason: "failed to lookup address information: Name or service not known". `shipping` cannot find `quote` on the network.
 
-Depending on the timing, you may also see a third line, a `POST quote` span or two with "Connection refused". Those calls came in while `quote` was shutting down: its name could still be found, but nothing answered on its port anymore.
+Depending on the timing, you may also see a third line, a `POST quote` span or two with "Connection refused". Those calls were made while `quote` was shutting down: its name could still be looked up, but nothing answered on its port anymore.
 
 Now let's look at one of these traces in the VictoriaTraces interface:
 
@@ -564,7 +564,7 @@ grafana:
     - victoriametrics-logs-datasource
 ```
 
-The `url_map` gives vmauth the same three path prefixes as in the Compose demo, and the same rule as in Step 2: two parts are removed for metrics, and one for logs and traces. Like the demo, it has no users or passwords, so keep it on a local cluster. Now add the chart repository, update helm's list of charts, and install the chart:
+The `url_map` gives vmauth the same three path prefixes as in the Compose demo, and the same rule as in Step 2: two parts are removed for metrics, and one for logs and traces. Like the demo, it has no users or passwords, so keep it on a local cluster. Now add the chart repository, update Helm's list of charts, and install the chart:
 
 ```console
 $ helm repo add vm https://victoriametrics.github.io/helm-charts/

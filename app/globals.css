@@ -462,7 +462,13 @@ a:focus-visible, button:focus-visible {
   display: inline-block;
   max-width: 100%;
   overflow-wrap: anywhere;
+  white-space: normal;
   line-height: 1.3;
+}
+/* A chip and the punctuation next to it ("(", ",", ".") stay on one line.
+   lib/markdown.js puts them in this span. */
+.prose-blog .code-glue {
+  white-space: nowrap;
 }
 
 /* code blocks (rehype-pretty-code, always dark for readability) */
