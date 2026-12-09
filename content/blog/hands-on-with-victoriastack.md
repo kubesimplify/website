@@ -2,7 +2,7 @@
 title: "Hands-on with VictoriaStack on Docker Compose and Kubernetes"
 seoTitle: "Hands-on with VictoriaStack on Docker Compose and Kubernetes"
 seoDescription: "We run VictoriaStack on a laptop, query metrics, logs, and traces through one entry point, stop a service and find the cause, then try Kubernetes with kind."
-datePublished: 2026-12-03T00:00:00.000Z
+datePublished: 2026-12-09T00:00:00.000Z
 slug: hands-on-with-victoriastack
 author: saiyam-pathak
 tags: ["victoriametrics", "observability", "opentelemetry", "kubernetes", "grafana"]
