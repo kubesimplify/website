@@ -509,8 +509,8 @@ mkdirSync(output, { recursive: true });
   const layers = [
     { name: 'your app', main: 'what your users touch', sub: '', tag: '', color: COLORS.gray },
     { name: 'API', main: 'what the app calls', sub: '', tag: '', color: COLORS.gray },
-    { name: 'wrapper', main: 'Ollama · Docker Model Runner · LM Studio', sub: 'pulls the model and loads it for you', tag: 'test 1: three wrappers', color: COLORS.orange },
-    { name: 'engine', main: 'llama.cpp · vLLM · SGLang', sub: 'does the math', tag: 'test 2: two engines', color: COLORS.blue },
+    { name: 'wrapper', main: 'Ollama · Docker Model Runner · LM Studio', sub: 'pulls the model and loads it for you', tag: 'first we changed this layer', color: COLORS.orange },
+    { name: 'engine', main: 'llama.cpp · vLLM · SGLang', sub: 'does the math', tag: 'then this one', color: COLORS.blue },
     { name: 'file', main: 'the weights at one precision', sub: 'for example a 4-bit GGUF file', tag: '', color: COLORS.green },
   ];
   layers.forEach((layer, index) => {

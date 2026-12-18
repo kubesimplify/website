@@ -19,14 +19,14 @@
 <text x="84" y="394" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#d9480f" text-anchor="start">wrapper</text>
 <text x="300" y="376" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">Ollama · Docker Model Runner · LM Studio</text>
 <text x="300" y="408" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">pulls the model and loads it for you</text>
-<text x="1122" y="392" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="800" fill="#d9480f" text-anchor="end">test 1: three wrappers</text>
+<text x="1122" y="392" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="800" fill="#d9480f" text-anchor="end">first we changed this layer</text>
 <rect x="50" y="442" width="1100" height="88" rx="7" fill="#a5d8ff" fill-opacity="0.62"/>
 <path d="M 49.2 441.8 Q 598.5 444.5 1149.9 442.2 M 1151.2 442.3 Q 1148.5 488.9 1151.6 528.1 M 1150.9 528.4 Q 598.6 531.3 49.9 530.2 M 49.6 528.4 Q 50.1 486.5 49.8 440.4" stroke="#1971c2" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
 <path d="M 49.4 441.8 Q 599.3 443.2 1149.7 441.1 M 1149.3 443.1 Q 1148.6 484.4 1151.1 528.8 M 1150.9 530.5 Q 599.5 531.3 50.2 530.4 M 51.2 529.6 Q 51.6 485.2 50.7 441.4" stroke="#1971c2" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
 <text x="84" y="498" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#1971c2" text-anchor="start">engine</text>
 <text x="300" y="480" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">llama.cpp · vLLM · SGLang</text>
 <text x="300" y="512" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">does the math</text>
-<text x="1122" y="496" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="800" fill="#1971c2" text-anchor="end">test 2: two engines</text>
+<text x="1122" y="496" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="800" fill="#1971c2" text-anchor="end">then this one</text>
 <rect x="50" y="546" width="1100" height="88" rx="7" fill="#d8f5a2" fill-opacity="0.62"/>
 <path d="M 49.2 544.7 Q 602.6 548.0 1151.4 544.1 M 1151.6 547.9 Q 1149.5 590.0 1149.2 633.6 M 1148.9 633.3 Q 597.5 634.1 49.9 635.3 M 49.3 633.3 Q 52.3 591.5 49.2 547.6" stroke="#5d8f00" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
 <path d="M 49.8 546.2 Q 599.2 545.5 1148.9 546.4 M 1150.6 545.6 Q 1148.9 589.9 1150.3 634.2 M 1150.8 634.0 Q 599.1 635.1 49.1 635.0 M 50.8 633.4 Q 50.9 589.3 50.4 547.2" stroke="#5d8f00" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
