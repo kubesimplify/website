@@ -406,70 +406,67 @@ mkdirSync(output, { recursive: true });
 
 // Why local: five reasons, each with what it asks of you.
 {
-  const sketch = new Sketch(1600, 740);
-  sketch.text(800, 62, 'Five honest reasons to run a model yourself', { size: 42, weight: 800 });
-  sketch.text(800, 100, 'pick one as your main reason before you pick a model', { size: 22, color: COLORS.muted });
+  const sketch = new Sketch(1200, 740);
+  sketch.text(600, 60, 'Five honest reasons to run a model yourself', { size: 38, weight: 800 });
+  sketch.text(600, 96, 'pick one as your main reason before you pick a model', { size: 21, color: COLORS.muted });
 
   const reasons = [
-    { name: 'Privacy', get: ['prompts and data stay', 'on your own hardware'], so: ['keep it on localhost,', 'one changed setting', 'makes it public'], color: COLORS.blue },
-    { name: 'Cost', get: ['you pay for a box once,', 'not for every token'], so: ['it pays off when you', 'use it all day, so do', 'the math first'], color: COLORS.green },
-    { name: 'Latency', get: ['no network in front', 'of the first token'], so: ['keep the model small', 'and keep it loaded'], color: COLORS.orange },
-    { name: 'Control', get: ['you decide the model,', 'the file and the runtime'], so: ['nothing changes', 'until you change it'], color: COLORS.violet },
-    { name: 'Offline', get: ['a plane, a factory floor,', 'a network with no internet'], so: ['download everything', 'before you leave'], color: COLORS.teal },
+    { name: 'Privacy', get: 'your prompts and data stay on your own hardware', so: 'so keep it on localhost: one changed setting makes it public', color: COLORS.blue },
+    { name: 'Cost', get: 'you pay for a box once, not for every token', so: 'so do the math first: it pays off when you use it all day', color: COLORS.green },
+    { name: 'Latency', get: 'no network in front of the first token', so: 'so keep the model small and keep it loaded', color: COLORS.orange },
+    { name: 'Control', get: 'you decide the model, the file and the runtime', so: 'so nothing changes until you change it', color: COLORS.violet },
+    { name: 'Offline', get: 'a plane, a factory floor, a network with no internet', so: 'so download everything before you leave', color: COLORS.teal },
   ];
   reasons.forEach((reason, index) => {
-    const x = 50 + index * 304;
-    sketch.rect(x, 150, 284, 420, { stroke: reason.color.stroke, fill: '#ffffff', hachure: false });
-    sketch.text(x + 142, 206, reason.name, { size: 32, weight: 800, color: reason.color.stroke });
-    sketch.lines(x + 142, 264, reason.get, { size: 19, lineHeight: 1.4 });
-    sketch.line(x + 40, 340, x + 244, 340, { stroke: reason.color.stroke, strokeWidth: 1.6, dashed: true });
-    sketch.text(x + 142, 386, 'so', { size: 18, weight: 800, color: reason.color.stroke });
-    sketch.lines(x + 142, 428, reason.so, { size: 19, color: COLORS.muted, lineHeight: 1.4 });
+    const y = 130 + index * 104;
+    sketch.rect(50, y, 1100, 88, { stroke: reason.color.stroke, fill: '#ffffff', hachure: false });
+    sketch.text(84, y + 56, reason.name, { size: 32, weight: 800, anchor: 'start', color: reason.color.stroke });
+    sketch.text(300, y + 38, reason.get, { size: 23, anchor: 'start' });
+    sketch.text(300, y + 70, reason.so, { size: 20, anchor: 'start', color: COLORS.muted });
   });
 
-  sketch.text(800, 642, 'What you give up: the biggest models, easy scaling, and somebody else on call.', { size: 24, weight: 800 });
-  sketch.text(800, 690, 'the reason you pick decides the rest of the stack', { size: 20, color: COLORS.muted });
+  sketch.text(600, 694, 'What you give up: the biggest models, easy scaling, somebody else on call.', { size: 24, weight: 800 });
   sketch.save(join(output, 'five-reasons.svg'));
 }
 
 // Model name: four parts, and the three things to write down.
 {
-  const sketch = new Sketch(1600, 760);
-  sketch.text(800, 62, 'Read the name before you pull', { size: 42, weight: 800 });
-  sketch.text(800, 100, 'one real model name, four parts', { size: 22, color: COLORS.muted });
+  const sketch = new Sketch(1200, 700);
+  sketch.text(600, 60, 'Read the name before you pull', { size: 38, weight: 800 });
+  sketch.text(600, 96, 'one real model name, four parts', { size: 21, color: COLORS.muted });
 
   const parts = [
-    { text: 'Qwen4', label: 'family and version', detail: ['what it was', 'trained to do'], color: COLORS.blue },
+    { text: 'Qwen4', label: 'family, version', detail: ['what it was', 'trained to do'], color: COLORS.blue },
     { text: '35B', label: 'parameters', detail: ['plan your memory', 'by this number'], color: COLORS.green },
-    { text: 'A3B', label: 'active for each token', detail: ['explains the speed,', 'not the memory'], color: COLORS.orange },
+    { text: 'A3B', label: 'active per token', detail: ['explains the speed,', 'not the memory'], color: COLORS.orange },
     { text: 'Q4_K_M', label: 'quantization', detail: ['which compressed', 'copy you got'], color: COLORS.violet },
   ];
   const separators = ['-', '-', ':'];
   parts.forEach((part, index) => {
-    const x = 90 + index * 365;
-    sketch.rect(x, 150, 315, 110, { stroke: part.color.stroke, fill: part.color.fill });
-    sketch.text(x + 157, 222, part.text, { size: 44, weight: 800, family: MONO });
-    if (index < 3) sketch.text(x + 340, 222, separators[index], { size: 44, weight: 800, family: MONO, color: COLORS.muted });
-    sketch.arrow(x + 157, 270, x + 157, 306, { stroke: part.color.stroke });
-    sketch.text(x + 157, 348, part.label, { size: 24, weight: 800, color: part.color.stroke });
-    sketch.lines(x + 157, 384, part.detail, { size: 19, color: COLORS.muted, lineHeight: 1.4 });
+    const x = 60 + index * 280;
+    sketch.rect(x, 136, 240, 100, { stroke: part.color.stroke, fill: part.color.fill });
+    sketch.text(x + 120, 202, part.text, { size: 40, weight: 800, family: MONO });
+    if (index < 3) sketch.text(x + 260, 202, separators[index], { size: 40, weight: 800, family: MONO, color: COLORS.muted });
+    sketch.arrow(x + 120, 246, x + 120, 276, { stroke: part.color.stroke });
+    sketch.text(x + 120, 318, part.label, { size: 24, weight: 800, color: part.color.stroke });
+    sketch.lines(x + 120, 352, part.detail, { size: 20, color: COLORS.muted, lineHeight: 1.35 });
   });
 
-  sketch.line(90, 462, 1510, 462, { stroke: COLORS.muted, strokeWidth: 1.6, dashed: true });
-  sketch.text(90, 508, 'every time you test, write down three things', { size: 22, weight: 800, anchor: 'start' });
+  sketch.line(60, 428, 1140, 428, { stroke: COLORS.muted, strokeWidth: 1.6, dashed: true });
+  sketch.text(60, 470, 'every time you test, write down three things', { size: 22, weight: 800, anchor: 'start' });
   const notes = [
-    { title: 'the model family', detail: 'and whether it is base, instruct or vision' },
+    { title: 'the model family', detail: 'base, instruct or vision' },
     { title: 'the exact file', detail: 'the digest, not the tag' },
-    { title: 'the runtime version', detail: 'an update changes speed, not weights' },
+    { title: 'the runtime version', detail: 'an update changes speed' },
   ];
   notes.forEach((note, index) => {
-    const x = 90 + index * 480;
-    sketch.rect(x, 532, 460, 96, { stroke: COLORS.gray.stroke, fill: '#ffffff', hachure: false });
-    sketch.text(x + 230, 572, note.title, { size: 23, weight: 800 });
-    sketch.text(x + 230, 606, note.detail, { size: 18, color: COLORS.muted });
+    const x = 60 + index * 367;
+    sketch.rect(x, 492, 346, 96, { stroke: COLORS.gray.stroke, fill: '#ffffff', hachure: false });
+    sketch.text(x + 173, 532, note.title, { size: 24, weight: 800 });
+    sketch.text(x + 173, 566, note.detail, { size: 20, color: COLORS.muted });
   });
 
-  sketch.text(800, 706, 'Start with the smallest model that passes your own test.', { size: 26, weight: 800 });
+  sketch.text(600, 652, 'Start with the smallest model that passes your own test.', { size: 25, weight: 800 });
   sketch.save(join(output, 'read-a-model-name.svg'));
 }
 
@@ -484,7 +481,7 @@ mkdirSync(output, { recursive: true });
   [[64, 'a 64 GB laptop'], [128, 'a 128 GB desktop']].forEach(([gb, label]) => {
     const x = left + gb * perGb;
     sketch.line(x, 150, x, 520, { strokeWidth: 2, dashed: true });
-    sketch.text(x, 548, label, { size: 19, weight: 700 });
+    sketch.text(x, 550, label, { size: 24, weight: 700 });
   });
   const files = [
     { label: '16 bits', tag: 'as it was released', size: 141, shown: '141 GB', color: COLORS.red },
@@ -493,100 +490,89 @@ mkdirSync(output, { recursive: true });
   ];
   files.forEach((file, index) => {
     const y = 190 + index * 110;
-    sketch.text(left - 24, y + 32, file.label, { size: 26, weight: 800, anchor: 'end' });
-    sketch.text(left - 24, y + 60, file.tag, { size: 17, color: COLORS.muted, anchor: 'end' });
+    sketch.text(left - 24, y + 32, file.label, { size: 30, weight: 800, anchor: 'end' });
+    sketch.text(left - 24, y + 62, file.tag, { size: 21, color: COLORS.muted, anchor: 'end' });
     sketch.rect(left, y, file.size * perGb, 70, { stroke: file.color.stroke, fill: file.color.fill });
-    sketch.text(left + file.size * perGb + 18, y + 45, file.shown, { size: 24, weight: 800, color: file.color.stroke, anchor: 'start' });
+    sketch.text(left + file.size * perGb + 18, y + 46, file.shown, { size: 30, weight: 800, color: file.color.stroke, anchor: 'start' });
   });
 
-  sketch.text(800, 606, 'Same model, same name. Ask which file was run.', { size: 24, weight: 800 });
+  sketch.text(800, 608, 'Same model, same name. Ask which file was run.', { size: 28, weight: 800 });
   sketch.save(join(output, 'one-model-three-files.svg'));
 }
 
 // Runtime: five layers, and the two tests that each change one of them.
 {
-  const sketch = new Sketch(1600, 790);
-  sketch.text(800, 62, 'A runtime is five layers, not one', { size: 42, weight: 800 });
-  sketch.text(800, 100, 'to compare in a fair way, change only one layer at a time', { size: 22, color: COLORS.muted });
+  const sketch = new Sketch(1200, 740);
+  sketch.text(600, 60, 'A runtime is five layers, not one', { size: 38, weight: 800 });
+  sketch.text(600, 96, 'to compare in a fair way, change only one layer at a time', { size: 21, color: COLORS.muted });
 
   const layers = [
-    { name: 'your app', main: 'what your users touch', sub: '', color: COLORS.gray },
-    { name: 'API', main: 'what the app calls', sub: '', color: COLORS.gray },
-    { name: 'wrapper', main: 'Ollama · Docker Model Runner · LM Studio', sub: 'pulls the model and loads it for you', color: COLORS.orange },
-    { name: 'engine', main: 'llama.cpp · vLLM · SGLang', sub: 'does the math', color: COLORS.blue },
-    { name: 'file', main: 'the weights at one precision', sub: 'for example a 4-bit GGUF file', color: COLORS.green },
+    { name: 'your app', main: 'what your users touch', sub: '', tag: '', color: COLORS.gray },
+    { name: 'API', main: 'what the app calls', sub: '', tag: '', color: COLORS.gray },
+    { name: 'wrapper', main: 'Ollama · Docker Model Runner · LM Studio', sub: 'pulls the model and loads it for you', tag: 'test 1: three wrappers', color: COLORS.orange },
+    { name: 'engine', main: 'llama.cpp · vLLM · SGLang', sub: 'does the math', tag: 'test 2: two engines', color: COLORS.blue },
+    { name: 'file', main: 'the weights at one precision', sub: 'for example a 4-bit GGUF file', tag: '', color: COLORS.green },
   ];
   layers.forEach((layer, index) => {
-    const y = 150 + index * 104;
+    const y = 130 + index * 104;
     const plain = layer.color === COLORS.gray;
-    sketch.rect(110, y, 880, 84, { stroke: layer.color.stroke, fill: plain ? '#ffffff' : layer.color.fill, hachure: false });
-    sketch.text(140, y + 52, layer.name, { size: 28, weight: 800, anchor: 'start', color: plain ? COLORS.ink : layer.color.stroke });
-    sketch.text(330, y + (layer.sub ? 38 : 51), layer.main, { size: 20, anchor: 'start' });
-    if (layer.sub) sketch.text(330, y + 66, layer.sub, { size: 17, anchor: 'start', color: COLORS.muted });
+    sketch.rect(50, y, 1100, 88, { stroke: layer.color.stroke, fill: plain ? '#ffffff' : layer.color.fill, hachure: false });
+    sketch.text(84, y + 56, layer.name, { size: 32, weight: 800, anchor: 'start', color: plain ? COLORS.ink : layer.color.stroke });
+    sketch.text(300, y + (layer.sub ? 38 : 54), layer.main, { size: 23, anchor: 'start' });
+    if (layer.sub) sketch.text(300, y + 70, layer.sub, { size: 20, anchor: 'start', color: COLORS.muted });
+    if (layer.tag) sketch.text(1122, y + 54, layer.tag, { size: 20, weight: 800, anchor: 'end', color: layer.color.stroke });
   });
 
-  sketch.rect(1090, 346, 430, 108, { stroke: COLORS.orange.stroke, fill: '#ffffff', hachure: false, dashed: true });
-  sketch.lines(1305, 392, ['first test: one file,', 'three wrappers'], { size: 22, weight: 800, color: COLORS.orange.stroke, lineHeight: 1.35 });
-  sketch.arrow(1084, 400, 1002, 400, { stroke: COLORS.orange.stroke, dashed: true });
-
-  sketch.rect(1090, 472, 430, 108, { stroke: COLORS.blue.stroke, fill: '#ffffff', hachure: false, dashed: true });
-  sketch.lines(1305, 518, ['second test: one precision,', 'two engines'], { size: 22, weight: 800, color: COLORS.blue.stroke, lineHeight: 1.35 });
-  sketch.arrow(1084, 518, 1002, 506, { stroke: COLORS.blue.stroke, dashed: true });
-
-  sketch.text(800, 732, 'Compare wrappers with the same file. Compare engines with the same precision.', { size: 24, weight: 800 });
+  sketch.text(600, 694, 'Compare wrappers with the same file, and engines with the same precision.', { size: 24, weight: 800 });
   sketch.save(join(output, 'runtime-five-layers.svg'));
 }
 
 // Sandboxes: four kinds, from the lightest to the strongest isolation.
 {
-  const sketch = new Sketch(1600, 680);
-  sketch.text(800, 62, 'Four kinds of sandbox for an agent', { size: 42, weight: 800 });
-  sketch.text(800, 100, 'from the lightest to the strongest isolation', { size: 22, color: COLORS.muted });
+  const sketch = new Sketch(1200, 690);
+  sketch.text(600, 60, 'Four kinds of sandbox for an agent', { size: 38, weight: 800 });
+  sketch.text(600, 96, 'from the lightest (top) to the strongest isolation (bottom)', { size: 21, color: COLORS.muted });
 
   const kinds = [
-    { name: 'rules on a process', lines: ['the kernel refuses some', "of the agent's calls"], kernel: 'your kernel', width: 2.2, color: COLORS.gray },
-    { name: 'a container', lines: ['its own files and network,', 'still shares your kernel'], kernel: 'your kernel', width: 3.4, color: COLORS.orange },
-    { name: 'a kernel in user space', lines: ['gVisor: only a few calls', 'reach your real kernel'], kernel: 'a second kernel', width: 4.8, color: COLORS.blue },
-    { name: 'a microVM', lines: ['a small virtual machine', 'with its own kernel'], kernel: 'its own kernel', width: 6.4, color: COLORS.teal },
+    { name: 'rules on a process', detail: "the kernel refuses some of the agent's calls", kernel: 'your kernel', width: 2.2, color: COLORS.gray },
+    { name: 'a container', detail: 'its own files and network', kernel: 'your kernel', width: 3.4, color: COLORS.orange },
+    { name: 'a kernel in user space', detail: 'gVisor: few calls reach your real kernel', kernel: 'a second kernel', width: 4.8, color: COLORS.blue },
+    { name: 'a microVM', detail: 'a small virtual machine', kernel: 'its own kernel', width: 6.4, color: COLORS.teal },
   ];
   kinds.forEach((kind, index) => {
-    const x = 70 + index * 372;
-    sketch.rect(x, 150, 345, 290, { stroke: kind.color.stroke, fill: '#ffffff', hachure: false, strokeWidth: kind.width });
-    sketch.text(x + 172, 198, `${index + 1}`, { size: 22, weight: 800, color: kind.color.stroke });
-    sketch.text(x + 172, 246, kind.name, { size: 26, weight: 800 });
-    sketch.lines(x + 172, 300, kind.lines, { size: 19, color: COLORS.muted, lineHeight: 1.4 });
-    sketch.text(x + 172, 402, kind.kernel, { size: 20, weight: 800, color: kind.color.stroke });
+    const y = 130 + index * 106;
+    sketch.rect(50, y, 1100, 88, { stroke: kind.color.stroke, fill: '#ffffff', hachure: false, strokeWidth: kind.width });
+    sketch.text(84, y + 40, `${index + 1} · ${kind.name}`, { size: 27, weight: 800, anchor: 'start' });
+    sketch.text(84, y + 72, kind.detail, { size: 21, anchor: 'start', color: COLORS.muted });
+    sketch.text(1118, y + 54, kind.kernel, { size: 24, weight: 800, anchor: 'end', color: kind.color.stroke });
   });
 
-  sketch.arrow(90, 490, 1510, 490, {});
-  sketch.text(800, 530, 'stronger isolation costs more memory, start time or speed', { size: 21, color: COLORS.muted });
-  sketch.text(800, 612, 'For any sandbox: whose kernel is it, which files and network can it reach, where are the keys?', { size: 23, weight: 800 });
+  sketch.text(600, 590, 'stronger isolation costs more memory, start time or speed', { size: 21, color: COLORS.muted });
+  sketch.text(600, 644, 'For any sandbox: whose kernel is it, what can it reach, where are the keys?', { size: 24, weight: 800 });
   sketch.save(join(output, 'four-kinds-of-sandbox.svg'));
 }
 
 // Measuring: the four clocks of a model server.
 {
-  const sketch = new Sketch(1600, 620);
-  sketch.text(800, 62, 'Four clocks, not one speed number', { size: 42, weight: 800 });
-  sketch.text(800, 100, 'a runtime can win on one clock and lose on another', { size: 22, color: COLORS.muted });
+  const sketch = new Sketch(1200, 640);
+  sketch.text(600, 60, 'Four clocks, not one speed number', { size: 38, weight: 800 });
+  sketch.text(600, 96, 'a runtime can win on one clock and lose on another', { size: 21, color: COLORS.muted });
 
   const clocks = [
-    { name: 'Startup', lines: ['until the server', 'is ready'], note: ['seconds for a small file,', 'minutes for a serving engine'], color: COLORS.gray },
-    { name: 'First token', lines: ['the model reads the', 'whole prompt first'], note: ['a long prompt', 'waits longer'], color: COLORS.blue },
-    { name: 'Between tokens', lines: ['the rhythm of the text', 'on the screen'], note: ['what one user', 'feels'], color: COLORS.green },
-    { name: 'Total throughput', lines: ['all the tokens', 'for all the users'], note: ['what matters when', 'you serve a team'], color: COLORS.orange },
+    { name: 'Startup', main: 'until the server is ready', sub: 'seconds for a small file, minutes for a serving engine', color: COLORS.gray },
+    { name: 'First token', main: 'the model reads the whole prompt first', sub: 'a long prompt waits longer', color: COLORS.blue },
+    { name: 'Between tokens', main: 'the rhythm of the text on the screen', sub: 'what one user feels', color: COLORS.green },
+    { name: 'Total throughput', main: 'all the tokens for all the users', sub: 'what matters when you serve a team', color: COLORS.orange },
   ];
   clocks.forEach((clock, index) => {
-    const x = 70 + index * 372;
-    sketch.rect(x, 150, 345, 330, { stroke: clock.color.stroke, fill: '#ffffff', hachure: false });
-    sketch.text(x + 172, 196, `clock ${index + 1}`, { size: 17, weight: 800, color: clock.color.stroke });
-    sketch.text(x + 172, 246, clock.name, { size: 30, weight: 800 });
-    sketch.lines(x + 172, 300, clock.lines, { size: 20, lineHeight: 1.4 });
-    sketch.line(x + 50, 370, x + 295, 370, { stroke: clock.color.stroke, strokeWidth: 1.6, dashed: true });
-    sketch.lines(x + 172, 412, clock.note, { size: 19, color: COLORS.muted, lineHeight: 1.4 });
+    const y = 130 + index * 104;
+    sketch.rect(50, y, 1100, 88, { stroke: clock.color.stroke, fill: '#ffffff', hachure: false });
+    sketch.text(84, y + 56, `${index + 1} · ${clock.name}`, { size: 28, weight: 800, anchor: 'start', color: clock.color === COLORS.gray ? COLORS.ink : clock.color.stroke });
+    sketch.text(430, y + 38, clock.main, { size: 23, anchor: 'start' });
+    sketch.text(430, y + 70, clock.sub, { size: 20, anchor: 'start', color: COLORS.muted });
   });
 
-  sketch.text(800, 560, 'If a benchmark shows you one number, three clocks are missing.', { size: 26, weight: 800 });
+  sketch.text(600, 596, 'If a benchmark shows you one number, three clocks are missing.', { size: 24, weight: 800 });
   sketch.save(join(output, 'four-clocks.svg'));
 }
 

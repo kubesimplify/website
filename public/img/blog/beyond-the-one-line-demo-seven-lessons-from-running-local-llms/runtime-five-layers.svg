@@ -1,51 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="790" viewBox="0 0 1600 790">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740">
 <defs></defs>
-<rect width="1600" height="790" fill="#ffffff"/>
-<text x="800" y="62" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="42" font-weight="800" fill="#172033" text-anchor="middle">A runtime is five layers, not one</text>
-<text x="800" y="100" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="22" font-weight="500" fill="#5c677d" text-anchor="middle">to compare in a fair way, change only one layer at a time</text>
-<rect x="110" y="150" width="880" height="84" rx="7" fill="#ffffff" fill-opacity="0.62"/>
-<path d="M 110.9 149.3 Q 548.2 149.8 990.4 150.3 M 991.4 149.9 Q 988.4 193.8 988.5 235.6 M 991.3 232.9 Q 551.6 232.8 110.6 236.0 M 109.3 235.3 Q 112.0 192.0 110.3 148.1" stroke="#495057" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
-<path d="M 109.6 149.8 Q 550.8 149.9 988.9 149.3 M 989.8 149.6 Q 991.7 192.0 990.0 233.8 M 991.1 234.4 Q 549.0 234.3 109.7 233.1 M 111.0 233.1 Q 110.2 190.7 110.1 150.9" stroke="#495057" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
-<text x="140" y="202" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="28" font-weight="800" fill="#172033" text-anchor="start">your app</text>
-<text x="330" y="201" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="start">what your users touch</text>
-<rect x="110" y="254" width="880" height="84" rx="7" fill="#ffffff" fill-opacity="0.62"/>
-<path d="M 110.6 252.2 Q 549.0 256.7 990.5 254.7 M 988.2 255.8 Q 987.4 294.8 990.7 339.4 M 988.4 338.8 Q 549.9 335.8 110.6 336.3 M 109.8 336.9 Q 107.7 294.7 108.7 254.1" stroke="#495057" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
-<path d="M 110.2 253.7 Q 549.2 252.9 989.7 253.2 M 990.5 254.2 Q 989.2 296.2 990.0 338.7 M 990.0 337.4 Q 549.9 336.6 110.1 338.0 M 109.7 336.9 Q 108.2 294.8 109.3 254.5" stroke="#495057" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
-<text x="140" y="306" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="28" font-weight="800" fill="#172033" text-anchor="start">API</text>
-<text x="330" y="305" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="start">what the app calls</text>
-<rect x="110" y="358" width="880" height="84" rx="7" fill="#ffd8a8" fill-opacity="0.62"/>
-<path d="M 110.6 358.1 Q 547.5 356.5 991.3 358.6 M 989.8 356.5 Q 989.6 399.1 991.9 442.3 M 990.2 444.0 Q 552.9 445.0 108.4 440.8 M 108.9 443.5 Q 112.6 400.2 111.0 359.5" stroke="#d9480f" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
-<path d="M 109.8 358.3 Q 551.7 359.7 990.4 358.2 M 990.7 358.0 Q 990.0 401.2 991.0 442.9 M 990.1 443.1 Q 551.8 442.3 110.5 441.9 M 109.8 441.2 Q 108.6 399.2 109.6 359.0" stroke="#d9480f" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
-<text x="140" y="410" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="28" font-weight="800" fill="#d9480f" text-anchor="start">wrapper</text>
-<text x="330" y="396" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="start">Ollama · Docker Model Runner · LM Studio</text>
-<text x="330" y="424" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="17" font-weight="500" fill="#5c677d" text-anchor="start">pulls the model and loads it for you</text>
-<rect x="110" y="462" width="880" height="84" rx="7" fill="#a5d8ff" fill-opacity="0.62"/>
-<path d="M 109.2 460.4 Q 547.8 460.5 989.3 461.5 M 990.9 462.0 Q 990.2 502.0 991.2 545.1 M 989.1 545.1 Q 552.3 545.1 109.2 544.6 M 108.7 546.4 Q 111.6 506.7 109.1 463.0" stroke="#1971c2" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
-<path d="M 110.7 461.4 Q 551.0 463.7 990.9 462.0 M 991.0 461.7 Q 990.3 504.0 989.0 546.6 M 989.5 546.4 Q 551.1 545.5 109.4 544.9 M 110.8 546.7 Q 111.2 505.3 109.0 462.3" stroke="#1971c2" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
-<text x="140" y="514" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="28" font-weight="800" fill="#1971c2" text-anchor="start">engine</text>
-<text x="330" y="500" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="start">llama.cpp · vLLM · SGLang</text>
-<text x="330" y="528" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="17" font-weight="500" fill="#5c677d" text-anchor="start">does the math</text>
-<rect x="110" y="566" width="880" height="84" rx="7" fill="#d8f5a2" fill-opacity="0.62"/>
-<path d="M 109.1 564.9 Q 547.1 565.9 991.0 564.3 M 990.6 566.6 Q 990.6 608.3 988.7 649.8 M 988.4 649.3 Q 547.1 650.9 111.8 649.5 M 109.3 651.7 Q 107.2 607.5 109.1 566.2" stroke="#5d8f00" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
-<path d="M 110.0 565.1 Q 549.2 566.7 990.5 564.9 M 989.6 566.6 Q 989.8 608.9 989.1 649.6 M 989.3 650.2 Q 551.2 648.8 109.9 651.0 M 109.5 649.1 Q 109.1 609.0 110.8 566.4" stroke="#5d8f00" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
-<text x="140" y="618" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="28" font-weight="800" fill="#5d8f00" text-anchor="start">file</text>
-<text x="330" y="604" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="start">the weights at one precision</text>
-<text x="330" y="632" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="17" font-weight="500" fill="#5c677d" text-anchor="start">for example a 4-bit GGUF file</text>
-<rect x="1090" y="346" width="430" height="108" rx="7" fill="#ffffff" fill-opacity="0.62"/>
-<path d="M 1090.4 345.1 Q 1305.8 348.6 1520.5 345.6 M 1521.0 347.8 Q 1518.7 398.6 1519.0 453.3 M 1521.8 453.4 Q 1306.7 453.4 1091.7 455.6 M 1090.1 452.6 Q 1090.7 402.7 1088.9 345.8" stroke="#d9480f" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round" stroke-dasharray="9 8"/>
-<path d="M 1089.4 345.8 Q 1304.4 344.4 1520.1 346.1 M 1519.1 346.9 Q 1521.7 398.6 1519.1 453.2 M 1520.0 453.5 Q 1304.7 453.1 1090.5 453.8 M 1090.0 454.1 Q 1089.6 400.2 1091.1 345.8" stroke="#d9480f" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round" stroke-dasharray="9 8"/>
-<text x="1305" y="392" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="22" font-weight="800" fill="#d9480f" text-anchor="middle">first test: one file,</text>
-<text x="1305" y="421.7" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="22" font-weight="800" fill="#d9480f" text-anchor="middle">three wrappers</text>
-<path d="M 1085.6 400.4 Q 1042.8 399.0 1001.6 401.8" stroke="#d9480f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
-<path d="M 1002.8 401.2 Q 1005.9 396.1 1014.0 391.5" stroke="#d9480f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<path d="M 1003.0 399.7 Q 1007.0 404.1 1013.0 408.4" stroke="#d9480f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<rect x="1090" y="472" width="430" height="108" rx="7" fill="#ffffff" fill-opacity="0.62"/>
-<path d="M 1092.0 471.6 Q 1307.5 469.9 1521.3 473.7 M 1520.5 471.8 Q 1519.1 526.0 1521.4 579.3 M 1518.9 581.5 Q 1307.9 579.5 1089.5 579.5 M 1089.2 579.5 Q 1090.6 528.0 1089.3 472.2" stroke="#1971c2" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round" stroke-dasharray="9 8"/>
-<path d="M 1090.9 471.2 Q 1305.8 472.6 1520.6 471.0 M 1521.0 470.9 Q 1519.1 525.9 1520.9 578.9 M 1519.1 580.1 Q 1304.5 579.8 1090.3 579.5 M 1090.4 580.8 Q 1091.0 524.8 1090.8 471.7" stroke="#1971c2" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round" stroke-dasharray="9 8"/>
-<text x="1305" y="518" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="22" font-weight="800" fill="#1971c2" text-anchor="middle">second test: one precision,</text>
-<text x="1305" y="547.7" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="22" font-weight="800" fill="#1971c2" text-anchor="middle">two engines</text>
-<path d="M 1083.5 518.7 Q 1042.2 511.1 1003.0 504.4" stroke="#1971c2" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
-<path d="M 1002.0 506.7 Q 1008.9 505.2 1014.2 499.2" stroke="#1971c2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<path d="M 1002.5 507.4 Q 1008.2 512.6 1010.9 515.0" stroke="#1971c2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<text x="800" y="732" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="middle">Compare wrappers with the same file. Compare engines with the same precision.</text>
+<rect width="1200" height="740" fill="#ffffff"/>
+<text x="600" y="60" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="38" font-weight="800" fill="#172033" text-anchor="middle">A runtime is five layers, not one</text>
+<text x="600" y="96" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="middle">to compare in a fair way, change only one layer at a time</text>
+<rect x="50" y="130" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 49.9 129.5 Q 597.3 130.3 1150.3 129.8 M 1148.6 129.3 Q 1148.8 172.1 1151.9 217.1 M 1148.8 216.1 Q 600.6 219.7 50.4 216.2 M 49.8 217.9 Q 51.3 172.3 50.7 130.3" stroke="#495057" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 49.1 130.9 Q 600.7 131.5 1150.0 130.8 M 1150.7 130.4 Q 1150.3 173.2 1149.2 219.1 M 1150.0 219.0 Q 598.9 218.4 50.9 218.0 M 50.2 217.7 Q 50.0 174.7 51.0 130.3" stroke="#495057" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="186" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#172033" text-anchor="start">your app</text>
+<text x="300" y="184" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">what your users touch</text>
+<rect x="50" y="234" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 51.2 234.5 Q 599.7 233.9 1149.6 234.4 M 1150.0 234.9 Q 1152.4 276.1 1148.9 320.9 M 1151.8 321.0 Q 601.4 324.5 49.6 320.5 M 50.7 323.4 Q 51.1 277.2 48.8 234.8" stroke="#495057" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 49.6 233.3 Q 599.6 235.8 1150.5 233.1 M 1150.2 235.0 Q 1150.3 278.2 1151.0 322.3 M 1151.0 322.5 Q 599.6 320.3 50.9 322.8 M 49.2 322.7 Q 48.7 277.9 49.4 233.0" stroke="#495057" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="290" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#172033" text-anchor="start">API</text>
+<text x="300" y="288" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">what the app calls</text>
+<rect x="50" y="338" width="1100" height="88" rx="7" fill="#ffd8a8" fill-opacity="0.62"/>
+<path d="M 51.2 338.3 Q 599.6 339.7 1148.6 338.8 M 1149.5 339.7 Q 1147.7 384.9 1150.4 426.9 M 1150.4 427.4 Q 600.2 428.1 51.2 425.6 M 52.0 426.1 Q 49.9 382.1 48.8 336.2" stroke="#d9480f" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 50.2 337.1 Q 600.1 338.9 1150.1 336.9 M 1149.0 337.5 Q 1149.6 383.5 1149.4 425.3 M 1149.7 427.2 Q 598.8 427.8 50.0 425.0 M 48.9 426.3 Q 48.9 383.5 48.8 338.7" stroke="#d9480f" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="394" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#d9480f" text-anchor="start">wrapper</text>
+<text x="300" y="376" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">Ollama · Docker Model Runner · LM Studio</text>
+<text x="300" y="408" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">pulls the model and loads it for you</text>
+<text x="1122" y="392" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="800" fill="#d9480f" text-anchor="end">test 1: three wrappers</text>
+<rect x="50" y="442" width="1100" height="88" rx="7" fill="#a5d8ff" fill-opacity="0.62"/>
+<path d="M 49.2 441.8 Q 598.5 444.5 1149.9 442.2 M 1151.2 442.3 Q 1148.5 488.9 1151.6 528.1 M 1150.9 528.4 Q 598.6 531.3 49.9 530.2 M 49.6 528.4 Q 50.1 486.5 49.8 440.4" stroke="#1971c2" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 49.4 441.8 Q 599.3 443.2 1149.7 441.1 M 1149.3 443.1 Q 1148.6 484.4 1151.1 528.8 M 1150.9 530.5 Q 599.5 531.3 50.2 530.4 M 51.2 529.6 Q 51.6 485.2 50.7 441.4" stroke="#1971c2" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="498" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#1971c2" text-anchor="start">engine</text>
+<text x="300" y="480" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">llama.cpp · vLLM · SGLang</text>
+<text x="300" y="512" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">does the math</text>
+<text x="1122" y="496" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="800" fill="#1971c2" text-anchor="end">test 2: two engines</text>
+<rect x="50" y="546" width="1100" height="88" rx="7" fill="#d8f5a2" fill-opacity="0.62"/>
+<path d="M 49.2 544.7 Q 602.6 548.0 1151.4 544.1 M 1151.6 547.9 Q 1149.5 590.0 1149.2 633.6 M 1148.9 633.3 Q 597.5 634.1 49.9 635.3 M 49.3 633.3 Q 52.3 591.5 49.2 547.6" stroke="#5d8f00" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 49.8 546.2 Q 599.2 545.5 1148.9 546.4 M 1150.6 545.6 Q 1148.9 589.9 1150.3 634.2 M 1150.8 634.0 Q 599.1 635.1 49.1 635.0 M 50.8 633.4 Q 50.9 589.3 50.4 547.2" stroke="#5d8f00" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="602" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#5d8f00" text-anchor="start">file</text>
+<text x="300" y="584" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">the weights at one precision</text>
+<text x="300" y="616" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">for example a 4-bit GGUF file</text>
+<text x="600" y="694" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="middle">Compare wrappers with the same file, and engines with the same precision.</text>
 </svg>
