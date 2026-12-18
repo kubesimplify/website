@@ -162,6 +162,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms",
+      "destination": "https://blog.kubesimplify.com/beyond-the-one-line-demo-seven-lessons-from-running-local-llms",
+      "permanent": true
+    },
+    {
       "source": "/blog/bonsai-27b-rtx-pro-6000-dgx-spark",
       "destination": "https://blog.kubesimplify.com/bonsai-27b-rtx-pro-6000-dgx-spark",
       "permanent": true
@@ -1309,6 +1314,17 @@
     {
       "source": "/best-devops-tools-2025",
       "destination": "https://blog.kubesimplify.com/best-devops-tools-2025",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "kubesimplify.com"
+        }
+      ]
+    },
+    {
+      "source": "/beyond-the-one-line-demo-seven-lessons-from-running-local-llms",
+      "destination": "https://blog.kubesimplify.com/beyond-the-one-line-demo-seven-lessons-from-running-local-llms",
       "permanent": true,
       "has": [
         {
