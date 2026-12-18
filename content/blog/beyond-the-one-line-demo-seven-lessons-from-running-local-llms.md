@@ -4,8 +4,7 @@ seoTitle: "Running local LLMs: seven lessons on Ollama, llama.cpp, vLLM and Dock
 seoDescription: "One 4-bit file gave 94, 102 and 99 tokens per second in Ollama, llama.cpp and Docker Model Runner. Seven lessons and a live race from Open Source Summit Japan."
 datePublished: 2026-12-18T00:00:00.000Z
 slug: beyond-the-one-line-demo-seven-lessons-from-running-local-llms
-author: saiyam-pathak
-authors: ["saiyam-pathak", "saloni-narang"]
+author: saloni-narang
 tags: ["local-ai", "llm", "ollama", "vllm", "docker"]
 cover: /img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/cover.png
 draft: false
@@ -93,9 +92,9 @@ sponsor:
 
 **TL;DR:** We ran one 4-bit model file in Ollama, llama.cpp and Docker Model Runner and got 94, 102 and 99 tokens per second, because all three run llama.cpp code inside. Then we raced llama.cpp against vLLM live on an NVIDIA L4: with one user llama.cpp was 2.8 times faster, and with 64 users vLLM was ahead with 1,977 tokens per second in total against 1,208. So there is no fastest stack, and the right one depends on who your users are.
 
-Well, well, well, Open Source Summit Japan 2026 has come to an end, and we (Saiyam Pathak and Saloni Narang) gave [our talk](https://sched.co/2YNUC) in the last hour of the summit! Every local AI demo looks the same, you run one command, the text starts coming and everybody claps. But what happens when other people also start using that model?
+Open Source Summit Japan 2026 has come to an end, and Saiyam Pathak and I gave [our talk](https://sched.co/2YNUC) in the last hour of the summit. Every local AI demo looks the same, you run one command, the text starts coming and everybody claps. But what happens when other people also start using that model?
 
-In this blog, we'll walk you through the seven questions from the talk and the lab that you can run yourself. Every speed number here is one we measured ourselves, and when a number comes from someone else, we say whose it is.
+In this blog, I'll walk you through the seven questions from the talk and the lab that you can run yourself. Every speed number here is one we measured ourselves, and when a number comes from someone else, I say whose it is.
 
 ## 1. Why run locally?
 
@@ -105,13 +104,13 @@ And local does not mean private by itself. Researchers at SentinelLABS and Censy
 
 ## 2. Which model fits?
 
-Most of us copy and paste a model name, so let's read one first. In `Qwen4-35B-A3B:Q4_K_M`, **35B** is the number of parameters, and **A3B** means that only about 3 billion of them are active for each token. That is why it is fast, but all of them still have to sit in memory (do read the model card for the real size). To pick a model, take three to five real tasks from your own work and keep the smallest model that passes.
+Most of us copy and paste a model name, so let's read one first. In `Qwen4-35B-A3B:Q4_K_M`, **35B** is the number of parameters, and **A3B** means that only about 3 billion of them are active for each token. That is why it is fast, but all of them still have to sit in memory (read the model card for the real size). To pick a model, take three to five real tasks from your own work and keep the smallest model that passes.
 
 ## 3. What precision can you afford?
 
 The last part of that name, `Q4_K_M`, tells you which compressed copy you downloaded, and a smaller copy costs you some quality.
 
-![Chart: Llama 3 8B saved as six files from 8-bit to 2-bit. The drift from the 16-bit original stays small down to 4-bit, 0.03, and jumps to 0.81 at 2-bit](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/quality-slope-then-cliff.png)
+![Sketch of a bar chart: Llama 3 8B saved as six files from 8-bit to 2-bit. The drift from the 16-bit original stays small down to 4-bit, 0.03, and jumps to 0.81 at 2-bit](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/quality-slope-then-cliff.png)
 
 *Llama 3 8B saved as six files. The numbers are from the [llama.cpp project](https://github.com/ggml-org/llama.cpp/blob/master/tools/perplexity/README.md), we did not measure them.*
 
@@ -119,37 +118,37 @@ From 8 bits down to 4 bits the answers stay close to the original, and below tha
 
 ## 4. Which runtime matches your users?
 
-We hear "just run it with Ollama" a lot, but that one word hides a wrapper, an engine and a file. So we took one 4-bit file and ran it in three runtimes on Saiyam's DGX Spark (the full test is in [Day 5 of the Local LLM series](/blog/day-5-local-llm-inference-engines-wrappers-and-what-to-pick)):
+We hear "just run it with Ollama" a lot, but that one word hides a wrapper, an engine and a file. So we took one 4-bit file and ran it in three runtimes on Saiyam's DGX Spark (the full test is in [Day 5 of his Local LLM series](/blog/day-5-local-llm-inference-engines-wrappers-and-what-to-pick)):
 
 - **Ollama**: 94 tokens per second
 - **llama.cpp**: 102 tokens per second
 - **Docker Model Runner**: 99 tokens per second
 
-Yes you heard it right! Once warm (after the first request) they are within about 8 percent of each other, because all three run llama.cpp code inside.
+Once warm (after the first request) they are within about 8 percent of each other, because all three run llama.cpp code inside.
 
 The serving engines like vLLM and SGLang are built for many requests at the same time. One user gets less from them (they carry the full 16-bit weights, a file that is three times bigger), but they hardly slow down when more users join. In Tokyo we called it taxi or Shinkansen.
 
-![Slide: Taxi or Shinkansen. Ollama, llama.cpp and Docker Model Runner give 100 tokens per second alone and 23 each with 64 riders. vLLM and SGLang give 31 alone and still 31 each with 64 riders](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/taxi-or-shinkansen.png)
+![Sketch titled One user or many. Taxi (Ollama, llama.cpp, Docker Model Runner): 100 tokens per second for one user and 23 each with 64 users. Shinkansen (vLLM, SGLang): 31 for one user and 31 each with 64 users](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/taxi-or-shinkansen.png)
 
 *Measured on one DGX Spark on 30 November.*
 
 ### And when your user is an agent
 
-Saloni took this part of the talk. A chat model only gives you text back, but an agent runs commands and changes files on your laptop, with your user. So we showed [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/), where every agent gets its own microVM (a small virtual machine) with its own Linux kernel and its own Docker Engine (it is free to use), and we ran the same four commands on the laptop and inside a sandbox.
+This was my part of the talk. A chat model only gives you text back, but an agent runs commands and changes files on your laptop, with your user. So we showed [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/), where every agent gets its own microVM (a small virtual machine) with its own Linux kernel and its own Docker Engine (it is free to use), and we ran the same four commands on the laptop and inside a sandbox.
 
-![Slide: the same four commands on the laptop and in the sandbox. SSH keys 18 files against none, containers 10 against 0, a Darwin kernel against a Linux kernel, HTTP 200 against 403](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/same-commands-two-places.png)
+![Sketch of the same four commands on the laptop and in the sandbox. SSH keys: 18 files against none. Containers: 10 against 0. Kernel: Darwin against Linux. A request to example.org: 200 against 403](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/same-commands-two-places.png)
 
 *Run on our laptop on 2 December, with sbx 0.55.0 and the network policy set to deny-all.*
 
-The laptop had 18 files in the SSH folder and ten containers, and the sandbox had neither. Do commit your work first though, because the agent still works in your real project folder. On a cluster, the two open source projects we looked at for the same job are [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) and [Agent Substrate](https://github.com/agent-substrate/substrate).
+The laptop had 18 files in the SSH folder and ten containers, and the sandbox had neither. Commit your work first though, because the agent still works in your real project folder. On a cluster, the two open source projects we looked at for the same job are [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) and [Agent Substrate](https://github.com/agent-substrate/substrate).
 
 ## 5. How do you budget memory?
 
 If the model fits today, why does it crash next week? The weights never change, but the **KV cache** (the model's memory of the conversation) grows with the context and with every user. For Llama 3.1 70B, one user with a 32K context (about 32,000 tokens) needs 10 GiB of it, and ten users at 32K each need 100 GiB. Now your 128 GB machine is too small by 32 GB, and nobody changed the model.
 
-![Slide: memory as a bento box. Weights 42.5 GB, runtime and OS 10 GB, and a KV cache of 100 GiB for ten users at 32K context, which is 32 GB more than a 128 GB machine holds](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/memory-bento-box.png)
+![Sketch of a memory bar: weights 42.5 GB, OS 10 GB and a KV cache of 107 GB for ten users at 32K context, which is 32 GB more than a 128 GB machine holds](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/memory-bento-box.png)
 
-*Calculated with the formula on the slide.*
+*Calculated, not measured: 320 KiB of KV cache for each token of context.*
 
 ## 6. What should you measure?
 
@@ -168,15 +167,15 @@ People always ask how fast a model is, and our answer is, which clock do you mea
 
 We think much later than most people expect. In the run above, vLLM gave one request 38 tokens per second, and with 64 requests at the same time it gave 1,977 in total, which is 31 for each user. So batch first and buy hardware later.
 
-After that, the problem that comes first in real life is people, when several teams want the same GPU. Saiyam built exactly this with vCluster (and yes, this is a plug, Saiyam works at vCluster Labs): every team gets its own **tenant cluster** (its own API server, CRDs and RBAC), and every pod gets a portion of the GPU with [HAMi](https://github.com/Project-HAMi/HAMi), a CNCF project. To be honest, a portion is a limit and not a hard boundary, so this setup is for teams that trust each other, and a customer gets private nodes and whole GPUs. Do check out [the full setup](https://www.vcluster.com/blog/running-a-mini-ai-factory-on-two-bare-metal-gpu-servers) on the vCluster blog.
+After that, the problem that comes first in real life is people, when several teams want the same GPU. Saiyam showed one way to do it on a single NVIDIA L4: every team gets its own **tenant cluster** with vCluster (its own API server, CRDs and RBAC), and every pod gets a portion of the GPU with [HAMi](https://github.com/Project-HAMi/HAMi), a CNCF project. To be honest, a portion is a limit and not a hard boundary, so this setup is for teams that trust each other, and a customer should get its own nodes and whole GPUs. Saiyam wrote up the [full setup](https://www.vcluster.com/blog/running-a-mini-ai-factory-on-two-bare-metal-gpu-servers).
 
-![Slide: three teams on one GPU. Each team has its own tenant cluster, and its vLLM pod asks for a portion of GPU memory: 7,000, 7,000 and 5,000 MiB](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/ai-factory-three-teams-one-gpu.png)
+![Sketch of three teams on one GPU: each team has its own tenant cluster on one Kubernetes cluster, and their vLLM pods ask for 7,000, 7,000 and 5,000 MiB of the one GPU](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/ai-factory-three-teams-one-gpu.png)
 
 *Three teams on one GPU, from the talk.*
 
 ## Try the lab yourself
 
-The demo is in [our repository](https://github.com/saiyam1814/talks/tree/main/ossjapan2026), and you need not have a GPU to see our runs, only Node 20 or newer:
+The demo is in [our repository](https://github.com/saiyam1814/talks/tree/main/ossjapan2026), and you do not need a GPU to see our runs, only Node 20 or newer:
 
 ```bash
 git clone https://github.com/saiyam1814/talks
@@ -190,13 +189,13 @@ The buttons at the top replay our saved runs, and the README shows how to race i
 
 Let's put it all together. There is no fastest stack, so start with who the user is.
 
-![Decision tree by user. Just me: Ollama, LM Studio or llama.cpp. My app: Docker Model Runner. A team: vLLM or SGLang. An agent: any of these plus Docker Sandboxes](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/decision-tree.png)
+![Sketch of a decision tree. Just me: Ollama, LM Studio or llama.cpp. My app: Docker Model Runner. A team: vLLM or SGLang. An agent: any of these plus a sandbox](/img/blog/beyond-the-one-line-demo-seven-lessons-from-running-local-llms/decision-tree.png)
 
 *The decision tree from the talk.*
 
-And if the model does not fit on your machine, the order becomes -> a shorter context, a smaller file, a smaller model, and only then more machines.
+And if the model does not fit on your machine, the order is: a shorter context, a smaller file, a smaller model, and only then more machines.
 
-The recording of the talk is not out yet, we will add it here once it is. For the long version, there is Saiyam's [7 Days of Local LLM](/blog/series/7-days-of-dgx-spark) series and Saloni's [7 Days of Docker](/blog/series/7-days-of-docker). Give the lab a try and let us know what numbers you get on your machine. For more such articles, follow Kubesimplify!
+The recording of the talk is not out yet, I will add it here once it is. For the long version, there is Saiyam's [7 Days of Local LLM](/blog/series/7-days-of-dgx-spark) series and my [7 Days of Docker](/blog/series/7-days-of-docker). Give the lab a try and let us know what numbers you get on your machine.
 
 ## Links
 
