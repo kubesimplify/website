@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<defs></defs>
+<rect width="1600" height="620" fill="#ffffff"/>
+<text x="800" y="62" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="42" font-weight="800" fill="#172033" text-anchor="middle">Four clocks, not one speed number</text>
+<text x="800" y="100" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="22" font-weight="500" fill="#5c677d" text-anchor="middle">a runtime can win on one clock and lose on another</text>
+<rect x="70" y="150" width="345" height="330" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 69.9 151.5 Q 244.3 150.2 414.0 149.0 M 413.5 148.0 Q 417.1 318.0 413.5 478.7 M 413.8 480.2 Q 242.8 478.0 70.6 480.9 M 72.0 480.3 Q 72.1 313.9 71.1 151.7" stroke="#495057" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 70.0 150.1 Q 244.2 149.7 415.5 150.4 M 415.0 150.6 Q 413.8 314.5 414.8 479.5 M 414.5 481.0 Q 241.8 480.5 70.9 479.4 M 71.1 478.9 Q 68.8 316.2 70.8 150.5" stroke="#495057" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="242" y="196" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="17" font-weight="800" fill="#495057" text-anchor="middle">clock 1</text>
+<text x="242" y="246" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="30" font-weight="800" fill="#172033" text-anchor="middle">Startup</text>
+<text x="242" y="300" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">until the server</text>
+<text x="242" y="328" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">is ready</text>
+<path d="M 121.6 368.8 Q 240.1 370.3 365.2 370.0" stroke="#495057" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
+<text x="242" y="412" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">seconds for a small file,</text>
+<text x="242" y="438.6" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">minutes for a serving engine</text>
+<rect x="442" y="150" width="345" height="330" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 443.9 150.5 Q 614.7 152.1 786.3 150.6 M 786.4 150.1 Q 788.5 316.2 786.4 480.2 M 785.1 479.8 Q 615.6 481.2 440.2 481.3 M 443.0 480.2 Q 444.3 314.9 440.7 150.4" stroke="#1971c2" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 441.0 150.6 Q 613.3 151.7 787.7 149.8 M 787.2 151.0 Q 787.7 314.3 786.4 479.6 M 786.2 478.9 Q 614.2 480.0 441.3 479.7 M 442.3 480.1 Q 442.1 315.7 442.5 149.0" stroke="#1971c2" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="614" y="196" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="17" font-weight="800" fill="#1971c2" text-anchor="middle">clock 2</text>
+<text x="614" y="246" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="30" font-weight="800" fill="#172033" text-anchor="middle">First token</text>
+<text x="614" y="300" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">the model reads the</text>
+<text x="614" y="328" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">whole prompt first</text>
+<path d="M 493.8 368.5 Q 614.0 367.6 738.2 371.5" stroke="#1971c2" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
+<text x="614" y="412" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">a long prompt</text>
+<text x="614" y="438.6" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">waits longer</text>
+<rect x="814" y="150" width="345" height="330" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 813.5 150.6 Q 987.7 151.4 1160.5 150.2 M 1157.8 149.3 Q 1159.8 317.6 1157.4 480.2 M 1160.0 481.7 Q 989.1 480.4 812.7 481.6 M 815.5 481.4 Q 812.5 316.1 812.6 149.6" stroke="#5d8f00" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 813.5 150.9 Q 986.4 151.2 1158.2 150.5 M 1159.0 149.0 Q 1157.6 314.6 1158.9 481.1 M 1159.2 479.6 Q 987.1 480.8 814.2 479.8 M 814.8 480.9 Q 812.3 315.4 815.0 150.3" stroke="#5d8f00" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="986" y="196" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="17" font-weight="800" fill="#5d8f00" text-anchor="middle">clock 3</text>
+<text x="986" y="246" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="30" font-weight="800" fill="#172033" text-anchor="middle">Between tokens</text>
+<text x="986" y="300" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">the rhythm of the text</text>
+<text x="986" y="328" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">on the screen</text>
+<path d="M 864.3 370.1 Q 987.5 372.2 1107.4 370.4" stroke="#5d8f00" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
+<text x="986" y="412" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">what one user</text>
+<text x="986" y="438.6" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">feels</text>
+<rect x="1186" y="150" width="345" height="330" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 1187.1 151.3 Q 1359.2 150.7 1532.4 148.3 M 1530.2 148.8 Q 1532.3 316.0 1529.3 479.3 M 1531.5 479.1 Q 1361.5 478.5 1186.6 478.8 M 1184.3 479.5 Q 1183.7 315.0 1186.9 150.8" stroke="#d9480f" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 1186.5 150.6 Q 1357.0 151.2 1530.5 150.3 M 1529.9 149.2 Q 1530.1 313.6 1530.5 479.2 M 1530.6 479.2 Q 1358.4 478.3 1186.2 480.8 M 1186.9 480.0 Q 1186.2 313.9 1185.0 149.1" stroke="#d9480f" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="1358" y="196" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="17" font-weight="800" fill="#d9480f" text-anchor="middle">clock 4</text>
+<text x="1358" y="246" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="30" font-weight="800" fill="#172033" text-anchor="middle">Total throughput</text>
+<text x="1358" y="300" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">all the tokens</text>
+<text x="1358" y="328" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#172033" text-anchor="middle">for all the users</text>
+<path d="M 1234.8 371.6 Q 1360.5 370.9 1481.6 368.3" stroke="#d9480f" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="8 8"/>
+<text x="1358" y="412" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">what matters when</text>
+<text x="1358" y="438.6" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="19" font-weight="500" fill="#5c677d" text-anchor="middle">you serve a team</text>
+<text x="800" y="560" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="26" font-weight="800" fill="#172033" text-anchor="middle">If a benchmark shows you one number, three clocks are missing.</text>
+</svg>
