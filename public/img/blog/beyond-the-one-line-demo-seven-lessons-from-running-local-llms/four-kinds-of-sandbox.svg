@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690">
+<defs></defs>
+<rect width="1200" height="690" fill="#ffffff"/>
+<text x="600" y="60" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="38" font-weight="800" fill="#172033" text-anchor="middle">Four kinds of sandbox for an agent</text>
+<text x="600" y="96" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="middle">from the lightest (top) to the strongest isolation (bottom)</text>
+<rect x="50" y="130" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 49.3 131.3 Q 602.0 130.0 1150.3 128.1 M 1149.4 129.7 Q 1151.3 173.9 1148.1 216.8 M 1149.7 217.4 Q 602.9 218.1 50.1 217.7 M 51.8 218.6 Q 48.3 174.5 49.5 128.5" stroke="#495057" stroke-width="2.2" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 51.0 129.1 Q 600.2 128.7 1150.1 130.9 M 1150.4 128.9 Q 1149.4 175.6 1150.3 218.4 M 1148.9 219.1 Q 598.5 217.3 50.4 218.8 M 49.0 218.5 Q 49.9 172.7 50.3 129.0" stroke="#495057" stroke-width="1.2100000000000002" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="170" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="27" font-weight="800" fill="#172033" text-anchor="start">1 · rules on a process</text>
+<text x="84" y="202" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="start">the kernel refuses some of the agent's calls</text>
+<text x="1118" y="184" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#495057" text-anchor="end">your kernel</text>
+<rect x="50" y="236" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 49.8 234.9 Q 597.7 234.7 1148.7 236.1 M 1150.4 235.4 Q 1148.6 278.2 1149.5 322.7 M 1150.9 324.4 Q 598.7 324.4 49.9 325.1 M 50.0 323.0 Q 49.8 277.7 50.1 236.0" stroke="#d9480f" stroke-width="3.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 49.7 234.9 Q 598.2 234.8 1149.3 236.5 M 1150.3 236.1 Q 1148.5 279.1 1150.8 324.3 M 1149.9 323.1 Q 599.7 323.4 51.1 324.2 M 50.1 325.2 Q 51.7 281.8 49.0 235.3" stroke="#d9480f" stroke-width="1.87" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="276" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="27" font-weight="800" fill="#172033" text-anchor="start">2 · a container</text>
+<text x="84" y="308" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="start">its own files and network</text>
+<text x="1118" y="290" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#d9480f" text-anchor="end">your kernel</text>
+<rect x="50" y="342" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 48.9 343.5 Q 602.6 342.2 1151.0 343.5 M 1149.6 342.6 Q 1152.8 388.8 1150.7 430.3 M 1151.2 430.1 Q 600.0 431.9 51.6 431.5 M 50.2 431.8 Q 53.0 386.6 50.9 341.9" stroke="#1971c2" stroke-width="4.8" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 49.8 341.2 Q 598.6 341.2 1149.6 343.0 M 1149.5 341.1 Q 1148.7 385.1 1149.6 429.7 M 1150.5 430.0 Q 600.1 428.8 50.7 429.5 M 49.4 429.4 Q 51.4 385.5 49.5 341.2" stroke="#1971c2" stroke-width="2.64" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="382" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="27" font-weight="800" fill="#172033" text-anchor="start">3 · a kernel in user space</text>
+<text x="84" y="414" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="start">gVisor: few calls reach your real kernel</text>
+<text x="1118" y="396" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#1971c2" text-anchor="end">a second kernel</text>
+<rect x="50" y="448" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 48.7 448.4 Q 601.6 450.7 1149.1 449.0 M 1151.1 447.0 Q 1151.7 494.8 1151.5 536.0 M 1151.7 535.5 Q 600.6 536.0 48.3 536.9 M 49.2 536.6 Q 51.9 491.2 49.0 446.2" stroke="#087f5b" stroke-width="6.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 50.8 448.7 Q 601.2 449.3 1149.0 448.3 M 1149.5 447.3 Q 1148.2 491.9 1150.6 535.0 M 1150.4 536.4 Q 600.3 536.2 49.2 535.9 M 49.0 535.6 Q 48.3 492.5 51.1 447.7" stroke="#087f5b" stroke-width="3.5200000000000005" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="488" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="27" font-weight="800" fill="#172033" text-anchor="start">4 · a microVM</text>
+<text x="84" y="520" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="start">a small virtual machine</text>
+<text x="1118" y="502" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#087f5b" text-anchor="end">its own kernel</text>
+<text x="600" y="590" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="middle">stronger isolation costs more memory, start time or speed</text>
+<text x="600" y="644" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="middle">For any sandbox: whose kernel is it, what can it reach, where are the keys?</text>
+</svg>
