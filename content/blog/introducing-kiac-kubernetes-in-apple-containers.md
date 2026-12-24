@@ -50,6 +50,13 @@ kiac version
 
 If the Apple Container service is not running, `kiac doctor --fix` can help start it.
 
+This is a disposable lab. Run `kiac get clusters` first and choose a fresh name. If `metal-film` already exists, use a different name and substitute it consistently in all commands, including the `kiac-<name>` context and node VM names. The recorded output below keeps the original name from my demo. By default, KIAC adds the context to your usual kubeconfig and makes it current. To avoid changing that file, open a dedicated terminal and use one private, absolute kubeconfig file throughout the lab:
+
+```bash
+export LAB_DIR="$(mktemp -d)"
+export KUBECONFIG="$LAB_DIR/kubeconfig"
+```
+
 One thing I added in v0.15.0 is a dry run. Before you pull an image or start a VM you can see the exact configuration KIAC plans to use.
 
 ```bash
@@ -82,6 +89,11 @@ Now run the same command without `--dry-run`.
 kiac create cluster --name metal-film --distro k3s \
   --k8s-version 1.37 --workers 1 --cpus 2 \
   --memory 2G --cp-memory 3G
+```
+
+If creation fails, stop here and investigate the error. Do not proceed with an existing cluster. After successful creation, check the nodes:
+
+```bash
 kubectl --context kiac-metal-film get nodes
 ```
 
@@ -134,7 +146,7 @@ Once your cluster is running, you can explore the rest of the CLI:
 
 ![Dashboard from an earlier KIAC release](/img/blog/introducing-kiac-kubernetes-in-apple-containers/shot-kiac-ui.png)
 
-When finished, delete your disposable cluster:
+When finished, delete only the new disposable cluster you successfully created for this lab, using the same kubeconfig. Never delete a pre-existing cluster:
 
 ```bash
 kiac delete cluster --name metal-film

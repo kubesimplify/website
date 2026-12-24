@@ -65,7 +65,7 @@ xcrun swiftc --version
 command -v llama-server
 ```
 
-We'll use a small K3s cluster with one worker and keep our usual kubeconfig separate. Use this same shell environment throughout the lab (including cleanup).
+We'll use a small K3s cluster with one worker and keep our usual kubeconfig separate. Use this same shell environment throughout the lab (including cleanup). Run `kiac get clusters` first and choose a fresh disposable cluster name. If `metal-film` is already in use, pick a different name and substitute it throughout, including the `kiac-<name>` context and node VM names. The recorded output below keeps the original name from my demo.
 
 ```bash
 export LAB_DIR="$(mktemp -d)"
@@ -82,6 +82,11 @@ A dry run shows the selected backend and image before anything is created. Now r
 kiac create cluster --name metal-film --distro k3s \
   --k8s-version 1.37 --workers 1 --cpus 2 \
   --memory 2G --cp-memory 3G
+```
+
+If creation fails, stop and investigate the error. Do not proceed with a pre-existing cluster. Once the new cluster is created successfully, check the nodes:
+
+```bash
 kubectl --context kiac-metal-film get nodes
 ```
 
@@ -200,15 +205,27 @@ Remember that the underlying Apple GPU is shared with the rest of the Mac. Neith
 
 ## Clean up
 
-In the first terminal, while the service is still running:
+In the first terminal, while the host service is still running, delete the Pod and its ResourceClaim:
 
 ```bash
 kubectl --context kiac-metal-film delete -f "$LAB_DIR/gpu-native-inference.yaml"
+```
+
+If this fails, stop and resolve the error before continuing. A retained claim can keep the exclusive allocation reserved. Once both objects are removed, uninstall the native DRA integration:
+
+```bash
 kiac gpu native --state-dir "$NATIVE_STATE" uninstall --name metal-film
+```
+
+If uninstall fails, do not delete the cluster or stop the host service. Keep the service running (or restore it) and retry uninstall, so KIAC can finish revoking the lease and removing credentials. See the [v0.15.0 cleanup instructions](https://github.com/saiyam1814/kiac/blob/v0.15.0/docs/docs/gpu-native.html#L163-L173).
+
+Only after uninstall succeeds, stop the native service with Ctrl-C in its own terminal. Delete only the new disposable cluster you created for this lab, using the same kubeconfig. Never delete a pre-existing cluster:
+
+```bash
 kiac delete cluster --name metal-film
 ```
 
-Stop the native service with Ctrl-C in its own terminal. Keep the temporary state directory only as long as you need it. In my test I removed the disposable cluster and service after the demo.
+Keep the temporary state directory until cleanup is complete. In my test I removed the disposable cluster and service after the demo.
 
 ## What's next?
 
