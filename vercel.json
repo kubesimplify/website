@@ -607,6 +607,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/kiac-real-apple-gpu-kubernetes-dra",
+      "destination": "https://blog.kubesimplify.com/kiac-real-apple-gpu-kubernetes-dra",
+      "permanent": true
+    },
+    {
       "source": "/blog/ksctl-making-kubernetes-easy-across-clouds",
       "destination": "https://blog.kubesimplify.com/ksctl-making-kubernetes-easy-across-clouds",
       "permanent": true
@@ -2275,6 +2280,17 @@
     {
       "source": "/keptn-getting-started",
       "destination": "https://blog.kubesimplify.com/keptn-getting-started",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "kubesimplify.com"
+        }
+      ]
+    },
+    {
+      "source": "/kiac-real-apple-gpu-kubernetes-dra",
+      "destination": "https://blog.kubesimplify.com/kiac-real-apple-gpu-kubernetes-dra",
       "permanent": true,
       "has": [
         {

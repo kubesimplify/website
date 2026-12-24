@@ -125,6 +125,7 @@
 /blog/istio-service-mesh                                                               /istio-service-mesh  301!
 /blog/k8sgpt-tutorial-when-kubernetes-meets-ai                                         /k8sgpt-tutorial-when-kubernetes-meets-ai  301!
 /blog/keptn-getting-started                                                            /keptn-getting-started  301!
+/blog/kiac-real-apple-gpu-kubernetes-dra                                               /kiac-real-apple-gpu-kubernetes-dra  301!
 /blog/ksctl-making-kubernetes-easy-across-clouds                                       /ksctl-making-kubernetes-easy-across-clouds  301!
 /blog/kube-proxy-deep-dive                                                             /kube-proxy-deep-dive  301!
 /blog/kube-scheduler-deep-dive                                                         /kube-scheduler-deep-dive  301!
@@ -359,6 +360,7 @@
 /istio-service-mesh                                                               /blog/istio-service-mesh  200!
 /k8sgpt-tutorial-when-kubernetes-meets-ai                                         /blog/k8sgpt-tutorial-when-kubernetes-meets-ai  200!
 /keptn-getting-started                                                            /blog/keptn-getting-started  200!
+/kiac-real-apple-gpu-kubernetes-dra                                               /blog/kiac-real-apple-gpu-kubernetes-dra  200!
 /ksctl-making-kubernetes-easy-across-clouds                                       /blog/ksctl-making-kubernetes-easy-across-clouds  200!
 /kube-proxy-deep-dive                                                             /blog/kube-proxy-deep-dive  200!
 /kube-scheduler-deep-dive                                                         /blog/kube-scheduler-deep-dive  200!
