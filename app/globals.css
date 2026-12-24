@@ -24,6 +24,7 @@
   --border-medium: rgba(0, 0, 0, 0.1);
   --accent: var(--brand-cyan-dim);
   --accent-secondary: var(--brand-green-dim);
+  --hero-heading-accent: #137a72;
   --card-shadow: 0 1px 3px rgba(0,0,0,0.08);
   --card-shadow-hover: 0 12px 40px rgba(0,0,0,0.1);
 }
@@ -40,6 +41,7 @@
   --border-medium: rgba(255, 255, 255, 0.1);
   --accent: var(--brand-cyan);
   --accent-secondary: var(--brand-green);
+  --hero-heading-accent: #43e1b2;
   --card-shadow: 0 4px 20px rgba(0,0,0,0.3);
   --card-shadow-hover: 0 20px 60px rgba(5,202,255,0.1);
 }

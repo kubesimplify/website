@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { products } from '@/lib/products';
@@ -31,22 +30,6 @@ const stats = [
   { value: 'Free', label: 'Browser labs' },
 ];
 
-// Illustrative commands with plain-English descriptions, not fabricated output.
-const TERMINAL_SCENES = [
-  {
-    cmd: 'kiac create cluster --name dev --workers 1 --dry-run',
-    out: ['Preview a real Kubernetes cluster on Apple silicon.', 'No VM creation or image downloads.'],
-  },
-  {
-    cmd: 'kubectl upgrade --help',
-    out: ['Explore Kubernetes upgrade orchestration.', 'Review prerequisites before a real upgrade.'],
-  },
-  {
-    cmd: 'memwarden footprint',
-    out: ['Inspect the local memory daemon footprint.', 'No scan of your stored conversations.'],
-  },
-];
-
 const topics = [
   { title: 'Kubernetes tutorials', slug: 'kubernetes', desc: 'From Pods and Services to scheduling, troubleshooting and production operations.' },
   { title: 'Docker and containers', slug: 'docker', desc: 'Images, runtimes, Compose, networking and building containers.' },
@@ -63,67 +46,39 @@ const websiteSchema = {
 };
 
 /* ═══════════════════════════════════════════
-   TERMINAL SHOWCASE (CSS + tiny JS, no motion lib)
+   LEARNER STARTING POINTS
    ═══════════════════════════════════════════ */
 
-function TerminalShowcase() {
-  const [scene, setScene] = useState(0);
-  const [typed, setTyped] = useState(0);
-  const [showOut, setShowOut] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReducedMotion(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-  const current = TERMINAL_SCENES[scene];
+const startingPoints = [
+  { number: '01', title: 'Start with Kubernetes', description: 'Containers, clusters and core workloads.', href: '/learn/kubernetes', tag: 'Foundations' },
+  { number: '02', title: 'Explore AI infrastructure', description: 'Local models, GPUs and production inference.', href: '/learn/ai-infra', tag: 'AI & GPU' },
+  { number: '03', title: 'Build for real customers', description: 'DevOps, platforms and forward deployed engineering.', href: '/learn/forward-deployed-engineer', tag: 'FDE' },
+];
 
-  useEffect(() => {
-    if (reducedMotion) return;
-    if (typed < current.cmd.length) {
-      const t = setTimeout(() => setTyped((n) => n + 1), 28);
-      return () => clearTimeout(t);
-    }
-    const show = setTimeout(() => setShowOut(true), 250);
-    const next = setTimeout(() => {
-      setShowOut(false);
-      setTyped(0);
-      setScene((s) => (s + 1) % TERMINAL_SCENES.length);
-    }, 4200);
-    return () => { clearTimeout(show); clearTimeout(next); };
-  }, [typed, scene, current.cmd.length, reducedMotion]);
-
+function LearningShowcase() {
   return (
-    <div
-      className="rounded-2xl overflow-hidden border shadow-2xl w-full max-w-lg font-mono text-[13px] leading-relaxed"
-      style={{ background: '#0a0f1a', borderColor: 'var(--border-medium)' }}
-    >
-      <div className="flex items-center gap-2 px-4 py-3" style={{ background: '#111827' }}>
-        <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-        <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
-        <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 text-xs" style={{ color: '#64748b' }}>kubesimplify · example commands</span>
+    <aside aria-label="Popular starting points" className="w-full rounded-2xl border overflow-hidden" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-medium)', boxShadow: 'var(--card-shadow-hover)' }}>
+      <div className="px-5 sm:px-6 py-5 border-b" style={{ borderColor: 'var(--border-subtle)', background: 'var(--bg-elevated)' }}>
+        <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--text-secondary)' }}>Made for hands-on learners</p>
+        <h2 className="text-xl font-bold mt-1" style={{ color: 'var(--text-primary)' }}>Find your next lab</h2>
       </div>
-      <div className="px-5 py-5 min-h-[150px]">
-        <p style={{ color: '#e2e8f0' }}>
-          <span style={{ color: '#5CFF68' }}>$ </span>
-          {reducedMotion ? current.cmd : current.cmd.slice(0, typed)}
-          {!reducedMotion && <span className="terminal-caret" aria-hidden>▋</span>}
-        </p>
-        {(showOut || reducedMotion) && current.out.map((line) => (
-          <p key={line} style={{ color: '#94a3b8' }} className="mt-1">{line}</p>
+      <div className="p-2 sm:p-3">
+        {startingPoints.map(point => (
+          <Link key={point.number} href={point.href} className="group flex min-w-0 items-start gap-3 rounded-lg px-3 py-4 sm:px-4 hover:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px]" style={{ color: 'var(--text-primary)' }}>
+            <span aria-hidden="true" className="font-mono text-xs mt-1 shrink-0 rounded-md px-2.5 py-2" style={{ color: 'var(--text-primary)', background: 'var(--bg-elevated)' }}>{point.number}</span>
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-sm sm:text-base leading-snug">{point.title}</p>
+              <p className="text-xs sm:text-sm leading-relaxed mt-1" style={{ color: 'var(--text-secondary)' }}>{point.description}</p>
+            </div>
+            <span aria-hidden="true" className="shrink-0 mt-1 text-lg group-hover:translate-x-0.5 transition-transform">→</span>
+          </Link>
         ))}
-        {(showOut || reducedMotion) && (
-          <p className="mt-3">
-            <Link href="/products" className="text-xs font-semibold hover:underline" style={{ color: '#05CAFF' }}>
-              → explore the tools
-            </Link>
-          </p>
-        )}
       </div>
-    </div>
+      <div className="border-t px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2" style={{ borderColor: 'var(--border-subtle)' }}>
+        <span className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>Free to learn. Build at your pace.</span>
+        <Link href="/learn" className="text-xs font-bold underline underline-offset-4" style={{ color: 'var(--text-primary)' }}>All {paths.length} roadmaps →</Link>
+      </div>
+    </aside>
   );
 }
 
@@ -157,56 +112,37 @@ export default function Home() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(websiteSchema) }} />
       {/* ── HERO ─────────────────────────────── */}
-      <section className="hero-bg relative min-h-[92vh] flex items-center overflow-hidden">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="hero-glow-orb w-[500px] h-[500px] bg-[var(--accent)]/[0.07] top-[10%] left-[5%]" />
-          <div className="hero-glow-orb w-[600px] h-[600px] bg-[var(--accent-secondary)]/[0.07] top-[20%] right-[0%]" style={{ animationDelay: '4s' }} />
-          <div className="absolute inset-0 hero-grid" />
+      <section className="hero-bg relative isolate overflow-hidden border-b" style={{ borderColor: 'var(--border-subtle)' }}>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute inset-0 hero-grid opacity-40" style={{ maskImage: 'linear-gradient(to bottom, black, transparent 90%)' }} />
+          <div className="absolute rounded-full w-96 h-96 -right-16 -top-12 blur-[100px] bg-[#05CAFF]/10" />
         </div>
-
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-[11px] font-semibold tracking-[0.2em] uppercase backdrop-blur-sm mb-8"
-                style={{ borderColor: 'var(--border-medium)', background: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75 animate-ping" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent)]" />
-                </span>
-                Open source tools · Free education
+        <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 pt-24 sm:pt-32 lg:pt-36 pb-12 lg:pb-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
+            <div className="lg:col-span-7 min-w-0">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border px-3.5 py-2 text-[10px] sm:text-xs font-semibold tracking-wider uppercase mb-5 sm:mb-6" style={{ borderColor: 'var(--border-medium)', color: 'var(--text-secondary)', background: 'var(--bg-card)' }}>
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: 'var(--accent-secondary)' }} />
+                Open source · Free education
               </div>
-
-              <h1 className="text-display-lg">
-                Learn Kubernetes and AI infrastructure.{' '}
-                <span className="text-display-lg gradient-text-hero block">
-                  Build it yourself.
-                </span>
+              <h1 className="font-extrabold tracking-tight break-words" style={{ fontSize: 'clamp(2.4rem, 4.5vw, 4.35rem)', lineHeight: 1.07, letterSpacing: '-0.045em', color: 'var(--text-primary)' }}>
+                Learn Kubernetes.{' '}
+                <span className="block" style={{ color: 'var(--hero-heading-accent)' }}>Build AI systems.</span>
               </h1>
-
-              <p className="mt-8 text-lg max-w-2xl leading-relaxed mx-auto lg:mx-0" style={{ color: 'var(--text-secondary)' }}>
-                Kubesimplify is a free learning community for cloud native engineers. Start with containers and Kubernetes, practice with hands-on labs and books, then build toward platform engineering, local AI and GPU infrastructure. Explore the open source tools we maintain along the way.
+              <p className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed max-w-xl" style={{ color: 'var(--text-secondary)' }}>
+                Free, hands-on roadmaps, books and open source tools for Kubernetes, platform engineering and AI infrastructure. Learn by building, from your first container to production inference.
               </p>
-
-              <div className="mt-10 flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4">
-                <Link href="/learn" className="btn-primary px-8 py-4 rounded-xl text-base inline-flex items-center gap-2">
-                  <span>Choose a learning roadmap</span><span className="text-lg">→</span>
-                </Link>
-                <Link href="/resources#books" className="btn-secondary px-8 py-4 rounded-xl text-base">
-                  Explore the free books
-                </Link>
+              <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                <Link href="/learn" className="btn-primary px-6 py-3.5 rounded-xl text-sm sm:text-base inline-flex justify-center items-center gap-2">Explore roadmaps <span aria-hidden="true">→</span></Link>
+                <Link href="/resources#books" className="btn-secondary px-6 py-3.5 rounded-xl text-sm sm:text-base text-center">Get the free books</Link>
               </div>
             </div>
-
-            <div className="lg:col-span-5 hidden lg:flex justify-center">
-              <TerminalShowcase />
-            </div>
+            <div className="lg:col-span-5 min-w-0"><LearningShowcase /></div>
           </div>
-
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto lg:mx-0">
-            {stats.map((s) => (
-              <div key={s.label} className="py-5 px-4 rounded-xl border text-center lg:text-left" style={{ borderColor: 'var(--border-subtle)', background: 'var(--border-subtle)' }}>
-                <div className="text-3xl md:text-4xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{s.value}</div>
-                <div className="mt-1 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>{s.label}</div>
+          <div aria-label="Kubesimplify resources" className="mt-9 lg:mt-11 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {stats.map(stat => (
+              <div key={stat.label} className="min-w-0 rounded-lg border p-3.5 sm:p-4 text-center sm:text-left" style={{ borderColor: 'var(--border-subtle)', background: 'var(--bg-card)' }}>
+                <div className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>{stat.value}</div>
+                <div className="mt-0.5 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>{stat.label}</div>
               </div>
             ))}
           </div>
