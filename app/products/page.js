@@ -118,8 +118,7 @@ export default function ProductsPage() {
               Hands-on labs →
             </h2>
             <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Free interactive Killercoda scenarios, practice Kubernetes, CNPE exam prep, and
-              more, in a real terminal in your browser. No cluster required.
+              Free interactive Killercoda scenarios to practice Kubernetes in a real terminal in your browser. No cluster required.
             </p>
           </a>
         </div>

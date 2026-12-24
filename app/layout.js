@@ -15,17 +15,12 @@ const inter = Inter({
 export const metadata = {
   metadataBase: new URL('https://kubesimplify.com'),
   title: {
-    default: 'Kubesimplify - AI & Cloud Native Education',
+    default: 'Kubesimplify | Kubernetes, Cloud Native & AI Infrastructure Education',
     template: '%s | Kubesimplify',
   },
   description:
-    'Expert-led workshops, deep-dive technical content, and open source tools for Kubernetes, AI/ML infrastructure, and cloud native engineering teams. Trusted by Cisco, Sysdig, Chainguard & more.',
-  keywords: [
-    'kubernetes', 'cloud native', 'AI', 'machine learning', 'workshops',
-    'devops', 'CNCF', 'docker', 'gitops', 'kubecon', 'developer education',
-    'technical content', 'open source', 'platform engineering',
-  ],
-  authors: [{ name: 'Saiyam Pathak', url: 'https://twitter.com/saiyampathak' }],
+    'Learn Kubernetes, cloud native engineering and AI infrastructure with practical tutorials, free learning roadmaps, books, workshops and open source tools from practitioners.',
+  icons: { icon: '/img/favicon.ico' },
   creator: 'Kubesimplify',
   publisher: 'Kubesimplify',
   robots: {
@@ -44,15 +39,15 @@ export const metadata = {
     locale: 'en_US',
     url: 'https://kubesimplify.com',
     siteName: 'Kubesimplify',
-    title: 'Kubesimplify - AI & Cloud Native Education',
+    title: 'Kubesimplify | Kubernetes, Cloud Native & AI Infrastructure Education',
     description:
-      'Expert-led workshops, deep-dive content, and open source tools for Kubernetes, AI/ML, and the cloud native stack.',
+      'Practical Kubernetes, cloud native and AI infrastructure tutorials, books, roadmaps, workshops and open source tools.',
     images: [
       {
         url: 'https://kubesimplify.com/img/og.png',
         width: 1200,
         height: 630,
-        alt: 'Kubesimplify - AI & Cloud Native Education',
+        alt: 'Kubesimplify | Kubernetes, Cloud Native & AI Infrastructure Education',
       },
     ],
   },
@@ -60,13 +55,13 @@ export const metadata = {
     card: 'summary_large_image',
     site: '@kubesimplify',
     creator: '@saiyampathak',
-    title: 'Kubesimplify - AI & Cloud Native Education',
+    title: 'Kubesimplify | Kubernetes, Cloud Native & AI Infrastructure Education',
     description:
-      'Expert-led Kubernetes & AI workshops, technical content, and open source tools. 100K+ community.',
+      'Practical Kubernetes, cloud native and AI infrastructure tutorials, books, roadmaps, workshops and open source tools.',
     images: ['https://kubesimplify.com/img/og.png'],
   },
   alternates: {
-    canonical: 'https://kubesimplify.com',
+    canonical: 'https://kubesimplify.com/',
   },
   other: {
     'theme-color': '#05CAFF',
@@ -78,7 +73,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
+      '@type': ['Organization', 'EducationalOrganization'],
+      '@id': 'https://kubesimplify.com#org',
       name: 'Kubesimplify',
       url: 'https://kubesimplify.com',
       logo: 'https://kubesimplify.com/img/color.svg',
@@ -94,82 +90,12 @@ const jsonLd = {
         'https://x.com/kubesimplify',
         'https://www.linkedin.com/company/kubesimplify/',
         'https://github.com/kubesimplify',
-        'https://blog.kubesimplify.com',
       ],
       contactPoint: {
         '@type': 'ContactPoint',
         email: 'contact@kubesimplify.com',
         contactType: 'business',
       },
-    },
-    {
-      '@type': 'WebSite',
-      name: 'Kubesimplify',
-      url: 'https://kubesimplify.com',
-    },
-    {
-      '@type': 'EducationalOrganization',
-      name: 'Kubesimplify',
-      url: 'https://kubesimplify.com',
-      areaServed: 'Global',
-    },
-    {
-      '@type': 'VideoObject',
-      name: 'The Kubernetes Course 2025',
-      description: 'Complete Kubernetes course covering everything from basics to advanced concepts for 2025.',
-      thumbnailUrl: 'https://i.ytimg.com/vi/EV47Oxwet6Y/hqdefault.jpg',
-      uploadDate: '2025-01-01T00:00:00+00:00',
-      contentUrl: 'https://www.youtube.com/watch?v=EV47Oxwet6Y',
-      embedUrl: 'https://www.youtube.com/embed/EV47Oxwet6Y',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Kubesimplify',
-        logo: { '@type': 'ImageObject', url: 'https://kubesimplify.com/img/color.svg' },
-      },
-    },
-    {
-      '@type': 'VideoObject',
-      name: 'Master Kubernetes Operators with Kubebuilder',
-      description: 'Learn how to build Kubernetes operators using Kubebuilder framework with hands-on examples.',
-      thumbnailUrl: 'https://i.ytimg.com/vi/X5kkrIPr5Hk/hqdefault.jpg',
-      uploadDate: '2025-01-01T00:00:00+00:00',
-      contentUrl: 'https://www.youtube.com/watch?v=X5kkrIPr5Hk',
-      embedUrl: 'https://www.youtube.com/embed/X5kkrIPr5Hk',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Kubesimplify',
-        logo: { '@type': 'ImageObject', url: 'https://kubesimplify.com/img/color.svg' },
-      },
-    },
-    {
-      '@type': 'VideoObject',
-      name: 'DevOps Roadmap 2025: Your Step-by-Step Guide to Mastering DevOps in the Modern Era',
-      description: 'Your complete step-by-step guide to mastering DevOps in 2025 covering tools, practices, and career paths.',
-      thumbnailUrl: 'https://i.ytimg.com/vi/Tt_dqMu0sLM/hqdefault.jpg',
-      uploadDate: '2025-01-01T00:00:00+00:00',
-      contentUrl: 'https://www.youtube.com/watch?v=Tt_dqMu0sLM',
-      embedUrl: 'https://www.youtube.com/embed/Tt_dqMu0sLM',
-      publisher: {
-        '@type': 'Organization',
-        name: 'Kubesimplify',
-        logo: { '@type': 'ImageObject', url: 'https://kubesimplify.com/img/color.svg' },
-      },
-    },
-    {
-      '@type': 'Course',
-      name: 'Kubernetes, Cloud Native & AI Education',
-      description: 'Free hands-on workshops and tutorials on Kubernetes, AI/ML infrastructure, Docker, GitOps, and cloud native technologies.',
-      provider: {
-        '@type': 'Organization',
-        name: 'Kubesimplify',
-        url: 'https://kubesimplify.com',
-      },
-      isAccessibleForFree: true,
-      educationalLevel: 'Beginner to Advanced',
-      teaches: [
-        'Kubernetes', 'Docker', 'GitOps', 'AI/ML on Kubernetes',
-        'Platform Engineering', 'CNCF Projects', 'DevOps',
-      ],
     },
   ],
 };

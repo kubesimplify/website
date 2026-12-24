@@ -1,0 +1,91 @@
+{
+  "books": [
+    {
+      "id": "cnpe",
+      "title": "CNPE Scenarios and Solutions",
+      "subtitle": "Certified Cloud Native Platform Engineer",
+      "desc": "Build and operate developer platforms through practical GitOps, self-service APIs, observability, security and policy scenarios.",
+      "authors": "Saiyam Pathak & Vishal Anarase",
+      "authorNames": [
+        "Saiyam Pathak",
+        "Vishal Anarase"
+      ],
+      "url": "https://saiyampathak.gumroad.com/l/cnpe",
+      "image": "/img/books/cnpe.webp",
+      "imageWidth": 800,
+      "imageHeight": 450,
+      "tags": [
+        "CNPE",
+        "Platform engineering",
+        "GitOps"
+      ],
+      "details": "27 scenarios · 28 labs · 178-page PDF + EPUB",
+      "badge": "New",
+      "labs": {
+        "url": "https://kode.wiki/4BLdvJi",
+        "label": "Open free KodeKloud labs (sign-in required)"
+      }
+    },
+    {
+      "id": "cka",
+      "title": "CKA Scenarios and Solutions",
+      "subtitle": "Certified Kubernetes Administrator",
+      "desc": "Practice cluster setup, workloads, networking, storage, upgrades and troubleshooting with step-by-step solutions.",
+      "authors": "Saiyam Pathak",
+      "authorNames": [
+        "Saiyam Pathak"
+      ],
+      "url": "https://saiyampathak.gumroad.com/l/cka",
+      "image": "/img/books/cka.webp",
+      "imageWidth": 601,
+      "imageHeight": 960,
+      "tags": [
+        "CKA",
+        "Administration",
+        "Certification"
+      ],
+      "details": "38 scenarios · Kubernetes v1.37 · 129-page PDF"
+    },
+    {
+      "id": "cks",
+      "title": "CKS Scenarios and Solutions",
+      "subtitle": "Certified Kubernetes Security Specialist",
+      "desc": "Practice RBAC, Pod security, software supply chain security, cluster hardening and incident investigation in realistic exercises.",
+      "authors": "Saiyam Pathak",
+      "authorNames": [
+        "Saiyam Pathak"
+      ],
+      "url": "https://saiyampathak.gumroad.com/l/cksbook",
+      "image": "/img/books/cks.webp",
+      "imageWidth": 601,
+      "imageHeight": 960,
+      "tags": [
+        "CKS",
+        "Security",
+        "Certification"
+      ],
+      "details": "31 problems · Kubernetes v1.37 · 97-page PDF"
+    },
+    {
+      "id": "gpu",
+      "title": "GPU-Enabled Platforms on Kubernetes",
+      "subtitle": "GPU infrastructure and AI workloads",
+      "desc": "Learn how to design Kubernetes platforms for GPU workloads, including scheduling, isolation, sharing, security and multi-tenancy tradeoffs.",
+      "authors": "Daniele Polencic & Saiyam Pathak",
+      "authorNames": [
+        "Daniele Polencic",
+        "Saiyam Pathak"
+      ],
+      "url": "https://saiyampathak.gumroad.com/l/gpubook",
+      "image": "/img/book-cover.webp",
+      "imageWidth": 500,
+      "imageHeight": 500,
+      "tags": [
+        "GPU",
+        "Kubernetes",
+        "AI infrastructure"
+      ],
+      "details": "Architecture and operations · E-book"
+    }
+  ]
+}

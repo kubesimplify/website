@@ -3,6 +3,7 @@ title: "Introducing kiac: Real Kubernetes Nodes on Your Mac, Each Its Own Lightw
 seoTitle: "kiac: Kubernetes on Apple Containers with VM-Isolated Nodes"
 seoDescription: "kiac runs local Kubernetes on macOS where every node is its own lightweight VM via apple/container: kubeadm or k3s flavors, Cilium on a custom kernel, built-in LoadBalancer, Grafana, Gateway API, and clusters that survive reboots."
 datePublished: 2026-07-06T14:00:00.000Z
+dateModified: 2026-12-24T06:30:00.000Z
 slug: introducing-kiac-kubernetes-in-apple-containers
 author: saiyam-pathak
 cover: /img/blog/introducing-kiac-kubernetes-in-apple-containers/cover.png
@@ -175,13 +176,13 @@ kiac create cluster --name edge --distro k3s --workers 1
 kiac create cluster --name lab --cni cilium --kernel full --workers 2
 ```
 
-**k3s** takes the VM-per-node idea to its logical extreme: `rancher/k3s` runs as PID 1 inside each VM, with a sqlite datastore instead of etcd and its bundled servicelb, local-path storage, and metrics-server. No systemd layer, no kubeadm. A two-node cluster is up in about 30 seconds and the whole thing idles around 3.7GB of host RSS. One kiac-specific twist: kiac applies kindnet instead of k3s's default flannel, because flannel's bridge backend without `br_netfilter` breaks same-node service traffic on the stock kernel. The [k3s guide](https://saiyam1814.github.io/kiac/docs/k3s.html) has the details.
+**k3s** takes the VM-per-node idea to its logical extreme: `rancher/k3s` runs as PID 1 inside each VM, with a sqlite datastore instead of etcd and its bundled servicelb, local-path storage, and metrics-server. No systemd layer, no kubeadm. A two-node cluster is up in about 30 seconds and the whole thing idles around 3.7GB of host RSS. One kiac-specific twist: kiac applies kindnet instead of k3s's default flannel, because flannel's bridge backend without `br_netfilter` breaks same-node service traffic on the stock kernel. The [k3s guide](https://kiac.dev/docs/k3s.html) has the details.
 
 **Cilium** is the fun one, because it should not work here at all. Apple's bundled node kernel is monolithic with zero loadable modules, and it leaves out everything an eBPF CNI needs: no VXLAN or Geneve encapsulation, no `br_netfilter`, no BPF JIT, no BTF. There is no `modprobe`, so nothing can be added at runtime. On the stock kernel, Cilium's agent simply cannot bring up its datapath.
 
 The per-node-VM architecture is the way out. Since every node boots its own kernel, kiac can just boot a different one. `--kernel full` downloads a published kernel build (release `kernel-v6.12.28-full`, sha-pinned, cached under `~/.kiac/kernels`) that kiac builds in CI from kernel.org source: Apple's own config as the base, plus VXLAN, Geneve, `br_netfilter`, nf_tables, the BPF JIT with BTF, WireGuard, and kprobes compiled in. Same monolithic design, same fast boot, just with the networking features present. On that kernel, the full Cilium stack (Cilium plus the `--observability` and `--gateway` addons) comes up verified in 1m37s.
 
-The performance result was the surprise. Cilium's VXLAN overlay rides vmnet's fast path: around 285MB/s of cross-node pod-to-pod throughput, and about 1GB/s from the Mac straight to a pod. Counterintuitively, the encapsulated path is the fast one here; routed CNIs crawl on bulk cross-node transfers over vmnet, which kiac mitigates by assigning LoadBalancer IPs local to the pods they serve. If you want the full walkthrough, see the [Cilium guide](https://saiyam1814.github.io/kiac/docs/cilium.html) and [examples/cilium-cluster.md](https://github.com/saiyam1814/kiac/blob/main/examples/cilium-cluster.md).
+The performance result was the surprise. Cilium's VXLAN overlay rides vmnet's fast path: around 285MB/s of cross-node pod-to-pod throughput, and about 1GB/s from the Mac straight to a pod. Counterintuitively, the encapsulated path is the fast one here; routed CNIs crawl on bulk cross-node transfers over vmnet, which kiac mitigates by assigning LoadBalancer IPs local to the pods they serve. If you want the full walkthrough, see the [Cilium guide](https://kiac.dev/docs/cilium.html) and [examples/cilium-cluster.md](https://github.com/saiyam1814/kiac/blob/main/examples/cilium-cluster.md).
 
 Whatever the flavor, `--observability` adds Prometheus v3.5.0 and Grafana 12.0.2 with two provisioned dashboards on a LoadBalancer IP at `:3000`, and `--gateway` adds Gateway API v1.5.1 CRDs plus Traefik v3.7.6 with a ready-to-use Gateway. Both are verified on kubeadm, k3s, and Cilium clusters.
 
@@ -258,7 +259,7 @@ kiac delete cluster --name dev
 
 ## Clusters that survive a reboot
 
-Restart your Mac, then run `kiac resume cluster --name dev`. kiac boots the node VMs back up, waits for the API server, and heals everything a reboot breaks: control-plane certificate SANs, the kubeconfigs inside the VMs and on your Mac, and kube-proxy, even if `vmnet` handed out a whole new subnet while the cluster was down (verified across a subnet change in 46 seconds). Resume works on kubeadm clusters today; the [persistence docs](https://saiyam1814.github.io/kiac/docs/persistence.html) cover exactly what it repairs and why.
+Restart your Mac, then run `kiac resume cluster --name dev`. kiac boots the node VMs back up, waits for the API server, and heals everything a reboot breaks: control-plane certificate SANs, the kubeconfigs inside the VMs and on your Mac, and kube-proxy, even if `vmnet` handed out a whole new subnet while the cluster was down (verified across a subnet change in 46 seconds). Resume works on kubeadm clusters today; the [persistence docs](https://kiac.dev/docs/persistence.html) cover exactly what it repairs and why.
 
 ## A web console when you want one
 
@@ -270,7 +271,7 @@ Each cluster also gets a kubectl Console drawer, so you can fire off commands ag
 
 ![The embedded kubectl console](/img/blog/introducing-kiac-kubernetes-in-apple-containers/shot-kiac-console.png)
 
-The [dashboard docs](https://saiyam1814.github.io/kiac/docs/dashboard.html) have a full tour.
+The [dashboard docs](https://kiac.dev/docs/dashboard.html) have a full tour.
 
 ---
 
@@ -306,7 +307,7 @@ kiac is genuinely easy to contribute to: one Go binary with a clean `cmd/` + `pk
 Two other great ways in:
 
 - **Run the example guides and break them.** [cilium-cluster](https://github.com/saiyam1814/kiac/blob/main/examples/cilium-cluster.md), [k3s-cluster](https://github.com/saiyam1814/kiac/blob/main/examples/k3s-cluster.md), [chaos-drill](https://github.com/saiyam1814/kiac/blob/main/examples/chaos-drill.md), and [resume-drill](https://github.com/saiyam1814/kiac/blob/main/examples/resume-drill.md) are copy-pasteable end-to-end walkthroughs. If a step does not match what you see, that is an issue worth filing.
-- **Read the [contributing guide](https://saiyam1814.github.io/kiac/docs/contributing.html)** for the layout, test setup, and how a PR flows.
+- **Read the [contributing guide](https://kiac.dev/docs/contributing.html)** for the layout, test setup, and how a PR flows.
 
 And if you just run a cluster and something breaks, that is a contribution too: [open an issue](https://github.com/saiyam1814/kiac/issues) with the output of `kiac doctor`.
 
@@ -328,6 +329,6 @@ kiac create cluster --name lab --cni cilium --kernel full --workers 2
 ```
 
 - GitHub: [github.com/saiyam1814/kiac](https://github.com/saiyam1814/kiac)
-- Docs and site: [saiyam1814.github.io/kiac](https://saiyam1814.github.io/kiac/)
+- Docs and site: [kiac.dev](https://kiac.dev/)
 
 It is open source and MIT licensed. If you run a cluster on it, I would love to know what you break first. Issues and PRs welcome.

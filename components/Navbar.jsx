@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Absolute URLs so the same Navbar works correctly on both kubesimplify.com
@@ -10,6 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const navLinks = [
   { href: 'https://kubesimplify.com/products', label: 'Products' },
   { href: 'https://kubesimplify.com/learn', label: 'Learn' },
+  { href: 'https://kubesimplify.com/resources#books', label: 'Books' },
   { href: 'https://blog.kubesimplify.com', label: 'Blog' },
   { href: 'https://kubesimplify.com/workshops', label: 'Workshops' },
   { href: 'https://kubesimplify.com/partnerships', label: 'Partnerships' },
@@ -84,9 +84,9 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {navLinks.map((link) => {
-            const cls = "px-4 py-2 text-sm rounded-lg transition-colors";
+            const cls = "px-3 py-2 text-sm rounded-lg transition-colors";
             return link.external ? (
               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
                 className={cls} style={{ color: 'var(--text-secondary)' }}
@@ -117,7 +117,7 @@ export default function Navbar() {
           </a>
         </div>
 
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <ThemeToggle />
           <button
             className="relative w-10 h-10 flex items-center justify-center"
@@ -140,7 +140,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            className="md:hidden overflow-hidden navbar-blur"
+            className="lg:hidden overflow-hidden navbar-blur"
             style={{ borderTop: '1px solid var(--border-subtle)' }}
           >
             <div className="px-6 py-6 flex flex-col gap-2">

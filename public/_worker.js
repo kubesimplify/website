@@ -831,6 +831,17 @@ export default {
     // so the whole site can be reviewed from one dev server.
     const isBlogHost = url.hostname === 'blog.kubesimplify.com';
 
+    // Verified historical aliases. Keep them out of the canonical sitemap.
+    if (isBlogHost && path === '/newsletter') {
+      return Response.redirect('https://kubesimplify.com/' + search + '#newsletter', 301);
+    }
+    if (isBlogHost && (
+      path === '/best-practices-for-structuring-your-terraform-code' ||
+      path === '/blog/best-practices-for-structuring-your-terraform-code'
+    )) {
+      return Response.redirect(url.origin + '/a-simple-way-to-structure-your-terraform-code' + search, 301);
+    }
+
     // 1. Strip /blog/ prefix FIRST — before asset detection. Otherwise
     //    /blog/rss.xml looks like an asset, gets a 404 (no file at that path),
     //    and the Next.js 404 page's JS loops back to /blog/rss.xml.

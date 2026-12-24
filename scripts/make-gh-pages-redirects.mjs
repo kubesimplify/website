@@ -88,6 +88,18 @@ count++;
 writeRedirect(join(OUT, 'discord.html'), 'https://discord.gg/26Z384WSPB');
 count++;
 
+// 2c. Three historically linked URLs found in Search Console. Only map
+// intent-matching destinations, not blanket redirects to the homepage.
+writeRedirect(join(OUT, 'newsletter.html'), 'https://kubesimplify.com/#newsletter');
+writeRedirect(join(OUT, 'best-practices-for-structuring-your-terraform-code.html'),
+  BLOG + '/a-simple-way-to-structure-your-terraform-code');
+count += 2;
+// GitHub Pages has no server-side rewrite config. An equivalent directory
+// index gives the historical /about/ URL a working page with the existing
+// /about canonical instead of risking a /about ↔ /about/ redirect loop.
+mkdirSync(join(OUT, 'about'), { recursive: true });
+writeFileSync(join(OUT, 'about', 'index.html'), readFileSync(join(OUT, 'about.html')));
+
 // 3. /blog/<slug>.html + legacy /<slug>.html → blog subdomain
 for (const slug of slugs) {
   writeRedirect(join(OUT, 'blog', `${slug}.html`), `${BLOG}/${slug}`);
@@ -138,3 +150,36 @@ removeRscPayloads(join(OUT, 'blog'));
 console.log(`Generated ${count} redirect HTML pages for GitHub Pages deploy.`);
 console.log(`  /blog, /blogs, /blog/<slug> (×${slugs.length}), /<slug> (×${slugs.length}),`);
 console.log(`  plus tag/author/hub/series/page/authors/write paths.`);
+
+// 6. Publish only canonical, indexable main-domain URLs. The default Next
+// export serves blog.kubesimplify.com, so it has a blog-only sitemap. The
+// GitHub Pages artifact has different pages and must have its own sitemap.
+// Do not manufacture lastmod values for undated marketing/list pages.
+const mainSite = 'https://kubesimplify.com';
+const products = JSON.parse(readFileSync(join(ROOT, 'content', 'products.json'), 'utf8'));
+const paths = JSON.parse(readFileSync(join(ROOT, 'content', 'learning-paths.json'), 'utf8'));
+const mainPaths = [
+  '/', '/about', '/workshops', '/resources', '/partnerships', '/products',
+  '/learn', '/privacy',
+  ...products.products.map((p) => '/products/' + encodeURIComponent(p.slug)),
+  ...paths.paths.map((p) => '/learn/' + encodeURIComponent(p.slug)),
+];
+const xmlEsc = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+const entries = [...new Set(mainPaths)].map((path) =>
+  '  <url><loc>' + xmlEsc(mainSite + path) + '</loc></url>'
+);
+writeFileSync(join(OUT, 'sitemap.xml'), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...entries,
+  '</urlset>',
+  '',
+].join('\n'));
+const robotsPath = join(OUT, 'robots.txt');
+const blogRobots = readFileSync(robotsPath, 'utf8');
+const mainRobots = blogRobots.split(/\r?\n/)
+  .filter((line) => !/^Sitemap:/i.test(line))
+  .join('\n').trimEnd() + '\n\nSitemap: ' + mainSite + '/sitemap.xml\n';
+writeFileSync(robotsPath, mainRobots);
+console.log('Generated main-domain sitemap (' + entries.length + ' URLs) and robots.txt.');

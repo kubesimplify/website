@@ -5,7 +5,7 @@
       "name": "Kubernetes Roadmap",
       "emoji": "☸️",
       "level": "Zero to production",
-      "description": "The complete free Kubernetes roadmap, from your first pod to operators, storage, troubleshooting, and production operations. Built from our own course, workshops, articles, and labs.",
+      "description": "Free Kubernetes roadmap from the control plane and Pods to workloads, scheduling, storage, security, GitOps, troubleshooting and cluster operations. Build and verify skills on a disposable cluster.",
       "stages": [
         {
           "title": "Foundations",
@@ -27,10 +27,10 @@
               "workshop": "https://www.youtube.com/watch?v=PN3VqbZqmD8"
             }
           ],
-          "time": "1-2 weeks",
-          "outcome": "Explain to a colleague what the control plane does, and why pods (not containers) are the unit of scheduling.",
-          "mission": "Draw the architecture from memory: API server, etcd, scheduler, kubelet, and what talks to what.",
-          "intro": "Everything else builds on a mental model of the control plane. Start here even if you have used kubectl before."
+          "outcome": "Trace a Pod request from API server through scheduler and kubelet.",
+          "mission": "Draw the architecture, then create a Pod on a disposable cluster and inspect its events and the node assignment.",
+          "intro": "Start with the control plane and what happens when you create a Pod.",
+          "evidence": "One diagram with arrows and command output from kubectl describe pod."
         },
         {
           "title": "Run it locally",
@@ -51,12 +51,17 @@
             {
               "title": "Practice in your browser (Killercoda labs)",
               "lab": "https://killercoda.com/saiyampathak"
+            },
+            {
+              "title": "KIAC: install, launch and clean up an Apple Silicon lab",
+              "doc": "https://kiac.dev/docs/getting-started.html",
+              "id": "kiac-doc"
             }
           ],
-          "time": "a weekend",
-          "outcome": "Spin up and destroy multi-node clusters without fear.",
-          "mission": "Create a 3-node cluster, kill a node, and watch what happens to its pods.",
-          "intro": "Theory sticks when you break things. Get a cluster you can destroy without fear."
+          "outcome": "Create, inspect and delete a multi-node cluster.",
+          "mission": "Create a cluster with at least one worker, deploy two replicas, stop or remove a disposable worker, and compare scheduling and readiness before restoring it.",
+          "intro": "Use an isolated cluster so that failure and cleanup are safe.",
+          "evidence": "Node and Pod listings before and after; verify the cluster and temporary resources are removed."
         },
         {
           "title": "Workloads & services",
@@ -90,22 +95,26 @@
               "workshop": "https://www.youtube.com/watch?v=9KC4Jgtz_j4"
             },
             {
-              "title": "Autoscaling: HPA, VPA, KEDA, and when each applies",
-              "planned": true
+              "title": "Workload autoscaling: HPA, VPA and node capacity",
+              "doc": "https://kubernetes.io/docs/concepts/workloads/autoscaling/",
+              "id": "workload-autoscaling",
+              "note": "Official Kubernetes concepts. VPA and node autoscaling have separate components."
             },
             {
-              "title": "Progressive delivery: rolling, blue-green, and canary releases",
-              "planned": true
+              "title": "Rolling updates, rollout status and rollback",
+              "doc": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+              "id": "rolling-update"
             },
             {
-              "title": "Cluster essentials: cert-manager, external-dns, and the add-ons every cluster runs",
-              "planned": true
+              "title": "Cluster essentials: certificates and issuer lifecycle",
+              "doc": "https://cert-manager.io/docs/",
+              "id": "certificate-management"
             }
           ],
-          "time": "2-3 weeks",
-          "outcome": "Deploy a stateful app with services in front and explain the full traffic path.",
-          "mission": "Deploy an app plus a database, expose it via ClusterIP, NodePort, and Ingress, and explain the difference.",
-          "intro": "Now that you have a cluster, learn how apps actually run on it and how traffic reaches them."
+          "outcome": "Choose a workload controller, expose it and make a rollout observable.",
+          "mission": "Deploy an app plus database; test a ClusterIP with a client Pod, inspect EndpointSlices, then perform a successful rollout and a deliberate rollback.",
+          "intro": "Learn workloads and Service routing before adding a mesh or autoscaler.",
+          "evidence": "Manifests, successful request, endpoint listings and rollout history."
         },
         {
           "title": "Internals",
@@ -129,12 +138,17 @@
             {
               "title": "The Kubernetes API, practically",
               "blog": "practical-guide-to-kubernetes-api"
+            },
+            {
+              "title": "Inspect the API resources and reconciliation contracts",
+              "doc": "https://kubernetes.io/docs/concepts/workloads/",
+              "id": "workloads-reference"
             }
           ],
-          "time": "2-3 weeks",
-          "outcome": "Answer 'what happens when I kubectl apply' end to end, from API server to running container.",
-          "mission": "Follow one pod from apply to Running: watch the events, the scheduler decision, and the kubelet start.",
-          "intro": "You can use Kubernetes; now learn what it does under the hood, because that is what debugging demands."
+          "outcome": "Explain the differences among desired state, observed state and workload readiness.",
+          "mission": "Create a Pod with an unsatisfiable node selector. Use events to find the cause, then change the selector in its template and observe scheduling.",
+          "intro": "Look at the scheduler decision and controller state instead of guessing.",
+          "evidence": "A short event timeline with the corrective change and healthy outcome."
         },
         {
           "title": "Storage & secrets",
@@ -156,14 +170,15 @@
               "video": "https://www.youtube.com/watch?v=wN1zJASjQDA"
             },
             {
-              "title": "CSI from scratch: how volumes really attach (article)",
-              "planned": true
+              "title": "Persistent volumes and CSI-backed storage",
+              "doc": "https://kubernetes.io/docs/concepts/storage/volumes/",
+              "id": "storage-types"
             }
           ],
-          "time": "1-2 weeks",
-          "outcome": "Choose the right secrets approach for a team and defend the choice.",
-          "mission": "Wire External Secrets or Sealed Secrets into a demo app end to end.",
-          "intro": "Stateless is easy. Real systems have state and credentials, and this is where clusters get hurt."
+          "outcome": "Provision storage and inject a test Secret without treating base64 as encryption.",
+          "mission": "Write a known value to a PVC, recreate the Pod, confirm it persists, and inject a dummy secret using a read-only mount; never log it.",
+          "intro": "Separate persistence, configuration, credentials and backup responsibilities.",
+          "evidence": "PVC/PV status, successful exact-value read after recreation, and cleanup."
         },
         {
           "title": "Operators & CRDs",
@@ -185,10 +200,10 @@
               "blog": "perform-crud-operations-on-kubernetes-using-golang"
             }
           ],
-          "time": "2-4 weeks",
-          "outcome": "Read any operator's CRDs and predict what its reconcile loop will do.",
-          "mission": "Build a tiny operator with Kubebuilder that labels namespaces, and break its reconcile loop on purpose.",
-          "intro": "Kubernetes' real power is extending the API itself. This is how the ecosystem you use every day is built."
+          "outcome": "Explain desired state, resourceVersion, owner references and idempotent reconciliation.",
+          "mission": "Build a small namespaced controller using Kubebuilder; change the target object twice and prove that repeat reconciliations converge.",
+          "intro": "Controllers reconcile; they should tolerate repeated events.",
+          "evidence": "Controller tests and two observations of the same converged object."
         },
         {
           "title": "Security",
@@ -218,14 +233,25 @@
               "blog": "the-ultimate-guide-to-audit-logging-in-kubernetes-from-setup-to-analysis"
             },
             {
-              "title": "Policy as code in 2026: Kyverno and ValidatingAdmissionPolicy",
-              "planned": true
+              "title": "Policy as code: ValidatingAdmissionPolicy",
+              "doc": "https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/",
+              "id": "admission-policy"
+            },
+            {
+              "title": "Kubernetes security checklist",
+              "doc": "https://kubernetes.io/docs/concepts/security/security-checklist/",
+              "id": "security-checklist"
+            },
+            {
+              "title": "CKS scenario book and practice",
+              "book": "https://saiyampathak.gumroad.com/l/cksbook",
+              "id": "cks-book"
             }
           ],
-          "time": "2-3 weeks",
-          "outcome": "Harden a cluster with RBAC, network policies, and admission control, and know which audit logs matter.",
-          "mission": "Lock down a namespace so a compromised pod can reach nothing except its own database.",
-          "intro": "With workloads running, lock them down. Everything here comes up in real audits and real incidents."
+          "outcome": "Use RBAC, network policies and admission validation with least privilege.",
+          "mission": "On a CNI that enforces NetworkPolicy, restrict namespace traffic; use kubectl auth can-i to test the proposed role, and submit an invalid object to an admission rule.",
+          "intro": "Make restrictions testable from both allowed and denied clients.",
+          "evidence": "An allow/deny matrix with actual outputs and no production credentials."
         },
         {
           "title": "Production operations",
@@ -267,31 +293,51 @@
               "product": "srelens"
             },
             {
-              "title": "Written troubleshooting playbook: common failures, fast diagnosis",
-              "planned": true
+              "title": "Troubleshoot applications and cluster DNS",
+              "doc": "https://kubernetes.io/docs/tasks/debug/debug-application/",
+              "id": "debug-app"
             },
             {
-              "title": "Multi-cluster and cell-based architectures: how large platforms scale",
-              "planned": true
+              "title": "Production topology: availability, capacity and operational trade-offs",
+              "doc": "https://kubernetes.io/docs/setup/production-environment/",
+              "id": "production-topology"
             },
             {
-              "title": "Backup and disaster recovery that actually restores",
-              "planned": true
+              "title": "etcd backup and disaster recovery",
+              "doc": "https://etcd.io/docs/v3.6/op-guide/recovery/",
+              "id": "restore-etcd",
+              "note": "Use the recovery documentation corresponding to your own etcd version; never test on a live shared control plane."
+            },
+            {
+              "title": "GitOps delivery and drift recovery",
+              "path": "devops",
+              "id": "gitops-cross-path"
+            },
+            {
+              "title": "CKA scenario book and practice",
+              "book": "https://saiyampathak.gumroad.com/l/cka",
+              "id": "cka-book"
             }
           ],
-          "time": "ongoing",
-          "outcome": "Debug a broken cluster under pressure and upgrade one without downtime.",
-          "mission": "Break your local cluster on purpose (kill etcd, wedge a node) and recover it.",
-          "intro": "The final stretch: keeping clusters alive under pressure. Upgrades, observability, chaos, and 3am debugging."
+          "outcome": "Diagnose failures, define recovery checks, and validate rollback and restore.",
+          "mission": "On an isolated environment, create a test dataset and independent snapshot, break app access, restore the backup, and compare actual data; write what recovered first and what did not.",
+          "intro": "Restore data, not merely a green dashboard.",
+          "evidence": "Incident timeline, exact restored-data comparison, and measured recovery time for the lab only."
         }
-      ]
+      ],
+      "audience": "Developers, operators and certification learners.",
+      "prerequisites": [
+        "Basic Linux command line and containers; start with the Docker roadmap if they are new to you.",
+        "A disposable kind or K3s cluster or browser lab; no production access needed."
+      ],
+      "capstone": "Operate a small app with a database: deploy, route traffic, scale, restrict access, upgrade, intentionally break and recover it. Keep manifests, checks, and incident/restore notes."
     },
     {
       "slug": "docker",
       "name": "Docker & Containers Roadmap",
       "emoji": "🐳",
       "level": "Beginner to advanced",
-      "description": "Containers from first principles: what docker run actually does, how images become a supply chain, networking, Compose, and modern image building. Workshop, video series, and deep-dive articles.",
+      "description": "Learn containers from Linux isolation through Dockerfiles, image provenance, runtime security, networking, persistent state and Compose. Practice with a real multi-service application.",
       "stages": [
         {
           "title": "First principles",
@@ -315,12 +361,17 @@
             {
               "title": "Docker Series (playlist)",
               "playlist": "https://www.youtube.com/playlist?list=PL5uLNcv9SibBZj30yqG01a7A4_MXSyGK3"
+            },
+            {
+              "title": "Linux cgroup v2: inspect how resources are constrained",
+              "doc": "https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html",
+              "id": "cgroup-v2"
             }
           ],
-          "time": "1 week",
-          "outcome": "Explain what a container actually is: namespaces, cgroups, and a tarball.",
-          "mission": "Explain docker run flag by flag, or run a container with unshare and chroot, no Docker.",
-          "intro": "A container is not a VM. Understand the primitives and everything else stops being magic."
+          "outcome": "Distinguish images, running containers, namespaces and cgroups.",
+          "mission": "Run a disposable container, inspect its process and resource settings, and on Linux verify its cgroup limits.",
+          "intro": "Learn what a container shares with the host before treating it as a VM.",
+          "evidence": "A diagram and inspection output showing one configured CPU or memory limit."
         },
         {
           "title": "Images done right",
@@ -346,10 +397,10 @@
               "blog": "building-a-zero-cve-strategy"
             }
           ],
-          "time": "1 week",
-          "outcome": "Cut an image in half and know exactly what is inside everything you ship.",
-          "mission": "Take any real Dockerfile and reduce the final image size by 50% with multi-stage builds.",
-          "intro": "Your image is your supply chain. Learn to build small, fast, and verifiable."
+          "outcome": "Create a build with explicit base versions, a multi-stage layout and a repeatable verification step.",
+          "mission": "Build and run the same app before and after a multi-stage Dockerfile; compare sizes and scan results while keeping the functional test identical.",
+          "intro": "A small image is useful only if it is reproducible and meets the application's needs.",
+          "evidence": "Dockerfiles, build commands, measured sizes, and scan results with the scanner/date."
         },
         {
           "title": "Networking & state",
@@ -363,10 +414,10 @@
               "blog": "day-4-breaking-isolation-on-purpose-volumes-networks-and-the-real-world"
             }
           ],
-          "time": "3-4 days",
-          "outcome": "Debug 'container cannot reach X' methodically instead of restarting things.",
-          "mission": "Connect two containers across a user-defined network and trace how the packets flow.",
-          "intro": "Containers are isolated until they need to talk and remember things. This is where most confusion lives."
+          "outcome": "Choose a user-defined network and a named volume.",
+          "mission": "Run an app and database on the same custom network, access the database only by its service name, and prove a known record survives recreation.",
+          "intro": "Persistent data must be tested separately from container lifetime.",
+          "evidence": "Commands and the same record before and after container recreation."
         },
         {
           "title": "Multi-container & beyond",
@@ -380,27 +431,40 @@
               "blog": "day-7-ship-it-and-what-comes-next"
             },
             {
-              "title": "Runtime security: capabilities, seccomp, and what containers can really do",
-              "planned": true
+              "title": "Container runtime security and Linux capabilities",
+              "doc": "https://docs.docker.com/engine/security/",
+              "id": "runtime-security"
             },
             {
-              "title": "From Compose to Kubernetes: migration guide",
-              "planned": true
+              "title": "Kubernetes basics: migrate the application concepts, not the YAML blindly",
+              "doc": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+              "id": "compose-k8s"
+            },
+            {
+              "title": "Docker default seccomp profile and syscall restrictions",
+              "doc": "https://docs.docker.com/engine/security/seccomp/",
+              "id": "seccomp"
             }
           ],
-          "time": "1 week",
-          "outcome": "Compose a full stack, and recognize the moment you have outgrown Compose.",
-          "mission": "Ship a 3-service app with Compose, then write down what would break at scale.",
-          "intro": "Real apps are several containers. Compose them, ship them, and know when to graduate to Kubernetes."
+          "outcome": "Run a multi-service stack, verify health and describe what changes on Kubernetes.",
+          "mission": "Build a Compose app with health checks, non-root execution where supported and a persistent store. Simulate one service failure and recover it, then stop/delete the disposable stack.",
+          "intro": "Compose is a local integration contract; production deployments introduce additional failure modes.",
+          "evidence": "Compose file, health check and recovery evidence, plus a short mapping to Kubernetes controllers/services."
         }
-      ]
+      ],
+      "audience": "New container users and developers shipping applications.",
+      "prerequisites": [
+        "A Linux VM, Docker Desktop or compatible local engine; the kernel exercises require Linux.",
+        "Basic terminal commands and a small app to containerize."
+      ],
+      "capstone": "Package a multi-service app, test its network and durable data, publish only if desired, and document reproducible image builds plus cleanup."
     },
     {
       "slug": "devops",
       "name": "DevOps Roadmap",
       "emoji": "🛠️",
       "level": "Complete beginner friendly",
-      "description": "The free DevOps roadmap people actually finish: Linux, Git, networking, CI/CD, GitOps, IaC, monitoring, and platform engineering, in the right order. Videos and articles from our own catalog.",
+      "description": "Learn DevOps with Linux, Git, CI/CD, infrastructure as code, Kubernetes, GitOps, observability, SRE and platform engineering. Build one end-to-end delivery pipeline.",
       "stages": [
         {
           "title": "The ground floor",
@@ -426,10 +490,10 @@
               "blog": "networking-fundamentals-for-devops"
             }
           ],
-          "time": "2-4 weeks",
-          "outcome": "Live in a terminal: navigate, script, and debug basic networking without copy-paste.",
-          "mission": "Write a shell script that health-checks a service and alerts when it goes down.",
-          "intro": "Every tool later in this path assumes you are comfortable in a terminal. Build that comfort first."
+          "outcome": "Use Linux, Git-friendly scripts and networking tools to isolate a basic failure.",
+          "mission": "Write a health-check script with a timeout, exit status and structured result; test success, delayed response and connection refused.",
+          "intro": "Get comfortable with the actual operating environment, not just cloud consoles.",
+          "evidence": "Three repeatable test results and an explanation of each failure."
         },
         {
           "title": "Version control & automation",
@@ -459,10 +523,10 @@
               "blog": "supply-chain-security-using-slsa-part-1-fundamentals"
             }
           ],
-          "time": "2 weeks",
-          "outcome": "Ship code through a pipeline you built yourself.",
-          "mission": "Build a GitHub Actions pipeline that tests, builds, and pushes an image on every commit.",
-          "intro": "Git is the center of everything modern delivery does. Automate around it."
+          "outcome": "Build a pipeline that tests changes, produces a versioned artifact and restricts publication.",
+          "mission": "In a sandbox repository add tests, lint, image build and a deliberate failing test. Verify that a failed step prevents publishing.",
+          "intro": "Make automation observable and safe; don't publish images for every untrusted PR.",
+          "evidence": "CI workflow and logs showing one successful and one intentionally failed run."
         },
         {
           "title": "Infrastructure as code",
@@ -488,10 +552,10 @@
               "blog": "how-get-started-with-hashicorp-vault"
             }
           ],
-          "time": "2-3 weeks",
-          "outcome": "Recreate your entire environment from a git repo, on purpose, twice.",
-          "mission": "Provision and destroy a full environment twice; the second time should be boring.",
-          "intro": "Clicking through consoles does not scale and does not repeat. Make infrastructure a git repo."
+          "outcome": "Explain plan, apply, drift, state and secret boundaries.",
+          "mission": "Use OpenTofu or Terraform against a local sandbox or chosen test account; plan, apply, change one property, review the diff and destroy only the sandbox you created.",
+          "intro": "Infrastructure code should have reviewable changes and a recovery plan.",
+          "evidence": "Redacted plan/apply logs, clean post-destroy state, and notes on credentials and cost."
         },
         {
           "title": "GitOps & Kubernetes",
@@ -513,10 +577,10 @@
               "path": "kubernetes"
             }
           ],
-          "time": "2-3 weeks",
-          "outcome": "Explain why git is the source of truth and make a cluster converge to it.",
-          "mission": "Set up Argo CD to deploy an app, then break the live state and watch it heal itself.",
-          "intro": "Combine the last two stages: git becomes the source of truth for what runs in the cluster."
+          "outcome": "Deploy versioned manifests and explain drift detection and remediation.",
+          "mission": "Use Argo CD in a disposable cluster, apply a tracked revision, introduce a harmless live change, reconcile and demonstrate rollback from Git.",
+          "intro": "Git is the desired-state input; reconciliation is not a replacement for tests or approvals.",
+          "evidence": "Git commits plus visible application health/sync and rollback results."
         },
         {
           "title": "Observe & platform",
@@ -538,27 +602,51 @@
               "blog": "platform-engineering-demystified-navigating-the-basics"
             },
             {
-              "title": "SRE fundamentals: SLOs, error budgets, on-call",
-              "planned": true
+              "title": "SRE fundamentals: define service-level indicators and objectives",
+              "doc": "https://sre.google/workbook/implementing-slos/",
+              "id": "slo-workbook"
             },
             {
-              "title": "Build an internal developer platform: golden paths and Backstage",
-              "planned": true
+              "title": "Golden paths: build a reusable Backstage software template",
+              "doc": "https://backstage.io/docs/features/software-templates/",
+              "id": "software-templates"
+            },
+            {
+              "title": "OpenTelemetry: metrics, logs, traces and instrumentation",
+              "doc": "https://opentelemetry.io/docs/concepts/signals/",
+              "id": "telemetry-signals"
+            },
+            {
+              "title": "CNPE scenario book: platform engineering practice",
+              "book": "https://saiyampathak.gumroad.com/l/cnpe",
+              "id": "cnpe-book"
+            },
+            {
+              "title": "CNPE browser labs (KodeKloud)",
+              "lab": "https://kode.wiki/4BLdvJi",
+              "id": "cnpe-labs",
+              "note": "External KodeKloud course; account requirements may apply."
             }
           ],
-          "time": "ongoing",
-          "outcome": "Answer 'is it healthy?' with dashboards and SLOs, not vibes.",
-          "mission": "Instrument one service end to end: metrics, logs, one dashboard, and one alert that actually matters.",
-          "intro": "Shipping is half the job. Now measure it, and pave the road so others ship faster."
+          "outcome": "Define one useful SLO and a golden path that makes delivery repeatable.",
+          "mission": "Instrument your app, define a latency or availability SLI, inject a test failure and alert on a meaningful signal; document the runbook and template a new service.",
+          "intro": "Operate for users, not for the number of dashboards.",
+          "evidence": "A dashboard with labeled units/window, SLO calculation, alert evidence, and README for the reusable template."
         }
-      ]
+      ],
+      "audience": "Developers moving toward DevOps, SRE or platform engineering.",
+      "prerequisites": [
+        "Basic Linux, shell, networking and Git; use the Docker roadmap before building images.",
+        "An isolated Git repository and local/test environment; cloud deployments are optional and may incur costs."
+      ],
+      "capstone": "Turn a small service into a delivery pipeline: tests, build, reproducible environment, GitOps deployment, useful SLO and rollback. Document ownership and runbooks."
     },
     {
       "slug": "ai-infra",
       "name": "AI Infrastructure Roadmap",
       "emoji": "🧠",
       "level": "The 2026 skillset",
-      "description": "LLMs and GPUs the way production runs them: local inference foundations, GPU sharing, the MLOps stack real platforms are built on (Kubeflow, KServe, batch scheduling), and LLMOps/AIOps for day 2.",
+      "description": "Learn AI infrastructure from local model inference, quantization and GPU resource allocation to MLOps, production serving, observability and safe tool integration. Use measured examples, not hardware assumptions.",
       "stages": [
         {
           "title": "Local LLM foundations",
@@ -586,12 +674,22 @@
             {
               "title": "Docker Model Runner: local AI app, no API keys (video)",
               "video": "https://www.youtube.com/watch?v=ANyZCmRktbY"
+            },
+            {
+              "title": "llmfit: shortlist models for your machine",
+              "doc": "https://github.com/AlexsJones/llmfit",
+              "id": "llmfit"
+            },
+            {
+              "title": "Measure Ollama model loading, prompt evaluation and generation",
+              "doc": "https://docs.ollama.com/api/generate",
+              "id": "ollama-api"
             }
           ],
-          "time": "1-2 weeks",
-          "outcome": "Run a model locally and explain tokens per second, quantization, and the memory math.",
-          "mission": "Run the same model at two quantization levels and measure the speed and quality difference.",
-          "intro": "Before Kubernetes, GPUs, or platforms: understand how inference actually works on hardware you control."
+          "outcome": "Distinguish weights, KV cache and runtime memory, and compare fit, speed and quality.",
+          "mission": "Choose two available models or supported quantizations that fit. Use the same context and five hand-scored tasks, including an unknown case; run cold and warm and preserve timings.",
+          "intro": "Begin with the task, model fit and inference behavior before buying hardware.",
+          "evidence": "Hardware/runtime/model versions, memory estimate vs observed use, quality table and time-to-first-output or generation timing depending on engine."
         },
         {
           "title": "GPUs on Kubernetes",
@@ -613,47 +711,64 @@
               "tool": "https://github.com/saiyam1814/kubemark-ai"
             },
             {
-              "title": "DRA: dynamic resource allocation explained",
-              "planned": true
+              "title": "Dynamic Resource Allocation: ResourceSlices, DeviceClasses and claims",
+              "doc": "https://kubernetes.io/docs/concepts/resource-management/dynamic-resource-allocation/",
+              "id": "dra-reference"
+            },
+            {
+              "title": "KIAC on Apple Silicon: Vulkan beta and native Metal alpha",
+              "doc": "https://kiac.dev/docs/gpu-native.html",
+              "id": "kiac-metal",
+              "note": "Native Metal allocates access to a host-side service; it is not CUDA or a GPU passthrough/isolation mechanism."
             }
           ],
-          "time": "2-3 weeks",
-          "outcome": "Share one GPU across workloads and defend your strategy: MIG vs time-slicing vs HAMi.",
-          "mission": "Slice a GPU with MIG (or simulate with HAMi) and run two isolated workloads on it.",
-          "intro": "GPUs are the scarcest resource in the building. Learn to share them without wasting them."
+          "outcome": "Interpret GPU device requests, MIG partitions, software sharing and DRA claims.",
+          "mission": "On supported NVIDIA hardware inspect allocation and run a small workload. Without a compatible GPU, inspect vendor examples and DRA objects without claiming physical isolation. Apple Metal users can test the KIAC host-service path.",
+          "intro": "Different GPU mechanisms promise different resource contracts; never equate scheduling with physical isolation.",
+          "evidence": "One scheduling manifest or claim, resource inventory and actual workload result where hardware exists; specify any simulation."
         },
         {
           "title": "Training & MLOps platform",
           "steps": [
             {
-              "title": "Why ML needs a platform: notebooks, pipelines, and experiment tracking",
-              "planned": true
+              "title": "Training workload orchestration with Kubeflow Trainer",
+              "doc": "https://www.kubeflow.org/docs/components/trainer/",
+              "id": "kubeflow-trainer"
             },
             {
               "title": "Batch scheduling: gang scheduling and the Workload API (Kubernetes 1.35 demo)",
               "video": "https://www.youtube.com/watch?v=bD_eQU0GwOw"
             },
             {
-              "title": "Kueue: queues, quotas, and fair sharing for training jobs",
-              "planned": true
+              "title": "Inside Kueue: queues, quotas and admission",
+              "blog": "inside-kueue-how-kubernetes-decides-what-runs-next",
+              "id": "kueue-intro"
             },
             {
-              "title": "Argo Workflows: pipelines and batch orchestration on Kubernetes",
-              "planned": true
+              "title": "Argo Workflows: DAGs, artifacts and batch workflows",
+              "doc": "https://argo-workflows.readthedocs.io/en/latest/walk-through/",
+              "id": "argo-workflows"
             },
             {
-              "title": "Kubeflow in 2026: what it is now and when to use it",
-              "planned": true
+              "title": "Kubeflow components and when to use them",
+              "doc": "https://www.kubeflow.org/docs/",
+              "id": "kubeflow-components"
             },
             {
-              "title": "Model registries and versioning in practice",
-              "planned": true
+              "title": "Model registry and artifact versioning with MLflow",
+              "doc": "https://mlflow.org/docs/latest/ml/model-registry/",
+              "id": "mlflow-registry"
+            },
+            {
+              "title": "Kueue concepts: ResourceFlavor, LocalQueue and ClusterQueue",
+              "doc": "https://kueue.sigs.k8s.io/docs/concepts/",
+              "id": "kueue-concepts"
             }
           ],
-          "time": "2-4 weeks",
-          "outcome": "Stand up a real ML platform: notebooks, pipelines, tuning, and batch scheduling with quotas.",
-          "mission": "Run one training pipeline end to end: train a small model, tune one hyperparameter, and version the result.",
-          "intro": "One model on one GPU is a demo. Teams need notebooks, pipelines, tuning, and fair scheduling: a platform."
+          "outcome": "Describe which component controls quota, job placement, retries and artifacts.",
+          "mission": "On CPU, queue two small Kubernetes Jobs with a bounded shared quota. Verify one waits if capacity is exhausted, then run a toy training job and record its model/data revision.",
+          "intro": "Separate queue admission, scheduling, training and artifact registration.",
+          "evidence": "Job admission timeline and a saved artifact with its run configuration."
         },
         {
           "title": "Serving & inference in production",
@@ -663,26 +778,35 @@
               "blog": "day-5-local-llm-inference-engines-wrappers-and-what-to-pick"
             },
             {
-              "title": "From laptop to cluster: what changes when serving moves to Kubernetes",
-              "planned": true
+              "title": "Run models across GPUs with vLLM",
+              "blog": "running-a-big-llm-across-multiple-gpus-with-vllm",
+              "id": "multi-gpu-vllm"
             },
             {
-              "title": "vLLM on Kubernetes: production serving deep dive",
-              "planned": true
+              "title": "vLLM on Kubernetes: install and expose a model endpoint",
+              "doc": "https://docs.vllm.ai/en/latest/deployment/k8s/",
+              "id": "vllm-kubernetes"
             },
             {
-              "title": "KServe: standardized inference endpoints and when you need them",
-              "planned": true
+              "title": "KServe: deploy your first model",
+              "doc": "https://kserve.github.io/website/docs/getting-started/deploy-your-first",
+              "id": "kserve-intro"
             },
             {
-              "title": "Scaling inference: autoscaling, caching, and cost per token",
-              "planned": true
+              "title": "Benchmark online inference: latency, goodput and concurrency",
+              "doc": "https://docs.vllm.ai/en/latest/cli/bench/serve/",
+              "id": "vllm-bench"
+            },
+            {
+              "title": "Dynamo: advanced distributed inference and KV-aware routing",
+              "doc": "https://docs.nvidia.com/dynamo/latest/",
+              "id": "dynamo"
             }
           ],
-          "time": "2-3 weeks",
-          "outcome": "Serve a model behind a real endpoint and defend your runtime choice (vLLM, Triton, ONNX) like production teams do.",
-          "mission": "Deploy one model two ways: a standardized serving stack and a raw vLLM deployment; compare latency and ops burden.",
-          "intro": "Training gets the glory; serving pays the bills. Put models behind reliable, scalable endpoints."
+          "outcome": "Serve one model through an API and understand what determines latency and throughput.",
+          "mission": "Run a small compatible model through a local endpoint or test cluster; generate the same request set at two concurrency levels and compare completion rate, latency and output throughput. Optional: repeat on vLLM/KServe/Dynamo where hardware allows.",
+          "intro": "Keep a functioning single-model baseline before increasing replicas or adding routing and caching.",
+          "evidence": "Versions, prompt/output length, request rate, p50/p95 latency, successful completions and endpoint resource metrics."
         },
         {
           "title": "LLMOps, AIOps & agents",
@@ -704,22 +828,221 @@
               "product": "memwarden"
             },
             {
-              "title": "LLMOps: evals, prompt versioning, and safe rollouts",
-              "planned": true
+              "title": "LLM evaluation: representative data, test criteria and regression gates",
+              "doc": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+              "id": "eval-guide"
             },
             {
-              "title": "RAG infrastructure: vector databases on Kubernetes",
-              "planned": true
+              "title": "Vector retrieval with Postgres and pgvector",
+              "doc": "https://github.com/pgvector/pgvector",
+              "id": "pgvector"
             },
             {
-              "title": "Model and drift monitoring in production",
-              "planned": true
+              "title": "Instrument application signals and correlate failures",
+              "doc": "https://opentelemetry.io/docs/concepts/signals/",
+              "id": "telemetry"
+            },
+            {
+              "title": "Secure tool and retrieval boundaries",
+              "doc": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+              "id": "llm-security"
             }
           ],
-          "time": "ongoing",
-          "outcome": "Run models and agents in production with observability, cost control, and memory hygiene.",
-          "mission": "Put an agent behind a gateway, cap its spend, audit what it remembers, and let K8sGPT explain your next cluster incident.",
-          "intro": "Day 2: costs, observability, memory, and letting AI help run the infrastructure itself."
+          "outcome": "Evaluate semantic results, trace decisions, constrain tools and diagnose service failures.",
+          "mission": "Create a read-only retrieval workflow with synthetic data, a deterministic baseline and a held-out set. Add a prompt injection attempt and a missing-evidence case; require the workflow to abstain and not perform writes.",
+          "intro": "Use agent workflows only where they beat simpler deterministic code.",
+          "evidence": "Redacted traces, failure-case results and an explicit evaluation gate before change rollout."
+        }
+      ],
+      "audience": "Infrastructure engineers, ML platform builders and local AI enthusiasts.",
+      "prerequisites": [
+        "Containers, basic Kubernetes and Linux; the earlier paths cover these foundations.",
+        "A CPU-only laptop can start the model and scheduler exercises. Real GPU validation requires compatible hardware and drivers; optional hosted GPUs may cost money."
+      ],
+      "capstone": "Take one task and model from a local baseline through a reproducible serving deployment. Record quality, fit, latency and throughput; demonstrate quota, recovery and a documented evaluation gate."
+    },
+    {
+      "slug": "forward-deployed-engineer",
+      "name": "Forward Deployed Engineer (FDE) Roadmap",
+      "emoji": "🤝",
+      "level": "Experienced builder to customer-facing delivery",
+      "description": "A practical, independently designed roadmap for forward deployed engineers: discover a customer workflow, scope measurable outcomes, build and integrate a secure solution, evaluate, deploy, drive adoption and hand off ownership.",
+      "audience": "Software engineers, solutions architects and infrastructure engineers moving into hands-on customer deployments, with an AI systems focus.",
+      "prerequisites": [
+        "Comfort with one programming language (Python or TypeScript), Git, HTTP APIs, Linux and testing.",
+        "Complete the DevOps and AI Infrastructure foundations first if deployment or LLMs are new to you. This is not an entry-level certification or a hiring promise."
+      ],
+      "capstone": "Act as an engineer embedded with a fictional support team. Build a read-only incident-ticket triage assistant with synthetic tickets and runbooks, compare it with a deterministic baseline, enforce access controls, test failure cases, stage a rollout, and hand a reproducible service and decision record to another engineer.",
+      "stages": [
+        {
+          "title": "Discovery & measurable value",
+          "intro": "Start with a customer problem, not a model. Understand who owns the workflow, the existing baseline, security constraints, and what success and failure look like. The role definition is informed by public forward-deployed engineering descriptions; the lab sequence and deliverables below are Kubesimplify's own.",
+          "steps": [
+            {
+              "title": "What forward deployed engineering does in practice",
+              "doc": "https://openai.com/business/forward-deployed-engineering/",
+              "id": "fde-role"
+            },
+            {
+              "title": "How a forward deployed software engineer scopes implementation",
+              "doc": "https://openai.com/careers/forward-deployed-software-engineer-sf-san-francisco/",
+              "id": "fde-engineering"
+            },
+            {
+              "title": "AI risk management: identify use-case and governance constraints",
+              "doc": "https://www.nist.gov/itl/ai-risk-management-framework",
+              "id": "fde-risk"
+            }
+          ],
+          "outcome": "Identify a workflow, its owner, a measurable operational goal, and no-go conditions.",
+          "mission": "Interview a teammate playing support lead or write a fictional stakeholder brief. Map current triage work, estimate baseline effort from a small timed synthetic sample and set explicit acceptance/stop criteria. Agree that out-of-scope requests go to a human.",
+          "evidence": "One-page discovery brief: workflow map, baseline, success metric, data access constraints, named decision owner and exclusions."
+        },
+        {
+          "title": "Engineering foundations & integration",
+          "intro": "A prototype must become software that another team can run. Start with a deterministic service and test its API boundaries before adding AI.",
+          "steps": [
+            {
+              "title": "DevOps foundations: Git, CI/CD and deployment",
+              "path": "devops",
+              "id": "fde-devops"
+            },
+            {
+              "title": "Build a typed, testable HTTP API with FastAPI",
+              "doc": "https://fastapi.tiangolo.com/tutorial/",
+              "id": "fde-fastapi"
+            },
+            {
+              "title": "Data modeling and querying with PostgreSQL",
+              "doc": "https://www.postgresql.org/docs/current/tutorial.html",
+              "id": "fde-postgres"
+            },
+            {
+              "title": "JSON Schema: validate the integration contract",
+              "doc": "https://json-schema.org/learn/getting-started-step-by-step",
+              "id": "fde-jsonschema"
+            }
+          ],
+          "outcome": "Design a testable contract, timeout behavior and repeatable deployment.",
+          "mission": "Create a synthetic ticket API, a read-only runbook store and a simple rules-based triage endpoint. Validate schemas, handle missing records, limit timeouts, run tests locally and provide a repeatable setup.",
+          "evidence": "Repository with API contract, fixture data, deterministic baseline tests, a Dockerfile or Compose file, and an example response."
+        },
+        {
+          "title": "Model application, retrieval & tools",
+          "intro": "Introduce a model only if the deterministic baseline misses useful context. Select a compatible runtime and keep external data untrusted.",
+          "steps": [
+            {
+              "title": "AI Infrastructure foundations and model serving",
+              "path": "ai-infra",
+              "id": "fde-ai-infra"
+            },
+            {
+              "title": "Anatomy of an inference request",
+              "blog": "day-2-anatomy-of-an-llm-inference-request-from-prompt-to-answer-step-by-step",
+              "id": "fde-inference-anatomy"
+            },
+            {
+              "title": "Local model request and response timing",
+              "doc": "https://docs.ollama.com/api/generate",
+              "id": "fde-ollama"
+            },
+            {
+              "title": "Vector retrieval using a Postgres extension",
+              "doc": "https://github.com/pgvector/pgvector",
+              "id": "fde-retrieval"
+            },
+            {
+              "title": "MCP authorization for HTTP transport",
+              "doc": "https://modelcontextprotocol.io/specification/latest/basic/authorization",
+              "id": "fde-mcp-auth",
+              "note": "Optional for projects using MCP; no need to add it to a simple HTTP integration."
+            }
+          ],
+          "outcome": "Explain when a model, retrieval, or tool call is justified; return a structured result.",
+          "mission": "Add a local model or optional provider to your baseline. Retrieve only author-approved synthetic documents, return sources and an abstention if evidence is missing, and keep tools read-only. Compare with the deterministic answer.",
+          "evidence": "Two runnable modes, model/runtime configuration, redacted sample traces and one documented reason for using each component."
+        },
+        {
+          "title": "Evaluation, security & go/no-go",
+          "intro": "A useful demo can fail silently. Capture correctness and adversarial cases, enforce authorization in code, and establish what stops the release.",
+          "steps": [
+            {
+              "title": "Evaluation best practices: cases, rubrics and regression testing",
+              "doc": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+              "id": "fde-evals"
+            },
+            {
+              "title": "Run repeatable evaluations against a local Ollama model",
+              "doc": "https://www.promptfoo.dev/docs/providers/ollama/",
+              "id": "fde-promptfoo"
+            },
+            {
+              "title": "Authorization: least privilege, deny by default and per-request checks",
+              "doc": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+              "id": "fde-authz"
+            },
+            {
+              "title": "Prompt injection prevention and untrusted external content",
+              "doc": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+              "id": "fde-injection"
+            }
+          ],
+          "outcome": "Judge system behavior, semantic correctness, cost/latency and permission boundaries before deployment.",
+          "mission": "Create a held-out set of synthetic tickets covering correct triage, ambiguity, unsupported evidence, attempted access to a different tenant and a malicious runbook instruction. Score both modes, reject disallowed reads at the server and test that the release gate fails if an expected result regresses.",
+          "evidence": "Scored examples and eval command, allow/deny tests, risk register, and explicit go/no-go criteria; no real customer data or credentials."
+        },
+        {
+          "title": "Production rollout & incident response",
+          "intro": "Operate a service instead of celebrating a notebook. Roll it out gradually and tie monitoring to acceptance criteria.",
+          "steps": [
+            {
+              "title": "Docker runtime and reproducible delivery",
+              "path": "docker",
+              "id": "fde-containers"
+            },
+            {
+              "title": "Kubernetes deployment and rollback",
+              "doc": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+              "id": "fde-deployment"
+            },
+            {
+              "title": "Observe requests with telemetry signals",
+              "doc": "https://opentelemetry.io/docs/concepts/signals/",
+              "id": "fde-otel"
+            },
+            {
+              "title": "Define useful SLOs and an error budget",
+              "doc": "https://sre.google/workbook/implementing-slos/",
+              "id": "fde-slos"
+            }
+          ],
+          "outcome": "Ship a controlled release with measurable service health and a rehearsed rollback.",
+          "mission": "Run the service in a disposable cluster or Compose sandbox with restricted config and health checks. Introduce a broken dependency or a slow model, detect the failure with metrics/traces, and roll back. Show how users fall back to manual triage.",
+          "evidence": "Versioned manifest, successful rollout and failed-canary record, request telemetry, runbook and tested rollback."
+        },
+        {
+          "title": "Adoption, ownership & product feedback",
+          "intro": "A project is not done when code merges. Measure actual use, teach the operating team and turn reusable patterns or limitations into product feedback.",
+          "steps": [
+            {
+              "title": "Reusable delivery patterns and customer adoption",
+              "doc": "https://openai.com/business/forward-deployed-engineering/",
+              "id": "fde-adoption"
+            },
+            {
+              "title": "Document and distribute a reusable service template",
+              "doc": "https://backstage.io/docs/features/software-templates/",
+              "id": "fde-template"
+            },
+            {
+              "title": "Governance: deployment risks and ongoing monitoring",
+              "doc": "https://www.nist.gov/itl/ai-risk-management-framework",
+              "id": "fde-governance"
+            }
+          ],
+          "outcome": "Make the solution operable by someone other than its builder, and surface useful feedback from field testing.",
+          "mission": "Have another engineer play the customer: reproduce the setup and complete the original task without you. Record the result, any adoption friction and unmet workflow criteria. Turn one problem into a focused feature request with evidence and distinguish reusable code from customer-specific configuration.",
+          "evidence": "Handoff checklist, reproducibility result, before/after lab measurement with sample size, ownership matrix, roadblock log and one concrete feedback item."
         }
       ]
     }

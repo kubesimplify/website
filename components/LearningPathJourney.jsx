@@ -5,13 +5,12 @@ import Link from 'next/link';
 
 /**
  * Interactive learning journey: checkable steps with localStorage progress,
- * per-stage time estimates, a verifiable "Checkpoint" outcome, and a
+ * a verifiable "Checkpoint" outcome, and a
  * hands-on "Prove it" mission. This is the deliberate difference from
  * roadmap.sh-style maps: an opinionated, walkable line with skill
  * checkpoints, not a topology of links.
  *
- * Progress lives in localStorage today; when member accounts land it syncs
- * to the profile.
+ * Progress lives in localStorage and only on this browser.
  */
 
 const KIND = {
@@ -23,6 +22,7 @@ const KIND = {
   lab: { icon: '⌨️', label: 'lab' },
   product: { icon: '🧩', label: 'tool' },
   path: { icon: '🗺️', label: 'path' },
+  doc: { icon: '📚', label: 'primary reference' },
 };
 
 function stepMeta(step) {
@@ -35,7 +35,21 @@ function stepMeta(step) {
   if (step.tool) return { ...KIND.product, href: step.tool, external: true };
   if (step.product) return { ...KIND.product, href: `/products/${step.product}`, external: false };
   if (step.path) return { ...KIND.path, href: `/learn/${step.path}`, external: false };
+  if (step.doc) return { ...KIND.doc, href: step.doc, external: true };
   return null;
+}
+
+// Existing progress was stored as stage index + index among previously available
+// resources. Explicit IDs for new resources do not shift those legacy positions.
+export function stepId(stage, si, rawIdx) {
+  const step = stage.steps[rawIdx];
+  if (step.id) return step.id;
+  const legacyIndex = stage.steps.slice(0, rawIdx).filter((item) => !item.planned && !item.id).length;
+  return `${si}-${legacyIndex}`;
+}
+
+function readyStepIds(stage, si) {
+  return stage.steps.flatMap((step, idx) => !step.planned && stepMeta(step) ? [stepId(stage, si, idx)] : []);
 }
 
 export default function LearningPathJourney({ path }) {
@@ -46,8 +60,10 @@ export default function LearningPathJourney({ path }) {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      setDone(new Set(saved));
-    } catch {}
+      setDone(new Set(Array.isArray(saved) ? saved : []));
+    } catch {
+      setDone(new Set());
+    }
     setLoaded(true);
   }, [storageKey]);
 
@@ -63,21 +79,25 @@ export default function LearningPathJourney({ path }) {
     });
   };
 
-  const { totalSteps, doneSteps, firstOpenStage } = useMemo(() => {
+  const { totalSteps, doneSteps, doneMissions, firstOpenStage } = useMemo(() => {
     let total = 0;
     let complete = 0;
+    let missions = 0;
     let firstOpen = -1;
     path.stages.forEach((stage, si) => {
-      const checkable = stage.steps.filter((s) => !s.planned);
-      total += checkable.length;
-      const stageDone = checkable.filter((_, ti) => done.has(`${si}-${ti}`)).length;
+      const ids = readyStepIds(stage, si);
+      const stageDone = ids.filter((id) => done.has(id)).length;
+      const missionDone = done.has(`mission-${si}`);
+      total += ids.length;
       complete += stageDone;
-      if (firstOpen === -1 && stageDone < checkable.length) firstOpen = si;
+      if (missionDone) missions++;
+      if (firstOpen === -1 && (stageDone < ids.length || !missionDone)) firstOpen = si;
     });
-    return { totalSteps: total, doneSteps: complete, firstOpenStage: firstOpen === -1 ? 0 : firstOpen };
+    return { totalSteps: total, doneSteps: complete, doneMissions: missions, firstOpenStage: firstOpen === -1 ? 0 : firstOpen };
   }, [path.stages, done]);
 
-  const pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+  const totalActivities = totalSteps + path.stages.length;
+  const pct = totalActivities ? Math.round((doneSteps + doneMissions) / totalActivities * 100) : 0;
 
   const scrollToStage = (i) => {
     document.getElementById(`stage-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -92,13 +112,13 @@ export default function LearningPathJourney({ path }) {
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-            {loaded && doneSteps > 0 ? (
-              <>Your journey: {doneSteps}/{totalSteps} steps · {pct}%</>
+            {loaded && (doneSteps > 0 || doneMissions > 0) ? (
+              <>{doneSteps}/{totalSteps} resources reviewed · {doneMissions}/{path.stages.length} missions · {pct}%</>
             ) : (
-              <>Your journey: {totalSteps} steps. Check them off as you go, this page remembers.</>
+              <>Review {totalSteps} resources and complete {path.stages.length} missions. Progress stays in this browser.</>
             )}
           </p>
-          {loaded && doneSteps > 0 && pct < 100 && (
+          {loaded && (doneSteps > 0 || doneMissions > 0) && pct < 100 && (
             <button
               onClick={() => scrollToStage(firstOpenStage)}
               className="text-xs font-semibold px-3 py-1.5 rounded-lg"
@@ -109,11 +129,11 @@ export default function LearningPathJourney({ path }) {
           )}
           {loaded && pct === 100 && (
             <span className="text-xs font-bold" style={{ color: 'var(--accent-secondary)' }}>
-              🎉 Journey complete. Go break something in production (gracefully).
+              Journey checklist complete. Review your saved lab evidence.
             </span>
           )}
         </div>
-        <div className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--border-subtle)' }}>
+        <div role="progressbar" aria-label="Roadmap progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="h-2 rounded-full overflow-hidden" style={{ background: 'var(--border-subtle)' }}>
           <div
             className="h-full rounded-full transition-all duration-500"
             style={{ width: `${pct}%`, background: 'linear-gradient(90deg, var(--accent-secondary), var(--accent))' }}
@@ -146,9 +166,10 @@ export default function LearningPathJourney({ path }) {
         />
         <div className="space-y-12">
           {path.stages.map((stage, si) => {
-            const checkable = stage.steps.filter((s) => !s.planned);
-            const stageDone = checkable.filter((_, ti) => done.has(`${si}-${ti}`)).length;
-            const stageComplete = checkable.length > 0 && stageDone === checkable.length;
+            const checkable = readyStepIds(stage, si);
+            const stageDone = checkable.filter((id) => done.has(id)).length;
+            const missionDone = done.has(`mission-${si}`);
+            const stageComplete = checkable.length > 0 && stageDone === checkable.length && missionDone;
 
             return (
               <section key={stage.title} id={`stage-${si}`} className="relative pl-12 scroll-mt-40">
@@ -167,7 +188,7 @@ export default function LearningPathJourney({ path }) {
                 <div className="flex flex-wrap items-baseline gap-3 mb-1 pt-0.5">
                   <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{stage.title}</h2>
                   <span className="text-xs font-mono px-2 py-0.5 rounded-full" style={{ background: 'var(--bg-elevated)', color: 'var(--text-muted)' }}>
-                    ~{stage.time}
+                    {checkable.length} resources · hands-on mission
                   </span>
                   {loaded && stageDone > 0 && (
                     <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
@@ -194,9 +215,9 @@ export default function LearningPathJourney({ path }) {
                         </div>
                       );
                     }
-                    const ti = stage.steps.slice(0, rawIdx).filter((s) => !s.planned).length;
-                    const id = `${si}-${ti}`;
+                    const id = stepId(stage, si, rawIdx);
                     const meta = stepMeta(step);
+                    if (!meta) return null;
                     const checked = done.has(id);
                     const Cmp = meta.external ? 'a' : Link;
                     const extra = meta.external ? { target: '_blank', rel: 'noreferrer' } : {};
@@ -213,7 +234,8 @@ export default function LearningPathJourney({ path }) {
                       >
                         <button
                           onClick={() => toggle(id)}
-                          aria-label={checked ? 'Mark as not done' : 'Mark as done'}
+                          aria-label={`${checked ? 'Unmark' : 'Mark reviewed'}: ${step.title}`}
+                          aria-pressed={checked}
                           className="shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center text-[11px] font-bold transition-colors"
                           style={{
                             borderColor: checked ? 'var(--accent-secondary)' : 'var(--border-medium)',
@@ -224,6 +246,8 @@ export default function LearningPathJourney({ path }) {
                           {checked ? '✓' : ''}
                         </button>
                         <span className="text-sm shrink-0" aria-hidden>{meta.icon}</span>
+                        <div className="min-w-0 flex-1">
+                        <span className="block text-[10px] sm:hidden font-mono mb-0.5" style={{ color: 'var(--text-muted)' }}>{meta.label}</span>
                         <Cmp
                           href={meta.href}
                           {...extra}
@@ -235,7 +259,9 @@ export default function LearningPathJourney({ path }) {
                         >
                           {step.title}
                         </Cmp>
-                        <span className="ml-auto shrink-0 text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{meta.label}</span>
+                        {step.note && <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>{step.note}</p>}
+                        </div>
+                        <span className="ml-auto shrink-0 hidden sm:inline text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{meta.label}</span>
                       </div>
                     );
                   })}
@@ -256,6 +282,22 @@ export default function LearningPathJourney({ path }) {
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{stage.mission}</p>
                   </div>
                 </div>
+                {stage.evidence && (
+                  <div className="mt-3 rounded-xl border p-4 flex flex-col sm:flex-row gap-3 sm:items-center" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-subtle)' }}>
+                    <div className="flex-1">
+                      <h3 className="font-bold text-sm mb-1" style={{ color: 'var(--text-primary)' }}>Evidence to keep</h3>
+                      <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{stage.evidence}</p>
+                    </div>
+                    <button
+                      type="button"
+                      aria-pressed={missionDone}
+                      aria-label={`${missionDone ? 'Unmark' : 'Mark complete'} mission: ${stage.title}`}
+                      onClick={() => toggle(`mission-${si}`)}
+                      className="shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-left"
+                      style={{ background: missionDone ? 'var(--accent-secondary)' : 'var(--bg-elevated)', color: missionDone ? '#03121a' : 'var(--text-primary)' }}
+                    >{missionDone ? '✓ Mission complete' : 'Mark mission done'}</button>
+                  </div>
+                )}
               </section>
             );
           })}

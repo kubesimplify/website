@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/fetch-stars.mjs && node scripts/generate-feeds.mjs && node scripts/generate-redirects.mjs",
-    "build": "next build && pagefind --site out --output-subdir pagefind",
+    "build": "next build && node scripts/check-seo-export.mjs blog && pagefind --site out --output-subdir pagefind",
     "start": "next start",
     "lint": "next lint",
     "blog:import": "node scripts/import-posts.mjs",

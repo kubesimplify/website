@@ -26,7 +26,7 @@ const { paths } = JSON.parse(readFileSync(join(ROOT, 'content', 'learning-paths.
 const SITE = 'https://kubesimplify.com';
 const BLOG = 'https://blog.kubesimplify.com';
 
-const ICON = { blog: '📖', video: '▶️', workshop: '🎓', playlist: '📺', book: '📕', lab: '⌨️', product: '🧩', tool: '🧩', path: '🗺️' };
+const ICON = { blog: '📖', video: '▶️', workshop: '🎓', playlist: '📺', book: '📕', lab: '⌨️', product: '🧩', tool: '🧩', path: '🗺️', doc: '📚' };
 
 function stepLine(step) {
   if (step.planned) {
@@ -43,26 +43,41 @@ function stepLine(step) {
   else if (step.tool) { href = step.tool; icon = ICON.tool; }
   else if (step.product) { href = `${SITE}/products/${step.product}`; icon = ICON.product; }
   else if (step.path) { href = `${SITE}/learn/${step.path}`; icon = ICON.path; }
-  return `- [ ] ${icon} [${step.title}](${href})`;
+  else if (step.doc) { href = step.doc; icon = ICON.doc; }
+  if (!href) throw new Error(`No resource link: ${step.title}`);
+  return `- [ ] ${icon} [${step.title}](${href})${step.doc ? ' *(primary reference)*' : ''}${step.note ? ` — ${step.note}` : ''}`;
 }
 
 function pathMarkdown(p) {
   const total = p.stages.reduce((n, s) => n + s.steps.length, 0);
   const planned = p.stages.reduce((n, s) => n + s.steps.filter((x) => x.planned).length, 0);
+  const docs = p.stages.reduce((n, s) => n + s.steps.filter((x) => x.doc).length, 0);
   const lines = [
     `# ${p.emoji} ${p.name}`,
     '',
-    `**${p.level}** · ${p.stages.length} stages · ${total - planned} resources ready · ${planned} guides on the way, all free`,
+    `**${p.level}** · ${p.stages.length} stages · ${total - planned} resources · ${docs} primary references · self-paced`,
     '',
     `> ${p.description}`,
     '>',
     `> **Track your progress interactively** (checkpoints, missions, and a progress bar that remembers) at [kubesimplify.com/learn/${p.slug}](${SITE}/learn/${p.slug})`,
     '',
-    'This is a **journey, not a map**: every stage ends with a checkpoint you can verify on a real system, and a hands-on mission to prove it.',
+    'This is a self-paced roadmap: each stage has a mission and an artifact you can use to verify your learning. The roadmap is free to read; external accounts, hardware or cloud services may have separate requirements.',
+    '',
+    '## Who is this for?',
+    '',
+    p.audience,
+    '',
+    '## Before you begin',
+    '',
+    ...p.prerequisites.map((item) => `- ${item}`),
+    '',
+    '## Build this as you go',
+    '',
+    p.capstone,
     '',
   ];
   p.stages.forEach((stage, i) => {
-    lines.push(`## ${i + 1}. ${stage.title} \`~${stage.time}\``, '');
+    lines.push(`## ${i + 1}. ${stage.title}`, '');
     if (stage.intro) lines.push(`*${stage.intro}*`, '');
     for (const step of stage.steps) lines.push(stepLine(step));
     lines.push(
@@ -70,6 +85,8 @@ function pathMarkdown(p) {
       `> **✓ Checkpoint, you can now:** ${stage.outcome}`,
       '>',
       `> **⚡ Prove it:** ${stage.mission}`,
+      '>',
+      `> **Evidence to keep:** ${stage.evidence}`,
       '',
     );
   });
@@ -84,8 +101,8 @@ function pathMarkdown(p) {
   return lines.join('\n');
 }
 
-const order = ['kubernetes', 'docker', 'devops', 'ai-infra'];
-const fileFor = { kubernetes: 'kubernetes.md', docker: 'docker.md', devops: 'devops.md', 'ai-infra': 'ai-infrastructure.md' };
+const order = paths.map((p) => p.slug);
+const fileFor = Object.fromEntries(order.map((slug) => [slug, slug === 'ai-infra' ? 'ai-infrastructure.md' : `${slug}.md`]));
 
 for (const slug of order) {
   const p = paths.find((x) => x.slug === slug);
@@ -96,38 +113,34 @@ const totals = order.map((slug) => {
   const p = paths.find((x) => x.slug === slug);
   const total = p.stages.reduce((n, s) => n + s.steps.length, 0);
   const planned = p.stages.reduce((n, s) => n + s.steps.filter((x) => x.planned).length, 0);
-  return { p, total, planned };
+  const docs = p.stages.reduce((n, s) => n + s.steps.filter((x) => x.doc).length, 0);
+  return { p, total, planned, docs };
 });
 
 const readme = `# Cloud Native Journeys
 
 ### Don't just learn it. Prove it.
 
-Free learning journeys for **Kubernetes, Docker, DevOps, and AI infrastructure**, written by practitioners from real production experience.
+Free learning journeys for **Kubernetes, Docker, DevOps, AI infrastructure, and forward deployed engineering**. Curated practitioner material, primary references and hands-on challenges.
 
-A roadmap shows you a map of topics and wishes you luck. A **journey** walks one opinionated line through a domain, and every stage ends with two things no topic map can give you:
+Each stage includes a checkpoint, a hands-on mission and concrete evidence to keep. Build the suggested capstone as you learn.
 
-- **✓ Checkpoint**: a skill you can verify, not a box you clicked. *"Answer 'what happens when I kubectl apply' end to end."*
-- **⚡ Prove it**: a mission on a real cluster. *"Break etcd on purpose and recover it."* *"Lock down a namespace so a compromised pod can reach nothing but its own database."*
-
-Finish a journey and you have not read about the job. You have done the job.
-
-| Journey | Level | Stages | Ready | Coming |
+| Journey | Level | Stages | Resources | Primary references |
 |---|---|---|---|---|
-${totals.map(({ p, total, planned }) => `| ${p.emoji} [${p.name}](${fileFor[p.slug]}) | ${p.level} | ${p.stages.length} | ${total - planned} | ${planned} |`).join('\n')}
+${totals.map(({ p, total, planned, docs }) => `| ${p.emoji} [${p.name}](${fileFor[p.slug]}) | ${p.level} | ${p.stages.length} | ${total - planned} | ${docs} |`).join('\n')}
 
 **Prefer progress tracking?** The same journeys live at [kubesimplify.com/learn](https://kubesimplify.com/learn) with checkboxes that remember where you left off.
 
 ## Why this is different
 
-- **Missions, not trivia.** Every stage is proven on a real system. Interviews reward what you have done, and so do we.
-- **Practitioners first.** Curated by the Kubesimplify team (KubeCon co-chair, CNCF TAG chair, Docker Captain, CNCF Ambassador) from what production systems actually run, not from what is trending.
-- **Our own content only.** Every linked article, video, and workshop is ours and free. No affiliate links, no paywalls, ever.
-- **Honest gaps.** When the right guide does not exist yet, the slot says 🚧 *guide coming*, and then we go create it. [Subscribe](https://kubesimplify.com/#newsletter) to know when new guides ship.
+- **Missions, not trivia.** Produce evidence in your own sandbox; the checklist is not a certification or employment promise.
+- **Practitioners and primary sources.** Kubesimplify tutorials, upstream documentation and tools are identified separately. Check versions and prerequisites.
+- **Accessible roadmaps.** The roadmaps are free to read. External accounts, optional cloud services or specialized hardware may have separate requirements.
+- **Evidence-first progression.** Every stage defines the result to demonstrate and artifact to retain.
 
 ## Contributing
 
-Spot a gap, a stale resource, or a better ordering? [Open an issue](https://github.com/kubesimplify/roadmaps/issues). The journeys are generated from the same source that powers the website, so accepted changes ship everywhere at once.
+Spot a gap, a stale resource, or a better ordering? [Open an issue](https://github.com/kubesimplify/roadmaps/issues). The journeys are generated from the same source that powers the website, so regenerate these files from the website source after accepted changes.
 
 ## License
 

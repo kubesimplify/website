@@ -6,7 +6,8 @@ export default function robots() {
       { userAgent: 'Googlebot', allow: '/' },
       { userAgent: 'Bingbot', allow: '/' },
       { userAgent: 'DuckDuckBot', allow: '/' },
-      // LLM crawlers (explicit allow for AEO/GEO)
+      // Preserve the existing public crawling policy. OAI-SearchBot supports
+      // search discovery; training crawler preferences are independent.
       { userAgent: 'GPTBot', allow: '/' },
       { userAgent: 'ChatGPT-User', allow: '/' },
       { userAgent: 'OAI-SearchBot', allow: '/' },
@@ -21,9 +22,8 @@ export default function robots() {
       { userAgent: 'meta-externalagent', allow: '/' },
       { userAgent: 'cohere-ai', allow: '/' },
     ],
-    sitemap: [
-      'https://kubesimplify.com/sitemap.xml',
-      'https://blog.kubesimplify.com/sitemap.xml',
-    ],
+    // Blog is the default static export; GitHub Pages rewrites this to the
+    // main-domain sitemap after removing its blog content.
+    sitemap: 'https://blog.kubesimplify.com/sitemap.xml',
   };
 }
