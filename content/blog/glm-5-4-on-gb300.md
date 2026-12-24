@@ -2,7 +2,7 @@
 title: "Running GLM 5.4 on 4 and 8 GB300 GPUs"
 seoTitle: "Running GLM 5.4 (754B) on NVIDIA GB300 GPUs with vLLM"
 seoDescription: "Every command from the 780 GB download to your own GLM 5.4 endpoint on 4 and 8 GB300 GPUs. And 4 with speculative decoding beat 8 without it."
-datePublished: 2026-12-26T10:00:00.000Z
+datePublished: 2026-12-24T10:00:00.000Z
 slug: glm-5-4-on-gb300
 author: saiyam-pathak
 cover: /img/blog/glm-5-4-on-gb300/cover.png
