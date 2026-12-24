@@ -15,10 +15,16 @@ function pathFor(n) {
 }
 
 export const metadata = {
-  title: 'Kubesimplify Blog · Kubernetes, AI infra & cloud-native',
+  title: 'Kubernetes, AI Infrastructure & Cloud Native Blog',
   description: SITE.description,
   keywords: ['kubernetes blog', 'cloud native articles', 'AI ML infrastructure', 'devops guides', 'platform engineering', 'cncf'],
-  alternates: { canonical: blogIndexUrl() },
+  alternates: {
+    canonical: blogIndexUrl(),
+    types: {
+      'application/rss+xml': SITE.url + '/rss.xml',
+      'application/atom+xml': SITE.url + '/atom.xml',
+    },
+  },
   openGraph: {
     type: 'website',
     url: blogIndexUrl(),
@@ -47,11 +53,14 @@ export default function BlogIndex() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
+    '@id': SITE.url,
+    isPartOf: { '@id': SITE.url + '/#website' },
     name: SITE.name,
     description: SITE.description,
     url: blogIndexUrl(),
     publisher: {
       '@type': 'Organization',
+      '@id': 'https://kubesimplify.com#org',
       name: 'Kubesimplify',
       url: 'https://kubesimplify.com',
       logo: { '@type': 'ImageObject', url: `${SITE.url}/img/color.svg` },
@@ -69,7 +78,20 @@ export default function BlogIndex() {
     <main className="pt-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebSite',
+              '@id': SITE.url + '/#website',
+              name: SITE.name,
+              url: SITE.url + '/',
+              publisher: { '@id': 'https://kubesimplify.com#org' },
+              inLanguage: 'en-US',
+            },
+            { ...jsonLd, '@context': undefined },
+          ],
+        }) }}
       />
 
       <section className="py-16 md:py-24">

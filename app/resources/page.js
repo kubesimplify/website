@@ -1,41 +1,31 @@
-'use client';
+import { FadeIn } from '@/components/FadeIn';
+import BookCard from '@/components/BookCard';
+import booksData from '@/content/books.json';
+import { safeJsonLd } from '@/lib/jsonld';
 
-import { FadeIn, StaggerContainer, StaggerItem } from '@/components/FadeIn';
+const { books } = booksData;
 
-const books = [
-  {
-    title: 'GPU-Enabled Platforms on Kubernetes',
-    desc: 'The definitive guide to running AI/ML workloads on Kubernetes with GPU acceleration. Architecture patterns, scheduling, multi-tenancy, and production strategies.',
-    authors: 'Saiyam Pathak & Daniele Polencic',
-    url: 'https://saiyampathak.gumroad.com/l/gpubook',
-    image: '/img/book-cover.webp',
-    tags: ['GPU', 'Kubernetes', 'AI/ML'],
-  },
-  {
-    title: "Let's Learn CKS Scenarios",
-    desc: 'Hands-on scenarios and practice questions for the Certified Kubernetes Security Specialist exam.',
-    authors: 'Saiyam Pathak',
-    url: 'https://saiyampathak.gumroad.com/l/cksbook',
-    image: '/img/cks-cover.svg',
-    tags: ['CKS', 'Security', 'Certification'],
-  },
-  {
-    title: 'CKA Study Guide',
-    desc: 'Comprehensive study guide for the Certified Kubernetes Administrator exam with real-world scenarios.',
-    authors: 'Community & Saiyam Pathak',
-    url: 'https://saiyampathak.gumroad.com/l/cka',
-    image: '/img/cka-cover.svg',
-    tags: ['CKA', 'Kubernetes', 'Certification'],
-  },
-  {
-    title: 'Cloud Native Visuals by Kubesimplify',
-    desc: 'Visual guides on various cloud native topics. Learn Kubernetes, Docker, and CNCF projects through diagrams.',
-    authors: 'Kubesimplify',
-    url: 'https://saiyampathak.gumroad.com/l/visualbook',
-    image: '/img/visuals-cover.svg',
-    tags: ['Visual Guide', 'Cloud Native', 'Beginners'],
-  },
-];
+function bookListJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Free Kubernetes and platform engineering books by Kubesimplify',
+    itemListElement: books.map((book, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Book',
+        name: book.title,
+        alternateName: book.subtitle,
+        author: book.authorNames.map(name => ({ '@type': 'Person', name })),
+        description: book.desc,
+        image: `https://kubesimplify.com${book.image}`,
+        url: book.url,
+        isAccessibleForFree: true,
+      },
+    })),
+  };
+}
 
 const talks = [
   // 2025
@@ -142,6 +132,7 @@ function Badge({ text }) {
 export default function Resources() {
   return (
     <main className="pt-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(bookListJsonLd()) }} />
       {/* Header */}
       <section className="py-20 md:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -149,49 +140,37 @@ export default function Resources() {
             <Badge text="Resources" />
             <h1 className="text-display mb-6">Talks, Books &<br className="hidden sm:block" /> Publications</h1>
             <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
-              {talks.length}+ conference talks at KubeCon worldwide, free e-books on Kubernetes certifications, and technical publications across the cloud native ecosystem.
+              {talks.length}+ conference talks at KubeCon worldwide, free e-books on Kubernetes, platform engineering and GPU infrastructure, and technical publications across the cloud native ecosystem.
             </p>
           </FadeIn>
         </div>
       </section>
 
       {/* Free Books */}
-      <section className="py-20 md:py-24 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+      <section id="books" aria-labelledby="books-heading" className="scroll-mt-24 py-16 md:py-20 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <FadeIn className="mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-2" style={{ color: 'var(--text-primary)' }}>Free E-Books</h2>
-            <p className="text-base" style={{ color: 'var(--text-secondary)' }}>All books are free. Download and share.</p>
-          </FadeIn>
+          <div className="mb-8 max-w-3xl">
+            <h2 id="books-heading" className="text-3xl md:text-4xl font-extrabold mb-3" style={{ color: 'var(--text-primary)' }}>Free Kubernetes &amp; platform engineering books</h2>
+            <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              Prepare for CKA, CKS or CNPE with original, hands-on practice scenarios, or learn how to run GPU workloads on Kubernetes. Each book below is pay-what-you-want on Gumroad; enter 0 to download it for free.
+            </p>
+          </div>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {books.map((book, i) => (
-              <StaggerItem key={i}>
-                <a href={book.url} target="_blank" rel="noopener noreferrer"
-                  className="card-glow glass-card rounded-2xl p-6 flex gap-5 group block">
-                  {book.image ? (
-                    <img src={book.image} alt={book.title} className="w-20 h-28 rounded-lg object-cover flex-shrink-0" />
-                  ) : (
-                    <div className="w-20 h-28 rounded-lg flex-shrink-0 flex items-center justify-center text-2xl"
-                      style={{ background: 'rgba(5,202,255,0.1)' }}>📖</div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2 mb-1">
-                      <h3 className="text-base font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>{book.title}</h3>
-                      <span className="flex-shrink-0 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider gradient-bg text-gray-950">Free</span>
-                    </div>
-                    <p className="text-xs mb-2" style={{ color: 'var(--text-muted)' }}>{book.authors}</p>
-                    <p className="text-sm leading-relaxed mb-3 line-clamp-2" style={{ color: 'var(--text-secondary)' }}>{book.desc}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {book.tags.map((t, j) => (
-                        <span key={j} className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider"
-                          style={{ background: 'rgba(5,202,255,0.1)', color: 'var(--accent)', border: '1px solid rgba(5,202,255,0.2)' }}>{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                </a>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            {books.map(book => <BookCard key={book.id} book={book} />)}
+          </div>
+
+          <div className="mt-8 rounded-xl border p-4 flex flex-wrap gap-3 items-center justify-between" style={{ borderColor: 'var(--border-subtle)', background: 'var(--bg-card)' }}>
+            <div className="flex items-center gap-4">
+              <img src="/img/visuals-cover.svg" alt="" width="48" height="64" loading="lazy" className="w-12 h-16 rounded object-contain shrink-0" />
+              <div>
+                <h3 className="font-semibold" style={{ color: 'var(--text-primary)' }}>Cloud Native Visuals by Kubesimplify</h3>
+                <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>An additional free collection of community-created visual guides for Kubernetes, Docker and CNCF projects.</p>
+              </div>
+            </div>
+            <a href="https://saiyampathak.gumroad.com/l/visualbook" target="_blank" rel="noopener noreferrer" className="font-semibold text-sm hover:underline" style={{ color: 'var(--accent)' }}>Get the visual guides ↗</a>
+          </div>
+          <p className="text-xs leading-relaxed mt-5" style={{ color: 'var(--text-muted)' }}>The certification practice books are independent community resources and contain original exercises, not live exam questions.</p>
         </div>
       </section>
 
@@ -290,7 +269,7 @@ export default function Resources() {
           </div>
 
           <FadeIn className="text-center mt-10" delay={0.2}>
-            <a href="/blog"
+            <a href="https://blog.kubesimplify.com/"
               className="inline-flex items-center gap-2 text-sm font-semibold group" style={{ color: 'var(--accent)' }}>
               Read more on the Kubesimplify blog
               <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

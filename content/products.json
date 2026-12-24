@@ -4,10 +4,10 @@
       "slug": "kiac",
       "name": "KIAC",
       "tagline": "Kubernetes in Apple Containers",
-      "description": "Local Kubernetes on Apple's container framework, every node is its own lightweight VM. Metrics, storage, and LoadBalancer included out of the box.",
-      "longDescription": "KIAC runs real multi-node Kubernetes clusters on macOS using Apple's native container framework. Unlike Docker-based local clusters, every node is its own lightweight VM with a real kernel, so eBPF, Cilium, and kernel-level features actually work. Ships with metrics-server, local-path storage, and a LoadBalancer implementation, so the cluster feels like a cloud cluster from the first command.",
+      "description": "Local Kubernetes on Apple silicon with one lightweight VM per node, a dry-run cluster preview, Vulkan GPU workers (beta), and native Metal inference (alpha).",
+      "longDescription": "KIAC manages local multi-node Kubernetes clusters on Apple silicon: choose kubeadm or K3s and preview the plan before boot. Ordinary clusters use Apple Container with a separate Linux VM per node. The optional Vulkan GPU path uses krunkit and Venus (beta); a separate native Metal service can run GPU compute and inference on macOS using Kubernetes Dynamic Resource Allocation (alpha). The native Metal path is a host service, not Metal or CUDA passthrough into Linux pods.",
       "repo": "saiyam1814/kiac",
-      "homepage": "https://saiyam1814.github.io/kiac/",
+      "homepage": "https://kiac.dev/",
       "stars": 345,
       "language": "Go",
       "license": "MIT",
@@ -16,15 +16,15 @@
       "install": "brew install --cask saiyam1814/tap/kiac",
       "quickstart": "kiac create cluster --workers 2",
       "features": [
-        "Every node is a lightweight VM with a real kernel, eBPF and Cilium work",
-        "Multi-node clusters on Apple Silicon in seconds",
-        "metrics-server, storage, and LoadBalancer included",
-        "Full-kernel mode for advanced CNI experiments"
+        "One lightweight Linux VM per Kubernetes node, with an optional full-kernel mode",
+        "Preview cluster topology and selected images with --dry-run before creating resources",
+        "kubeadm and K3s support, local storage, metrics and LoadBalancer",
+        "Vulkan GPU workers (beta) and native Metal host inference via DRA (alpha)"
       ],
-      "useCases": ["Local development on macOS", "CKA/CKS exam practice", "Testing operators and CNIs on Apple Silicon"],
+      "useCases": ["Local development on macOS", "CKA/CKS exam practice", "Testing operators and CNIs on Apple silicon", "Learning GPU scheduling and local inference"],
       "relatedPosts": ["introducing-kiac-kubernetes-in-apple-containers"],
       "os": "macOS",
-      "keywords": ["kubernetes", "apple silicon", "macos", "local cluster", "apple containers"]
+      "keywords": ["kubernetes", "apple silicon", "macos", "local cluster", "apple containers", "Vulkan", "Metal inference", "dynamic resource allocation"]
     },
     {
       "slug": "srelens",

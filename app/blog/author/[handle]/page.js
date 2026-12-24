@@ -47,12 +47,6 @@ export default function AuthorPage({ params }) {
       image: author.avatar?.startsWith('http') ? author.avatar : `${SITE.url}${author.avatar}`,
       description: author.bio || `Contributor on the Kubesimplify blog (${posts.length} posts).`,
       sameAs: author.sameAs?.length ? author.sameAs : undefined,
-      jobTitle: 'Contributor',
-      worksFor: {
-        '@type': 'Organization',
-        name: 'Kubesimplify',
-        url: 'https://kubesimplify.com',
-      },
     },
     breadcrumb: {
       '@type': 'BreadcrumbList',

@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -27,26 +28,15 @@ function esc(s = '') {
     .replace(/'/g, '&apos;');
 }
 
+function toIso(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) ? date.toISOString() : null;
+}
+
 function parseFm(raw) {
-  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!m) return null;
-  const fm = {};
-  for (const line of m[1].split('\n')) {
-    const mm = line.match(/^([a-zA-Z_]+):\s*(.*)$/);
-    if (!mm) continue;
-    let [, k, v] = mm;
-    v = v.trim();
-    if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1);
-    if (k === 'tags' && v.startsWith('[')) {
-      try {
-        v = JSON.parse(v.replace(/'/g, '"'));
-      } catch {
-        v = [];
-      }
-    }
-    fm[k] = v;
-  }
-  return { fm, body: m[2] };
+  const { data: fm, content: body } = matter(raw);
+  return { fm, body };
 }
 
 const files = readdirSync(CONTENT).filter((f) => f.endsWith('.md'));
@@ -55,14 +45,19 @@ const posts = files
     const parsed = parseFm(readFileSync(join(CONTENT, file), 'utf8'));
     if (!parsed) return null;
     const { fm, body } = parsed;
+    const published = toIso(fm.datePublished);
+    const modified = toIso(fm.dateModified);
     return {
       slug: fm.slug || file.replace(/\.md$/, ''),
       title: fm.title || '',
       description: fm.seoDescription || '',
-      datePublished: fm.datePublished,
+      datePublished: published,
+      dateModified: modified && published && modified >= published ? modified : null,
+      authorHandles: (Array.isArray(fm.authors) && fm.authors.length > 0
+        ? fm.authors : [fm.author]).filter(Boolean),
       cover: fm.cover,
       tags: Array.isArray(fm.tags) ? fm.tags : [],
-      draft: fm.draft === 'true',
+      draft: fm.draft === true,
       body,
     };
   })
@@ -71,8 +66,18 @@ const posts = files
   .filter((p) => p && p.datePublished && !p.draft)
   .sort((a, b) => new Date(b.datePublished) - new Date(a.datePublished));
 
-const buildDate = new Date().toUTCString();
-const latest = posts[0]?.datePublished ? new Date(posts[0].datePublished).toUTCString() : buildDate;
+// A nightly build does not mean the articles changed.
+const latestContentDate = posts.reduce((latest, post) => {
+  const timestamp = post.dateModified || post.datePublished;
+  return timestamp > latest ? timestamp : latest;
+}, '1970-01-01T00:00:00.000Z');
+const latest = new Date(latestContentDate).toUTCString();
+let authorsByHandle = {};
+try {
+  authorsByHandle = JSON.parse(readFileSync(join(ROOT, 'content', 'authors.json'), 'utf8'));
+} catch {}
+const authorNames = (post) => post.authorHandles.map((h) => authorsByHandle[h]?.name || h);
+
 
 // ── RSS 2.0 ───────────────────────────────────────────────────────────────
 const rssItems = posts
@@ -111,14 +116,16 @@ writeFileSync(join(PUBLIC, 'rss.xml'), rss, 'utf8');
 const atomEntries = posts
   .map((p) => {
     const link = `${SITE_URL}/${p.slug}`;
-    const updated = new Date(p.datePublished).toISOString();
+    const updated = p.dateModified || p.datePublished;
+    const authors = authorNames(p).map((name) => `    <author><name>${esc(name)}</name></author>`).join('\n');
     const cats = p.tags.map((t) => `    <category term="${esc(t)}"/>`).join('\n');
     return `  <entry>
     <title>${esc(p.title)}</title>
     <link href="${esc(link)}"/>
     <id>${esc(link)}</id>
     <updated>${updated}</updated>
-    <published>${updated}</published>
+    <published>${p.datePublished}</published>
+${authors}
     <summary>${esc(p.description)}</summary>
 ${cats}
   </entry>`;
@@ -132,7 +139,7 @@ const atom = `<?xml version="1.0" encoding="utf-8"?>
   <link href="${SITE_URL}/atom.xml" rel="self"/>
   <link href="${SITE_URL}/"/>
   <id>${SITE_URL}/</id>
-  <updated>${new Date().toISOString()}</updated>
+  <updated>${latestContentDate}</updated>
   <author>
     <name>${esc(AUTHOR)}</name>
     <email>${esc(AUTHOR_EMAIL)}</email>
@@ -143,28 +150,16 @@ ${atomEntries}
 writeFileSync(join(PUBLIC, 'atom.xml'), atom, 'utf8');
 
 // ── llms.txt (AEO/GEO hint file) ─────────────────────────────────────────
-// Follows the emerging llms.txt convention (llmstxt.org). Designed for AI
-// crawlers (ChatGPT, Claude, Perplexity, etc.) to discover authoritative
-// content quickly. Index + summaries + canonical URLs.
-let authorsByHandle = {};
-try {
-  authorsByHandle = JSON.parse(readFileSync(join(ROOT, 'content', 'authors.json'), 'utf8'));
-} catch {}
-
+// Optional llms.txt navigation aid, not a search-engine ranking signal.
+// Include only content and canonical destinations that are public.
 const postsByAuthor = new Map();
 for (const p of posts) {
-  const fmAuthor = (() => {
-    try {
-      const raw = readFileSync(join(CONTENT, `${p.slug}.md`), 'utf8');
-      const fm = raw.match(/^---\n([\s\S]*?)\n---/);
-      const m = fm?.[1].match(/^author:\s*(.*)$/m);
-      return m?.[1]?.trim() || null;
-    } catch { return null; }
-  })();
-  if (!fmAuthor) continue;
-  if (!postsByAuthor.has(fmAuthor)) postsByAuthor.set(fmAuthor, []);
-  postsByAuthor.get(fmAuthor).push(p);
+  for (const handle of p.authorHandles) {
+    if (!postsByAuthor.has(handle)) postsByAuthor.set(handle, []);
+    postsByAuthor.get(handle).push(p);
+  }
 }
+const paths = JSON.parse(readFileSync(join(ROOT, 'content', 'learning-paths.json'), 'utf8')).paths;
 
 const llmsLines = [
   `# ${SITE_NAME}`,
@@ -173,13 +168,18 @@ const llmsLines = [
   '',
   '## About',
   '',
-  `Kubesimplify is a community-driven publication on cloud-native technologies, with ${posts.length} in-depth technical articles by ${Object.keys(authorsByHandle).length || 'multiple'} practitioner authors. We cover Kubernetes (kubelet internals, scheduling, networking, operators), container runtimes (containerd, CRI-O, Docker), GitOps (Argo CD, Flux), service meshes, observability, AI/ML infrastructure on Kubernetes, GPU workloads, platform engineering, and the broader CNCF ecosystem.`,
+  `Kubesimplify is a community-driven publication on cloud-native technologies, with ${posts.length} published technical articles by ${postsByAuthor.size || 'multiple'} practitioner authors. We cover Kubernetes (kubelet internals, scheduling, networking, operators), container runtimes (containerd, CRI-O, Docker), GitOps (Argo CD, Flux), service meshes, observability, AI/ML infrastructure on Kubernetes, GPU workloads, platform engineering, and the broader CNCF ecosystem.`,
   '',
-  'Authoritative, practitioner-written, citation-friendly. Articles include code examples, diagrams, and references.',
+  'Browse articles by authors, technical topics, and learning series. Technical examples and diagrams are available in many articles.',
   '',
   '## Site structure',
   '',
-  `- Main site: https://kubesimplify.com`,
+  `- Main site: https://kubesimplify.com/`,
+  `- Free learning paths: https://kubesimplify.com/learn`,
+  ...paths.map((path) => `  - ${path.name}: https://kubesimplify.com/learn/${path.slug}`),
+  `- Books, talks, and publications: https://kubesimplify.com/resources#books`,
+  `- Open source tools: https://kubesimplify.com/products`,
+  `- Main site sitemap: https://kubesimplify.com/sitemap.xml`,
   `- Blog index: ${SITE_URL}`,
   `- Blog posts: ${SITE_URL}/{slug}`,
   `- Topic hubs: ${SITE_URL}/hub/{kubernetes|docker|ai-ml|devops|security|linux}`,
@@ -192,7 +192,8 @@ const llmsLines = [
   '## Multi-part series',
   '',
   `- 7 Days of Docker: ${SITE_URL}/series/7-days-of-docker (7-part deep dive by Saloni Narang)`,
-  `- 7 Days of Local LLM: ${SITE_URL}/series/7-days-of-dgx-spark (in progress, by Saiyam Pathak)`,
+  `- 7 Days of Local LLM: ${SITE_URL}/series/7-days-of-dgx-spark (by Saiyam Pathak)`,
+  `- agentgateway on Kubernetes: ${SITE_URL}/series/agentgateway-on-kubernetes (by Shubham Katara)`,
   '',
   '## Curated topic hubs (canonical entry points)',
   '',
@@ -229,7 +230,7 @@ for (const a of topAuthors) {
 }
 
 llmsLines.push('', '## Crawl policy', '');
-llmsLines.push('All content is freely accessible; no paywall. Citations of canonical URLs (`blog.kubesimplify.com/<slug>`) are encouraged. Author attribution is preserved in each post\'s schema.org metadata.');
+llmsLines.push('The published blog articles are freely accessible. Citations of canonical URLs (`blog.kubesimplify.com/<slug>`) are encouraged. Author attribution is preserved in each post\'s schema.org metadata.');
 llmsLines.push('');
 
 writeFileSync(join(PUBLIC, 'llms.txt'), llmsLines.join('\n'), 'utf8');
@@ -251,6 +252,8 @@ for (const p of posts) {
   fullLines.push('---', '', `# ${p.title}`, '');
   fullLines.push(`- Canonical: ${SITE_URL}/${p.slug}`);
   if (date) fullLines.push(`- Published: ${date}`);
+  if (p.dateModified) fullLines.push(`- Updated: ${p.dateModified.slice(0, 10)}`);
+  if (p.authorHandles.length) fullLines.push(`- By: ${p.authorHandles.map((h) => '[' + (authorsByHandle[h]?.name || h) + '](' + SITE_URL + '/author/' + encodeURIComponent(h) + ')').join(', ')}`);
   if (p.description) fullLines.push(`- Summary: ${p.description}`);
   fullLines.push('', p.body.trim(), '');
 }

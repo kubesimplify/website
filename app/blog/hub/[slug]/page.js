@@ -117,6 +117,17 @@ export default function HubPage({ params }) {
             <p className="text-base max-w-3xl" style={{ color: 'var(--text-muted)' }}>
               {hub.description}
             </p>
+            {hub.learningLinks?.length > 0 && (
+              <nav aria-label="Guided learning" className="mt-6 flex flex-wrap gap-3">
+                {hub.learningLinks.map((link) => (
+                  <a key={link.url} href={link.url}
+                    className="rounded-full border px-4 py-2 text-sm font-semibold text-[var(--accent)] hover:underline"
+                    style={{ borderColor: 'var(--border-medium)' }}>
+                    {link.label} &rarr;
+                  </a>
+                ))}
+              </nav>
+            )}
             <div className="mt-6 flex flex-wrap gap-2">
               {hub.tags.map((tag) => (
                 <Link

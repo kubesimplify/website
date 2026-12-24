@@ -7,11 +7,11 @@ const { paths } = pathsData;
 export const metadata = {
   title: 'Free Learning Paths & Roadmaps',
   description:
-    'Free, structured learning roadmaps for Kubernetes, Docker, DevOps, and AI infrastructure. Every step is a real article, video course, or hands-on lab, no paywall, ever.',
+    'Free learning roadmaps for Kubernetes, Docker, DevOps, AI infrastructure and forward deployed engineering (FDE), with primary resources and hands-on checkpoints.',
   alternates: { canonical: 'https://kubesimplify.com/learn' },
   openGraph: {
     title: 'Free Learning Paths & Roadmaps | Kubesimplify',
-    description: 'Kubernetes, Docker, DevOps, and AI infrastructure roadmaps, free articles, videos, and hands-on labs in the right order.',
+    description: 'Five structured learning roadmaps with practitioner articles, upstream documentation, real lab missions and evidence to keep.',
   },
 };
 
@@ -28,7 +28,8 @@ function learnJsonLd() {
       '@type': 'ListItem',
       position: i + 1,
       item: {
-        '@type': 'Course',
+        '@type': 'LearningResource',
+        learningResourceType: 'Roadmap',
         name: p.name,
         description: p.description,
         url: `https://kubesimplify.com/learn/${p.slug}`,
@@ -47,15 +48,13 @@ export default function LearnPage() {
       <div className="max-w-6xl mx-auto">
         <div className="mb-12 max-w-3xl">
           <p className="font-mono text-sm mb-3" style={{ color: 'var(--accent)' }}>
-            $ kubesimplify learn --free --no-paywall
+            $ kubesimplify learn --hands-on
           </p>
           <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-            Roadmaps that are actually free
+            Free Kubernetes, DevOps & AI learning roadmaps
           </h1>
           <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-            Structured paths through 192 articles, full video courses, and browser-based labs.
-            In the right order, by practitioners. When a step doesn&apos;t exist yet, we say so -
-            and then we go build it.
+            Five structured paths, from your first container to serving AI workloads or delivering software with customers. Follow practitioner articles, official documentation, videos and labs. Every stage has a mission and an artifact you can verify. The roadmaps are free; external accounts, optional hardware or cloud services may have their own requirements.
           </p>
         </div>
 
@@ -78,6 +77,8 @@ export default function LearnPage() {
               </h2>
               <p className="text-sm font-semibold mb-3" style={{ color: 'var(--accent-secondary)' }}>{p.level}</p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{p.description}</p>
+              <p className="text-xs mt-4 font-semibold" style={{ color: 'var(--text-muted)' }}>For: {p.audience}</p>
+              <p className="mt-4 text-sm font-semibold" style={{ color: 'var(--accent)' }}>Open roadmap →</p>
             </Link>
           ))}
         </div>
@@ -86,9 +87,11 @@ export default function LearnPage() {
           <div>
             <h2 className="text-xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Prefer a terminal over a video?</h2>
             <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Our Killercoda scenarios give you a real cluster in your browser, including a full CNPE exam prep course.
+              Practice Kubernetes in our Killercoda collection. For CNPE, find the scenario book and its dedicated KodeKloud browser labs on our resources page.
             </p>
           </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+          <Link href="/resources#books" className="px-4 py-2.5 rounded-lg border font-semibold" style={{ color: 'var(--text-primary)', borderColor: 'var(--border-medium)' }}>Books &amp; CNPE labs →</Link>
           <a
             href="https://killercoda.com/saiyampathak"
             target="_blank"
@@ -98,6 +101,7 @@ export default function LearnPage() {
           >
             Open hands-on labs →
           </a>
+          </div>
         </div>
       </div>
     </main>

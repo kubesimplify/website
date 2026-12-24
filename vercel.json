@@ -7,6 +7,21 @@
       "permanent": false
     },
     {
+      "source": "/newsletter",
+      "destination": "https://kubesimplify.com/#newsletter",
+      "permanent": true
+    },
+    {
+      "source": "/best-practices-for-structuring-your-terraform-code",
+      "destination": "https://blog.kubesimplify.com/a-simple-way-to-structure-your-terraform-code",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-practices-for-structuring-your-terraform-code",
+      "destination": "https://blog.kubesimplify.com/a-simple-way-to-structure-your-terraform-code",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "https://blog.kubesimplify.com/",
       "permanent": true

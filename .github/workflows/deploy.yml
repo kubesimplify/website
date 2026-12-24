@@ -46,6 +46,9 @@ jobs:
         # meta-refresh redirect to the canonical blog.kubesimplify.com URL.
         run: node scripts/make-gh-pages-redirects.mjs
 
+      - name: Verify main-site SEO export
+        run: node scripts/check-seo-export.mjs main
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:

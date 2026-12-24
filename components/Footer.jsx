@@ -1,4 +1,3 @@
-import Link from 'next/link';
 
 const socials = [
   { label: 'YouTube', href: 'https://www.youtube.com/@kubesimplify', icon: 'M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z' },
@@ -27,11 +26,11 @@ export default function Footer() {
             <span className="text-sm" style={{ color: 'var(--text-muted)' }}>&copy; {new Date().getFullYear()} Kubesimplify</span>
           </div>
 
-          <div className="flex items-center gap-6 text-sm" style={{ color: 'var(--text-muted)' }}>
-            <Link href="/about" className="hover:underline" style={{ color: 'inherit' }}>About</Link>
-            <Link href="/blogs" className="hover:underline" style={{ color: 'inherit' }}>Blog</Link>
-            <Link href="/workshops" className="hover:underline" style={{ color: 'inherit' }}>Watch & Learn</Link>
-            <Link href="/resources" className="hover:underline" style={{ color: 'inherit' }}>Resources</Link>
+          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm" style={{ color: 'var(--text-muted)' }}>
+            <a href="https://kubesimplify.com/about" className="hover:underline" style={{ color: 'inherit' }}>About</a>
+            <a href="https://blog.kubesimplify.com/" className="hover:underline" style={{ color: 'inherit' }}>Blog</a>
+            <a href="https://kubesimplify.com/workshops" className="hover:underline" style={{ color: 'inherit' }}>Watch & Learn</a>
+            <a href="https://kubesimplify.com/resources#books" className="hover:underline" style={{ color: 'inherit' }}>Resources</a>
             <a href="mailto:contact@kubesimplify.com" className="hover:underline" style={{ color: 'inherit' }}>Contact</a>
           </div>
 

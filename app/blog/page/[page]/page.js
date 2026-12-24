@@ -7,8 +7,13 @@ import { safeJsonLd } from '@/lib/jsonld';
 
 const POSTS_PER_PAGE = 15;
 
+// The static Next route is /blog/page/N; the blog host's public
+// permalink is /page/N. Keep routing and canonical metadata distinct.
 function pathFor(n) {
   return n === 1 ? '/blog' : `/blog/page/${n}`;
+}
+function canonicalFor(n) {
+  return n === 1 ? blogIndexUrl() : `${SITE.url}/page/${n}`;
 }
 
 export const dynamicParams = false;
@@ -22,7 +27,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const n = parseInt(params.page, 10);
-  const canonical = `${SITE.url}${pathFor(n)}`;
+  const canonical = canonicalFor(n);
   return {
     title: `Page ${n} · ${SITE.name}`,
     description: `${SITE.description} (Page ${n})`,
@@ -54,14 +59,14 @@ export default function BlogPage({ params }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Blog', item: blogIndexUrl() },
-      { '@type': 'ListItem', position: 2, name: `Page ${n}`, item: `${SITE.url}${pathFor(n)}` },
+      { '@type': 'ListItem', position: 2, name: `Page ${n}`, item: canonicalFor(n) },
     ],
   };
   const collectionLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: `Kubesimplify Blog · Page ${n}`,
-    url: `${SITE.url}${pathFor(n)}`,
+    url: canonicalFor(n),
     isPartOf: { '@type': 'Blog', '@id': SITE.url, name: SITE.name },
     inLanguage: 'en-US',
   };
