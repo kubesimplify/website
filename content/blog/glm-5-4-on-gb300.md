@@ -32,7 +32,7 @@ The 28 layers in the middle run twice. You get a deeper model without a single e
 
 | Component | What I ran |
 |---|---|
-| Server | One compute tray of a GB300 NVL72, later two: each has 4x GB300 with 284,208 MiB, 144 Arm cores, 956 GiB of CPU memory |
+| Server | One GB300 server, later two: each has 4x GB300 with 284,208 MiB, 144 Arm cores, 956 GiB of CPU memory |
 | GPU connection | NVLink, inside the server and between the servers |
 | OS and driver | Ubuntu 24.04, kernel 6.17 with 64K pages, driver 580.196.11 |
 | Kubernetes | v1.36.8, with NVIDIA's GPU Operator v26.7.3 (and for two servers the DRA driver 25.12.0) |
@@ -70,11 +70,11 @@ index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
 /dev/md127       14T  836G   14T   6% /raid
 ```
 
-Four GPUs, and together they have 1,110 GiB of memory. That's one compute tray: in a GB300 NVL72 rack, every tray has 4 GPUs, so for 8 GPUs you need two trays.
+Four GPUs, and together they have 1,110 GiB of memory. For 8 GPUs you need two of these servers.
 
 GLM 5.4 stores almost all of its 754 billion parameters as 8-bit numbers, so that's one byte each, and it makes 780 GB of files. On the GPUs it takes a bit more, 200 GiB on each of them. So it fits, and about 300 GiB stay free for everything else. With three GPUs it wouldn't work: they have 833 GiB, and the model alone takes 801.
 
-![A GB300 NVL72 rack with one of its 18 compute trays opened: four GPUs, each with a quarter of every layer and 200 GiB of the model, connected with NVLink. The files come from four NVMe disks in 91 seconds](/img/blog/glm-5-4-on-gb300/tray.png)
+![One server with four GPUs, each with a quarter of every layer and 200 GiB of the model, connected with NVLink. The files come from four NVMe disks in 91 seconds](/img/blog/glm-5-4-on-gb300/server.png)
 
 ### How do four GPUs share one model?
 
@@ -374,13 +374,13 @@ Now we have two servers with 4 GPUs each. There are two ways to use them:
 - **Two copies:** you run `glm.yaml` once on each server. That's two complete models, and they don't know each other. The race at the top of this post was like that.
 - **One model on 8 GPUs:** vLLM cuts every layer into eight parts instead of four. No server has a complete model on its GPUs any more, so the two only work together.
 
-Let's do the second one! It needs a really fast connection between the servers. Mine sit in the same GB300 NVL72 rack, and there NVLink also goes from server to server. I measured about 820 GB/s between any two GPUs, in the same server or not. So one vLLM can use the GPUs of two servers as if they were in one box. (Two servers in different racks can't do that.)
+Let's do the second one! It needs a really fast connection between the servers. With GB300, NVLink can also go from server to server. I measured about 820 GB/s between any two GPUs, in the same server or not. So one vLLM can use the GPUs of two servers as if they were in one box. (Not every pair of servers is connected like that, and Step 1 shows you how to check it.)
 
 ### Step 1: Prepare both servers
 
 Every server reads the model from its own disk, so both need the same 780 GB of files, and the small DFlash2 model, too. But that doesn't make it two models: when vLLM starts, every GPU only takes its own eighth of every layer out of these files.
 
-You can run the two `hf download` commands again on the second server. I copied the folder from the first server over the rack's own network instead. That took 14 minutes, and the checksums say that both folders are exactly the same.
+You can run the two `hf download` commands again on the second server. I copied the folder from the first server over the internal network instead. That took 14 minutes, and the checksums say that both folders are exactly the same.
 
 Now let's find two servers that can talk over NVLink. NVIDIA's GPU operator puts a label on every server, and those with the same value belong together:
 
@@ -540,7 +540,7 @@ spec:
 
 You know most of it already. This is what it starts:
 
-![One model on two servers: every layer is cut into eight parts, one for each GPU, and all eight GPUs talk over the NVLink switches of the rack](/img/blog/glm-5-4-on-gb300/pair.png)
+![One model on two servers: every layer is cut into eight parts, one for each GPU, and all eight GPUs talk over NVLink](/img/blog/glm-5-4-on-gb300/pair.png)
 
 And this is new in the file:
 
@@ -682,12 +682,6 @@ It appears in Book Ten, Chapter X, …
 ```
 
 770,999 tokens in 59 seconds, and it found the sentence and even the right chapter! The next question about the book got its first token after 0.2 seconds.
-
-Then I asked for an animated picture of the rack it runs on, as one HTML file. This came back 136 seconds later, and I didn't change anything in it:
-
-![The web page that GLM 5.4 wrote: a GB300 NVL72 rack with 18 compute trays and 9 switch trays, small green dots that travel between them, and counters next to it](/img/blog/glm-5-4-on-gb300/rack-by-glm.png)
-
-It also invented an "NVLink Diamond Fabric" that doesn't exist, so check what it writes ;)
 
 ## What I did not measure
 
