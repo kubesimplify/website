@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740">
+<defs></defs>
+<rect width="1200" height="740" fill="#ffffff"/>
+<text x="600" y="60" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="38" font-weight="800" fill="#172033" text-anchor="middle">Five honest reasons to run a model yourself</text>
+<text x="600" y="96" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="21" font-weight="500" fill="#5c677d" text-anchor="middle">pick one as your main reason before you pick a model</text>
+<rect x="50" y="130" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 48.3 131.0 Q 598.7 127.8 1150.5 128.1 M 1150.6 131.0 Q 1148.3 172.9 1149.8 219.3 M 1150.6 217.4 Q 600.1 216.8 50.0 217.1 M 49.0 217.9 Q 49.0 176.1 48.9 128.2" stroke="#1971c2" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 51.1 130.9 Q 599.3 128.3 1150.6 128.9 M 1150.2 130.9 Q 1150.8 174.1 1149.8 218.4 M 1150.0 218.8 Q 601.3 216.7 50.3 218.2 M 49.8 217.0 Q 48.8 173.0 50.8 129.4" stroke="#1971c2" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="186" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#1971c2" text-anchor="start">Privacy</text>
+<text x="300" y="168" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">your prompts and data stay on your own hardware</text>
+<text x="300" y="200" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">so keep it on localhost: one changed setting makes it public</text>
+<rect x="50" y="234" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 50.0 233.8 Q 599.1 234.5 1150.6 235.3 M 1149.0 233.2 Q 1148.1 277.9 1149.2 321.4 M 1150.6 321.7 Q 600.2 322.6 48.8 322.4 M 51.6 320.8 Q 47.7 275.5 49.8 234.5" stroke="#5d8f00" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 50.5 235.2 Q 600.3 235.0 1150.3 234.8 M 1150.6 233.5 Q 1151.6 278.5 1151.1 322.3 M 1150.0 321.7 Q 598.6 320.6 51.2 320.8 M 49.3 322.3 Q 49.7 278.7 49.3 234.7" stroke="#5d8f00" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="290" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#5d8f00" text-anchor="start">Cost</text>
+<text x="300" y="272" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">you pay for a box once, not for every token</text>
+<text x="300" y="304" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">so do the math first: it pays off when you use it all day</text>
+<rect x="50" y="338" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 49.8 337.2 Q 599.6 339.9 1148.8 339.3 M 1151.6 337.5 Q 1150.2 384.8 1151.1 427.7 M 1149.8 425.1 Q 597.7 424.2 51.3 426.4 M 48.6 425.2 Q 50.2 380.3 51.6 338.1" stroke="#d9480f" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 48.8 339.1 Q 601.1 338.4 1150.7 337.3 M 1150.5 336.9 Q 1149.4 381.7 1150.0 425.1 M 1150.6 426.9 Q 598.8 426.0 50.4 426.4 M 51.1 425.2 Q 49.4 381.0 50.8 338.6" stroke="#d9480f" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="394" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#d9480f" text-anchor="start">Latency</text>
+<text x="300" y="376" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">no network in front of the first token</text>
+<text x="300" y="408" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">so keep the model small and keep it loaded</text>
+<rect x="50" y="442" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 48.4 440.5 Q 598.3 440.6 1151.7 441.7 M 1150.2 442.8 Q 1147.9 484.9 1151.8 530.4 M 1151.8 530.9 Q 598.4 530.1 51.7 529.5 M 50.3 529.5 Q 50.9 487.1 49.5 443.1" stroke="#862e9c" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 51.1 442.7 Q 600.8 440.2 1150.0 441.0 M 1150.0 442.9 Q 1149.9 486.3 1150.6 529.1 M 1149.5 531.0 Q 601.5 529.2 49.9 530.8 M 49.6 529.4 Q 51.0 485.2 50.9 443.0" stroke="#862e9c" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="498" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#862e9c" text-anchor="start">Control</text>
+<text x="300" y="480" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">you decide the model, the file and the runtime</text>
+<text x="300" y="512" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">so nothing changes until you change it</text>
+<rect x="50" y="546" width="1100" height="88" rx="7" fill="#ffffff" fill-opacity="0.62"/>
+<path d="M 51.7 546.3 Q 599.0 547.2 1151.3 545.2 M 1151.6 547.4 Q 1149.0 589.8 1150.7 632.1 M 1149.1 635.2 Q 602.5 635.8 51.6 632.1 M 51.5 633.5 Q 51.2 592.9 49.6 546.1" stroke="#087f5b" stroke-width="2.4" opacity="1" fill="none" stroke-linecap="round"/>
+<path d="M 50.4 545.1 Q 600.2 545.4 1150.6 546.2 M 1150.0 545.5 Q 1149.6 588.9 1151.0 634.3 M 1150.6 632.9 Q 599.0 634.6 50.0 633.1 M 49.4 633.0 Q 49.4 591.1 49.3 544.8" stroke="#087f5b" stroke-width="1.32" opacity="0.55" fill="none" stroke-linecap="round"/>
+<text x="84" y="602" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="32" font-weight="800" fill="#087f5b" text-anchor="start">Offline</text>
+<text x="300" y="584" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="23" font-weight="500" fill="#172033" text-anchor="start">a plane, a factory floor, a network with no internet</text>
+<text x="300" y="616" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="20" font-weight="500" fill="#5c677d" text-anchor="start">so download everything before you leave</text>
+<text x="600" y="694" font-family="Chalkboard SE, Comic Sans MS, sans-serif" font-size="24" font-weight="800" fill="#172033" text-anchor="middle">What you give up: the biggest models, easy scaling, somebody else on call.</text>
+</svg>
