@@ -462,6 +462,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/glm-5-4-on-gb300",
+      "destination": "https://blog.kubesimplify.com/glm-5-4-on-gb300",
+      "permanent": true
+    },
+    {
       "source": "/blog/ha-kubernetes",
       "destination": "https://blog.kubesimplify.com/ha-kubernetes",
       "permanent": true
@@ -1961,6 +1966,17 @@
     {
       "source": "/gitops-demystified",
       "destination": "https://blog.kubesimplify.com/gitops-demystified",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "kubesimplify.com"
+        }
+      ]
+    },
+    {
+      "source": "/glm-5-4-on-gb300",
+      "destination": "https://blog.kubesimplify.com/glm-5-4-on-gb300",
       "permanent": true,
       "has": [
         {
