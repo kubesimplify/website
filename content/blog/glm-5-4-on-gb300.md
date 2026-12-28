@@ -1,8 +1,8 @@
 ---
 title: "Running GLM 5.4 on 4 and 8 GB300 GPUs"
 seoTitle: "Running GLM 5.4 (754B) on NVIDIA GB300 GPUs with vLLM"
-seoDescription: "Every command from the 780 GB download to your own GLM 5.4 endpoint on 4 and 8 GB300 GPUs. And 4 with speculative decoding beat 8 without it."
-datePublished: 2026-12-24T10:00:00.000Z
+seoDescription: "Every command from the 780 GB download to your own GLM 5.4 endpoint on 4 and 8 GB300 GPUs. In my test, 4 with speculative decoding beat 8 without it."
+datePublished: 2026-12-28T10:00:00.000Z
 slug: glm-5-4-on-gb300
 author: saiyam-pathak
 cover: /img/blog/glm-5-4-on-gb300/cover.png
@@ -10,11 +10,11 @@ tags: ["glm", "vllm", "nvidia", "gpu", "kubernetes"]
 draft: false
 ---
 
-Z.AI released GLM 5.4 this week. It has 754 billion parameters, and its files are 780 GB. So where do you even run that?
+Z.AI released GLM 5.4 on December 23. It has 754 billion parameters, and its files are 780 GB. So where do you even run that?
 
-On four GB300 GPUs! Each of them has 277 GiB of memory, so together that's 1,110 GiB, and the model fits. Let's do this from scratch: download the model, start it with vLLM on Kubernetes, measure the tokens per second, and then make it 2.5 times as fast with speculative decoding. At the end, the same model runs on 8 GPUs in two servers. And 4 GPUs with speculative decoding beat 8 without it!
+On four GB300 GPUs! Each of them has 277 GiB of memory, so together that's 1,110 GiB, and the model fits. Let's do this from scratch: download the model, start it with vLLM on Kubernetes, measure the tokens per second, and then make it more than twice as fast for one user with speculative decoding. At the end, the same model runs on 8 GPUs in two servers. And with my questions, 4 GPUs with speculative decoding beat 8 without it!
 
-![The same question for GLM 5.4 twice at the same moment, both times on four GB300 GPUs. Without speculative decoding the answer takes 4.2 seconds, 102 tokens per second. With it, 1.4 seconds and 314 tokens per second](/img/blog/glm-5-4-on-gb300/race.gif)
+![The same question for GLM 5.4 twice at the same moment, both times on four GB300 GPUs. Without speculative decoding the answer takes 4.1 seconds, 138 tokens per second. With it, 1.2 seconds and 360 tokens per second](/img/blog/glm-5-4-on-gb300/race.gif)
 
 Both sides are the same model on the same hardware, in real time!
 
@@ -36,10 +36,13 @@ The 28 layers in the middle run twice. You get a deeper model without a single e
 | GPU connection | NVLink, inside the server and between the servers |
 | OS and driver | Ubuntu 24.04, kernel 6.17 with 64K pages, driver 580.196.11 |
 | Kubernetes | v1.36.8, with NVIDIA's GPU Operator v26.7.3 (and for two servers the DRA driver 25.12.0) |
-| vLLM | Image `vllm/vllm-openai:glm54`, commit 3f71d086c |
-| Model | [zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4), commit e123c583 |
+| vLLM | Image `vllm/vllm-openai:glm54`, the build of December 24 (digest `sha256:b1d8e032…`) |
+| Model | [zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4), revision [`e123c583`](https://huggingface.co/zai-org/GLM-5.4/tree/e123c583d8cea643b7fec941d9b4b925a4ca4c2b) |
+| Small model for the guesses | [Inferact/GLM-5.4-DFlash2](https://huggingface.co/Inferact/GLM-5.4-DFlash2), revision [`428b7939`](https://huggingface.co/Inferact/GLM-5.4-DFlash2/tree/428b793910c9be5b32fe2113d88fd7c65943a44d) |
 | Load test | llama-benchy 0.4.0 |
 | Test date | December 24, 2026 |
+
+The commands and files below ask for exactly this image and these two models, so you get the same ones.
 
 ## What you need
 
@@ -72,9 +75,9 @@ index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
 
 Four GPUs, and together they have 1,110 GiB of memory. For 8 GPUs you need two of these servers.
 
-GLM 5.4 stores almost all of its 754 billion parameters as 8-bit numbers, so that's one byte each, and it makes 780 GB of files. On the GPUs it takes a bit more, 200 GiB on each of them. So it fits, and about 300 GiB stay free for everything else. With three GPUs it wouldn't work: they have 833 GiB, and the model alone takes 801.
+GLM 5.4 stores almost all of its 754 billion parameters as 8-bit numbers, so that's one byte each, and it makes 780 GB of files. On the GPUs it takes a bit more, 200 GiB on each of them. So it fits, and about 300 GiB stay free for everything else. With three GPUs it wouldn't work: they have 833 GiB, and the model alone takes 802.
 
-![One server with four GPUs, each with a quarter of every layer and 200 GiB of the model, connected with NVLink. The files come from four NVMe disks in 91 seconds](/img/blog/glm-5-4-on-gb300/server.png)
+![One server with four GPUs, each with a quarter of every layer and 200 GiB of the model, connected with NVLink. The files come from four NVMe disks in about 1.5 minutes](/img/blog/glm-5-4-on-gb300/server.png)
 
 ### How do four GPUs share one model?
 
@@ -104,10 +107,11 @@ Do you want to know more about it? Shubham and I wrote a whole post on [running 
 One command on the server gets the whole model from Hugging Face:
 
 ```bash
-HF_HOME=/raid/models hf download zai-org/GLM-5.4
+HF_HOME=/raid/models hf download zai-org/GLM-5.4 \
+  --revision e123c583d8cea643b7fec941d9b4b925a4ca4c2b
 ```
 
-[`hf`](https://huggingface.co/docs/huggingface_hub/guides/cli) is Hugging Face's own tool, and `HF_HOME` is the folder for the files. I took the big data disk. If the download breaks, run the command again, it doesn't load the finished files twice.
+[`hf`](https://huggingface.co/docs/huggingface_hub/guides/cli) is Hugging Face's own tool, and `HF_HOME` is the folder for the files. I took the big data disk. The long number is the version of the model that I tested, so you get the same files, even if there is a newer one by then. If the download breaks, run the command again, it doesn't load the finished files twice.
 
 You could also skip this step, because vLLM downloads a missing model on its own when it starts. But then your four GPUs wait until all 780 GB are there, and later we need the same files for the second server, too. So I download it first, and the pod only reads it from the disk.
 
@@ -117,7 +121,7 @@ The vLLM team has [a recipe](https://recipes.vllm.ai/zai-org/GLM-5.4) for exactl
 
 So two things have to come together in the pod:
 
-- **The program:** the image `vllm/vllm-openai:glm54`. Kubernetes pulls it on its own when the pod starts.
+- **The program:** the image `vllm/vllm-openai:glm54`. Kubernetes pulls it on its own when the pod starts. The long number after the `@` is the exact build that I tested.
 - **The model:** the 780 GB from the download. They aren't in the image, the pod gets the folder `/raid/models` from the server's disk.
 
 Here is the whole `glm.yaml`:
@@ -142,15 +146,17 @@ spec:
       initContainers:
         # the image brings some compiled kernels, keep them
         - name: keep-compiled
-          image: docker.io/vllm/vllm-openai:glm54
+          image: docker.io/vllm/vllm-openai:glm54@sha256:b1d8e0322284bd8089243807af6f028de7e0c6c6e661510cca22956f08a5060b
           command: [bash, -c, 'cp -rn /root/.cache/. /compiled/']
           volumeMounts:
             - {name: compiled, mountPath: /compiled}
       containers:
         - name: vllm
-          image: docker.io/vllm/vllm-openai:glm54
+          image: docker.io/vllm/vllm-openai:glm54@sha256:b1d8e0322284bd8089243807af6f028de7e0c6c6e661510cca22956f08a5060b
           command: [vllm, serve, zai-org/GLM-5.4]
           args:
+            # the version of the model from the download
+            - --revision=e123c583d8cea643b7fec941d9b4b925a4ca4c2b
             - --tensor-parallel-size=4
             - --attention-backend=FLASHINFER_MLA_SPARSE
             - --kv-cache-dtype=nvfp4_ds_mla
@@ -200,9 +206,12 @@ spec:
     - {port: 8000, targetPort: http}
 ```
 
+- `--revision` has the same long number as the download. Without it, vLLM looks for the newest version, doesn't find it on the disk and stops.
 - `--tensor-parallel-size=4` cuts every layer into four parts, one for each GPU.
 - `--attention-backend` and `--kernel-config` are for the sparse attention: for every token, the model only looks at the 2,048 earlier tokens that matter most.
 - `--kv-cache-dtype=nvfp4_ds_mla` stores the conversations mostly in 4-bit numbers.
+
+Do you want the newest versions instead? Then leave out `--revision` in the download and in the file, and in the image everything from the `@` on.
 
 Put in the name of your server, create the namespace with `kubectl create namespace inference`, and start it:
 
@@ -215,17 +224,19 @@ deployment.apps/glm created
 service/glm created
 ```
 
-The very first start takes about 20 minutes, because vLLM compiles its kernels for this GPU and tests which of them are the fastest. On its own, it would give up after 10 minutes (`engine input registration timed out after 600s`), so the file gives it an hour. What it finds out stays in `/raid/compiled`, and the next start with the same flags only takes 5 minutes.
+The very first start takes 22 minutes, because vLLM compiles its kernels for this GPU and tests which of them are the fastest. On its own, it would give up after 10 minutes (`engine input registration timed out after 600s`), so the file gives it an hour. What it finds out stays in `/raid/compiled`, and every start after it is much faster:
+
+![Minutes until GLM 5.4 answers. The very first start takes 21:55: 1:08 to start vLLM, 1:37 to read the model, 5:49 to compile, 8:21 to test which kernels are the fastest and 5:00 to prepare the steps. Every start after it with the same flags takes 5:31](/img/blog/glm-5-4-on-gb300/start.png)
 
 This is what the log says when the model is on the GPUs:
 
 ```text
-… Model loading took 200.37 GiB memory and 79.945169 seconds
+… Model loading took 200.51 GiB memory and 133.670686 seconds
 …
-… GPU KV cache size: 1,469,768 tokens, Maximum concurrency …
+… GPU KV cache size: 1,506,439 tokens, Maximum concurrency …
 ```
 
-There's room for 1,469,768 tokens of conversations. That's one conversation with a full million tokens, or 700 people with 2,000 tokens each.
+There's room for 1,506,439 tokens of conversations. That's one conversation with a full million tokens, or 700 people with 2,000 tokens each.
 
 ## Ask it something
 
@@ -241,19 +252,25 @@ curl -s localhost:18000/v1/chat/completions \
 ```
 
 ```text
-# Journey Duration Calculation
-…
-… \boxed{30 \text{ hours } 35 \text{ minutes}}$$
+**The journey takes 30 hours and 35 minutes.**
 
-**Quick check:** Leaving at 14:35, after 24 hours it would be 14:35 …
+Here's the breakdown:
+
+- **From 14:35 to midnight (same day):** 24:00 − 14:35 = …
+- **From midnight to 21:10 (next day):** **21 hours 10 minutes**
+
 …
-  "completion_tokens": 433,
+{
+  "prompt_tokens": 37,
+  "total_tokens": 312,
+  "completion_tokens": 275,
   "completion_tokens_details": {
-    "reasoning_tokens": 245
-…
+    "reasoning_tokens": 163
+  }
+}
 ```
 
-30 hours and 35 minutes, that's right, and it even checked itself. 245 of the 433 tokens are thoughts that you don't see in the answer. You can't switch them off, `reasoning_effort` only says how much it thinks.
+30 hours and 35 minutes, that's right! 163 of the 275 tokens are thoughts that you don't see in the answer. You can't switch them off, `reasoning_effort` only says how much it thinks.
 
 ## How fast is it?
 
@@ -267,16 +284,15 @@ uvx llama-benchy@0.4.0 --base-url http://glm:8000/v1 \
 
 | Users at once | Reads (tokens/s) | Writes, all users (tokens/s) | Writes, each user (tokens/s) | First token |
 |---:|---:|---:|---:|---:|
-| 1 | 15,366 | 98 | 98 | 134 ms |
-| 2 | 14,883 | 161 | 85 | 205 ms |
-| 5 | 17,561 | 292 | 68 | 432 ms |
-| 10 | 19,934 | 437 | 59 | 851 ms |
-| 32 | 21,534 | 701 | 34 | 1,959 ms |
-| 64 | 21,841 | 846 | 22 | 3,467 ms |
+| 1 | 14,798 | 132 | 132 | 139 ms |
+| 2 | 14,461 | 206 | 110 | 210 ms |
+| 5 | 18,072 | 342 | 83 | 451 ms |
+| 10 | 20,602 | 483 | 67 | 820 ms |
+| 64 | 22,969 | 892 | 23 | 3,289 ms |
 
-98 tokens per second for one user, from a model with 754 billion parameters. That's faster than you can read! With 256 users at once, the server wrote 1,784 tokens per second, but then you wait 12 seconds for your first one.
+132 tokens per second for one user, from a model with 754 billion parameters. That's faster than you can read! The numbers for 64 users come from a second run. With 256 users at once, the server wrote 1,835 tokens per second, but then you wait 12 seconds for your first one.
 
-A long text costs you only once. A chat with 24,000 tokens starts to answer after 1.1 seconds, and the next question in it after 70 milliseconds.
+A long text costs you only once. A chat with 24,000 tokens starts to answer after 0.9 seconds, and the next question in it after 56 milliseconds.
 
 ## Speculative decoding
 
@@ -300,24 +316,26 @@ But with this flag alone, vLLM didn't start:
 ValueError: No available memory for the cache blocks. …
 ```
 
-If you don't say anything else, vLLM prepares its work for 1,024 requests at once. With the guesses, that left no memory for the conversations. I don't need 1,024, and `--max-num-seqs=256` fixes it:
+If you don't say anything else, vLLM prepares its work for 1,024 requests at once. With the guesses, that left no memory for the conversations. I don't need 1,024, and `--max-num-seqs=256` fixes it. (With new flags vLLM tests its kernels again, so this start took 12 minutes.)
 
-![Where the 277 GiB of one GPU go. Without guessing: 200 for the model, 11 for prepared steps, 9 for the running step, 43 for conversations. With MTP and 1,024 users nothing is left for conversations. With MTP and 256 users 33 GiB are left, and with DFlash2 31](/img/blog/glm-5-4-on-gb300/memory.png)
+![Where the 277 GiB of one GPU go. Without guessing: 201 for the model, 10 for prepared steps, 8 for the running step, 44 for conversations. With MTP and 1,024 users nothing is left for conversations. With MTP and 256 users 32 GiB are left, and with DFlash2 31](/img/blog/glm-5-4-on-gb300/memory.png)
 
 ### DFlash2: a small extra model
 
 [DFlash2](https://huggingface.co/Inferact/GLM-5.4-DFlash2) does nothing but guess for GLM 5.4, five tokens at a time. Download it into the same folder:
 
 ```bash
-HF_HOME=/raid/models hf download Inferact/GLM-5.4-DFlash2
+HF_HOME=/raid/models hf download Inferact/GLM-5.4-DFlash2 \
+  --revision 428b793910c9be5b32fe2113d88fd7c65943a44d
 ```
 
-Then these lines go into the `args` of `glm.yaml`, instead of the one for MTP:
+Then these lines go into the `args` of `glm.yaml`, instead of the one for MTP. The version from the download is in there again:
 
 ```yaml
 - --speculative-config
 - >-
   {"method": "dflash", "model": "Inferact/GLM-5.4-DFlash2",
+  "revision": "428b793910c9be5b32fe2113d88fd7c65943a44d",
   "num_speculative_tokens": 5, "draft_tensor_parallel_size": 1,
   "attention_backend": "FLASH_ATTN", "kv_cache_dtype": "auto",
   "draft_sample_method": "probabilistic",
@@ -329,7 +347,7 @@ Then these lines go into the `args` of `glm.yaml`, instead of the one for MTP:
 You see one flag more than before. Without `--max-model-len` vLLM didn't start, and it was really close:
 
 ```text
-… (30.68 GiB KV cache is needed, … KV cache memory (30.12 GiB). …
+… (30.68 GiB KV cache is needed, … KV cache memory (29.94 GiB). …
 ```
 
 DFlash2 needs some memory for itself, and then one conversation with the full 1,048,576 tokens didn't fit any more. So I rounded the limit down to a million.
@@ -340,30 +358,30 @@ I asked five real questions, one after the other. This is what one user gets, in
 
 | Question | No guessing | MTP | DFlash2 |
 |---|---:|---:|---:|
-| Write a program in Go that reads a CSV file | 101 | 252 | 304 |
-| Write an LRU cache in Python | 101 | 229 | 298 |
-| Give me a bash one-liner | 101 | 227 | 276 |
-| What is a Kubernetes operator? | 101 | 195 | 211 |
-| What is tensor parallelism? | 101 | 185 | 202 |
-| **All five** | **101** | **215** | **250** |
+| Write a program in Go that reads a CSV file | 137 | 304 | 317 |
+| Write an LRU cache in Python | 137 | 283 | 350 |
+| Give me a bash one-liner | 137 | 268 | 305 |
+| What is a Kubernetes operator? | 137 | 242 | 245 |
+| What is tensor parallelism? | 137 | 240 | 259 |
+| **All five** | **137** | **265** | **290** |
 
-2.5 times as fast, without any new hardware!! Code is easier to guess than plain English.
+That's more than twice as fast, without any new hardware!! Code is easier to guess than plain English.
 
-You can also see it in every single step. Without guessing, a step takes 9.9 ms and brings one token. With DFlash2 it takes 14.8 ms, but on average it brings 3.7 tokens.
+You can also see it in every single step. Without guessing, a step takes 7.3 ms and brings one token. With DFlash2 it takes 12.5 ms, but on average it brings 3.6 tokens.
 
-And with many people? Everybody asks real questions, one after the other, and these are the tokens per second for all of them together:
+And with many people? I took 16 short questions, 10 of them about code or commands, and answers of up to 1,024 tokens. Everybody asks one question after the other, and these are the tokens per second for all people together:
 
 | People at once | No guessing | DFlash2 | |
 |---:|---:|---:|---:|
-| 1 | 101 | 259 | 2.6x |
-| 4 | 301 | 599 | 2.0x |
-| 16 | 726 | 1,413 | 1.9x |
-| 64 | 2,543 | 4,372 | 1.7x |
-| 128 | 3,592 | 6,686 | 1.9x |
+| 1 | 136 | 293 | 2.2x |
+| 4 | 357 | 641 | 1.8x |
+| 16 | 771 | 1,457 | 1.9x |
+| 64 | 2,550 | 3,937 | 1.5x |
+| 128 | 3,266 | 6,109 | 1.9x |
 
-Still almost twice as much. But it depends on what your users do. In llama-benchy, everybody sends 2,048 tokens in the same second, and there 256 users got 1,784 tokens per second without guessing and 1,874 with DFlash2. The GPUs are busy with reading then, and guessing doesn't help with that. So measure it with your own questions first.
+Still 1.5 to 1.9 times as much! But it depends on what your users do. In llama-benchy, everybody sends 2,048 tokens in the same second, and there 256 users got 1,835 tokens per second without guessing and 1,873 with DFlash2. The GPUs are busy with reading then, and guessing doesn't help with that. So measure it with your own questions first.
 
-It also saves power! With 64 people, the four GPUs take 3.3 kW without guessing and 3.9 kW with it. But they write so much more that a million tokens cost 0.26 kWh instead of 0.35.
+It also needs less energy per token. With 64 people, the four GPUs take 3.5 kW without guessing and 3.8 kW with it, but they write so much more that a million tokens cost 0.27 kWh instead of 0.41. That's only the four GPUs, as `nvidia-smi` shows them. The CPUs, the network cards and the cooling come on top. (I measured this in an extra run of 45 seconds, with 2,400 and 3,851 tokens per second.)
 
 ## GLM 5.4 on 8 GPUs and 2 servers
 
@@ -389,21 +407,20 @@ kubectl get nodes -L nvidia.com/gpu.clique
 ```
 
 ```text
-NAME          STATUS   ROLES    AGE   VERSION   GPU.CLIQUE
-<server-1>   Ready    <none>   45h   v1.36.8   <clique>
-<server-2>   Ready    <none>   45h   v1.36.8   <clique>
+NAME         STATUS   …   VERSION   GPU.CLIQUE
+<server-1>   Ready    …   v1.36.8   <clique>
+<server-2>   Ready    …   v1.36.8   <clique>
 …
 ```
 
 In Kubernetes, a pod only gets NVLink to another server if it asks for it. That's what NVIDIA's [DRA driver](https://github.com/kubernetes-sigs/dra-driver-nvidia-gpu) is for. If this prints a line, you have it:
 
 ```bash
-kubectl get crd computedomains.resource.nvidia.com
+kubectl get crd computedomains.resource.nvidia.com -o name
 ```
 
 ```text
-NAME                                 CREATED AT
-computedomains.resource.nvidia.com   2026-12-22T10:03:59Z
+customresourcedefinition.apiextensions.k8s.io/computedomains.resource.nvidia.com
 ```
 
 Then mark your two servers:
@@ -463,13 +480,13 @@ spec:
           resourceClaimTemplateName: glm-8gpu-nvlink
       initContainers:
         - name: keep-compiled
-          image: docker.io/vllm/vllm-openai:glm54
+          image: docker.io/vllm/vllm-openai:glm54@sha256:b1d8e0322284bd8089243807af6f028de7e0c6c6e661510cca22956f08a5060b
           command: [bash, -c, 'cp -rn /root/.cache/. /compiled/']
           volumeMounts:
             - {name: compiled, mountPath: /compiled}
       containers:
         - name: vllm
-          image: docker.io/vllm/vllm-openai:glm54
+          image: docker.io/vllm/vllm-openai:glm54@sha256:b1d8e0322284bd8089243807af6f028de7e0c6c6e661510cca22956f08a5060b
           command: [bash, -c]
           args:
             - |
@@ -486,6 +503,7 @@ spec:
               exec vllm serve zai-org/GLM-5.4 "$@" \
                 --nnodes=2 --node-rank=$rank --master-addr=$head
             - start
+            - --revision=e123c583d8cea643b7fec941d9b4b925a4ca4c2b
             - --tensor-parallel-size=8
             - --numa-bind
             - --attention-backend=FLASHINFER_MLA_SPARSE
@@ -498,6 +516,7 @@ spec:
             - --speculative-config
             - >-
               {"method": "dflash", "model": "Inferact/GLM-5.4-DFlash2",
+              "revision": "428b793910c9be5b32fe2113d88fd7c65943a44d",
               "num_speculative_tokens": 5, "draft_tensor_parallel_size": 1,
               "attention_backend": "FLASH_ATTN", "kv_cache_dtype": "auto",
               "draft_sample_method": "probabilistic",
@@ -551,10 +570,11 @@ And this is new in the file:
 
 ### Step 3: Start it
 
-If your first GLM is still running, stop it. It has the four GPUs of the first server, and we need them now:
+If your first GLM is still running, stop it. It has the four GPUs of the first server, and we need them now. The second line closes the port from before, because `port-forward` doesn't stop on its own:
 
 ```bash
 kubectl -n inference delete deployment/glm service/glm
+pkill -f "port-forward svc/glm"
 ```
 
 Then start the new one:
@@ -575,9 +595,9 @@ kubectl -n inference get pods -l app=glm-8gpu -o wide
 ```
 
 ```text
-NAME         READY   STATUS    RESTARTS   AGE   …   NODE …
-glm-8gpu-0   0/1     Running   0          22s   …   <server-1>   …
-glm-8gpu-1   1/1     Running   0          22s   …   <server-2>   …
+NAME         READY   STATUS    RESTARTS   …   NODE …
+glm-8gpu-0   0/1     Running   0          …   <server-2>   …
+glm-8gpu-1   1/1     Running   0          …   <server-1>   …
 ```
 
 One pod on each server. Now wait until the model is loaded:
@@ -591,7 +611,7 @@ Waiting for 1 pods to be ready...
 partitioned roll out complete: 2 new pods have been updated...
 ```
 
-It took 5 minutes and 50 seconds, because the compiled kernels and the results of the tests were on the disks from a start before. The very first one on 8 GPUs took 19 minutes.
+It took 6 minutes and 40 seconds, because the compiled kernels and the results of the tests were on the disks from a start before. The very first one on 8 GPUs took 19 minutes.
 
 ### Step 4: Get the endpoint and ask it something
 
@@ -600,8 +620,8 @@ kubectl -n inference get svc glm-8gpu
 ```
 
 ```text
-NAME       TYPE        …   PORT(S)    AGE
-glm-8gpu   ClusterIP   …   8000/TCP   5m54s
+NAME       TYPE        …   PORT(S)    …
+glm-8gpu   ClusterIP   …   8000/TCP   …
 ```
 
 That's your endpoint! Every pod in the cluster can use `http://glm-8gpu.inference:8000/v1`, and it speaks the OpenAI API. From your laptop, open a port to it first:
@@ -627,17 +647,17 @@ curl -s localhost:18000/v1/chat/completions \
 ```
 
 ```text
-Because splitting one model across two servers forces their GPUs to …
+Because splitting a model across GPUs forces them to exchange intermediate …
 {
   "prompt_tokens": 29,
 …
-    "reasoning_tokens": 439
+    "reasoning_tokens": 705
 …
 ```
 
-The whole sentence:
+Here is a bit more of it:
 
-> Because splitting one model across two servers forces their GPUs to constantly exchange intermediate data (activations and gradients), and NVLink's high bandwidth and low latency keep those exchanges fast enough that the GPUs spend their time computing instead of waiting on each other.
+> Because splitting a model across GPUs forces them to exchange intermediate activations and gradients many times per layer per token, and NVLink's massive bandwidth (~10× Ethernet/InfiniBand) and microsecond latency keep those constant all-reduce synchronizations from becoming the bottleneck …
 
 Almost right ;) Gradients only exist while a model is trained, so nobody sends them here.
 
@@ -645,51 +665,102 @@ If your team should use it, too, put a gateway with API keys in front of it. vLL
 
 ### Is it faster?
 
-I also ran the 8 GPUs without DFlash2, so now we can compare all four:
+I also ran the 8 GPUs without DFlash2, with the same 16 questions, so now we can compare all four:
 
-![Tokens per second for all people together. One person: 101 with 4 GPUs, 93 with 8, and with guessing 259 and 258. Sixteen people: 726 and 833, with guessing 1,413 and 2,049. One hundred and twenty-eight people: 3,592 and 5,285, with guessing 6,686 and 8,155](/img/blog/glm-5-4-on-gb300/eight.png)
+![Tokens per second for all people together. One person: 136 with 4 GPUs, 171 with 8, and with guessing 293 and 387. Sixteen people: 771 and 1,176, with guessing 1,457 and 2,008. One hundred and twenty-eight people: 3,266 and 4,333, with guessing 6,109 and 5,235](/img/blog/glm-5-4-on-gb300/eight.png)
 
 | People at once | 4 GPUs | 8 GPUs | 4 GPUs, DFlash2 | 8 GPUs, DFlash2 |
 |---:|---:|---:|---:|---:|
-| 1 | 101 | 93 | 259 | 258 |
-| 4 | 301 | 326 | 599 | 679 |
-| 16 | 726 | 833 | 1,413 | 2,049 |
-| 64 | 2,543 | 3,091 | 4,372 | 5,512 |
-| 128 | 3,592 | 5,285 | 6,686 | 8,155 |
+| 1 | 136 | 171 | 293 | 387 |
+| 4 | 357 | 523 | 641 | 934 |
+| 16 | 771 | 1,176 | 1,457 | 2,008 |
+| 64 | 2,550 | 3,345 | 3,937 | 3,842 |
+| 128 | 3,266 | 4,333 | 6,109 | 5,235 |
 
-In every line, 4 GPUs with speculative decoding beat 8 GPUs without it! So turn on the flag before you ask for more hardware.
+In every line of this table, 4 GPUs with speculative decoding beat 8 GPUs without it! But that's the result of my workload: short questions, most of them about code, and answers of up to 1,024 tokens. The GPUs mostly write there, and writing is what the guesses speed up. If your users send long documents, the GPUs mostly read, and in llama-benchy the guesses brought almost nothing for 256 users. (That was on 4 GPUs, I didn't run it on 8.) So try the flag with your own questions before you ask for more hardware.
 
-For one person, the second server brings nothing. The vLLM team [explains why](https://vllm.ai/blog/2026-12-23-glm54-day0): with few users, a step is mostly small pieces of work and the GPUs talking to each other after every layer. A second server doesn't make that shorter. (They measured 8.9 ms for a step with DFlash2 on two such servers, mine takes 14.6. If you know what I missed, please tell me!)
+For one person, the second server makes it a third faster, 387 instead of 293. Why not twice as fast? The vLLM team [explains it](https://vllm.ai/blog/2026-12-23-glm54-day0): with few users, a step is mostly small pieces of work and the GPUs talking to each other after every layer. A second server doesn't make that shorter.
 
-With many people you get 1.2 to 1.5 times as much, but for twice the GPUs. So if you only want more tokens, run one copy on each server. Two copies with 64 people each would be at 8,744 tokens per second (that's twice the 4,372 from the table, I didn't run it), and if one server dies, the other copy goes on.
+With 128 people and DFlash2, two servers are even slower than one! I didn't trust that and ran it twice, with the same result. It's the image: with the one from the day before, the same 8 GPUs wrote 8,181 tokens per second, but only 258 for one person. This model is a few days old and so is its image, so try both ways again when you get a newer one. (Do you have many users and want to try the older one? It's `vllm/vllm-openai@sha256:bde579c2994540ae6b205f1fa139b0323893f207f5499236687dd7e4652e4238`.)
 
-So why would you put 8 GPUs together at all? For the room! Every GPU only holds an eighth of the model now, and that leaves space for 4.4 million tokens of conversations instead of 1.06 million. And one conversation can have the full 1,048,576 tokens again, also with DFlash2.
+If you only want more tokens, run one copy on each server. Two copies with 64 people each would be at 7,874 tokens per second (that's twice the 3,937 from the table, I didn't run it), and if one server dies, the other copy goes on.
+
+So why would you put 8 GPUs together at all? For the fastest answer, and for the room! Every GPU only holds an eighth of the model now, and that leaves space for 4.4 million tokens of conversations instead of 1.05 million. And one conversation can have the full 1,048,576 tokens again, also with DFlash2.
 
 ## What can you do with it?
 
 GLM 5.4 takes a million tokens at once, so I gave it a whole book. I hid one sentence of my own in "War and Peace" and asked for it:
 
 ```text
-the book: 563,303 words, 12,107 paragraphs, …
+the book: 563,301 words, 12,107 paragraphs, …
 
 Q: Somebody put one sentence into this book that Tolstoy didn't write. …
 A: The inserted sentence is:
 
-**"Before he left, Prince Andrew put a blue kettle on the third tray …"**
+**"Before he left, Prince Andrew put a blue kettle on top of the GPU server."**
 
-It appears in Book Ten, Chapter X, …
-770,999 tokens to read, … first token after 59.06 s, …
+It appears in Book Ten, Chapter X, … Obviously, "GPU server" is anachronistic for 1812 …
+770,997 tokens to read, … first token after 36.07 s, …
 ```
 
-770,999 tokens in 59 seconds, and it found the sentence and even the right chapter! The next question about the book got its first token after 0.2 seconds.
+770,997 tokens in 36 seconds, and it found the sentence and even the right chapter! The next question about the book got its first token after 0.2 seconds.
+
+Then I asked for an animated picture of two servers that run one model together, as a single HTML file. GLM thought about it for 77 seconds and wrote the file in 26, and I didn't change anything in it:
+
+![The web page that GLM 5.4 wrote: two servers with four GPUs each, glowing dots that travel over NVLink between them, the 78 layers as a bar on the left, and a counter for the tokens. A click on GPU 1 opened a box on the right, it holds one eighth of every layer](/img/blog/glm-5-4-on-gb300/page-by-glm.png)
+
+The layers light up one after the other, and if you click on a GPU, it shows you which part of the model it holds. (GLM made up all the numbers in it, also the watts. The real one writes a lot more than 0.29 tokens per second :D)
 
 ## What I did not measure
 
 - The quality of the answers. [Z.AI's model card](https://huggingface.co/zai-org/GLM-5.4) has their benchmarks.
 - A real working day. My 128 people ask short questions, never take a break, and I looked at 20 seconds of it.
+- 8 GPUs with long texts. I compared 4 and 8 GPUs only with my 16 short questions.
+- The power of the whole servers. My kilowatts are only the GPUs.
+
+## Cleanup
+
+GLM keeps its GPUs until you stop it, even if nobody asks anything. This takes the 8 GPU version away, first the pods and then the `ComputeDomain` that they use:
+
+```bash
+kubectl -n inference delete statefulset glm-8gpu
+kubectl -n inference wait --for=delete pod -l app=glm-8gpu --timeout=100s
+kubectl -n inference delete svc glm-8gpu glm-8gpu-pods
+kubectl -n inference delete computedomain glm-8gpu
+kubectl label node <server-1> <server-2> glm-
+```
+
+```text
+statefulset.apps "glm-8gpu" deleted from inference namespace
+pod/glm-8gpu-0 condition met
+pod/glm-8gpu-1 condition met
+service "glm-8gpu" deleted from inference namespace
+service "glm-8gpu-pods" deleted from inference namespace
+computedomain.resource.nvidia.com "glm-8gpu" deleted from inference namespace
+…
+```
+
+If you stopped after the part with 4 GPUs, this one is enough: `kubectl -n inference delete deployment/glm service/glm`.
+
+Then close the port on your laptop and delete the namespace. The second line deletes everything in it, so leave that one out if something else runs there:
+
+```bash
+pkill -f "port-forward svc/glm"
+kubectl delete namespace inference
+```
+
+The model is still on the disks, so the next start is quick. If you don't need it any more, run this on both servers:
+
+```bash
+HF_HOME=/raid/models hf cache rm \
+  model/zai-org/GLM-5.4 model/Inferact/GLM-5.4-DFlash2
+sudo rm -rf /raid/compiled
+```
+
+`hf` shows you what it's going to delete and asks first, and after that you have 784 GB back on each server. The last line removes what vLLM compiled.
 
 ## Wrapping up
 
-One GB300 server is enough for GLM 5.4, and it's fast enough to work with. If you try it, three settings matter: an hour for the first start, 256 requests at once instead of 1,024, and with DFlash2 a million tokens instead of 1,048,576. And do turn on speculative decoding, it brought me more than a second server!
+One GB300 server is enough for GLM 5.4, and it's fast enough to work with. If you try it, three settings matter: an hour for the first start, 256 requests at once instead of 1,024, and with DFlash2 a million tokens instead of 1,048,576. And do try speculative decoding, with my questions it brought more than a second server!
 
 If you run GLM 5.4 on something smaller, send me your numbers on X [@SaiyamPathak](https://x.com/SaiyamPathak), I'd love to compare!
