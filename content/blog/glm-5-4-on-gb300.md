@@ -213,7 +213,7 @@ spec:
 
 Do you want the newest versions instead? Then leave out `--revision` in the download and in the file, and in the image everything from the `@` on.
 
-Put in the name of your server, create the namespace with `kubectl create namespace inference`, and start it:
+Put in the name of your server. Then `kubectl create namespace inference` creates the namespace, and this starts it:
 
 ```bash
 kubectl apply -f glm.yaml
@@ -224,7 +224,7 @@ deployment.apps/glm created
 service/glm created
 ```
 
-The very first start takes 22 minutes, because vLLM compiles its kernels for this GPU and tests which of them are the fastest. On its own, it would give up after 10 minutes (`engine input registration timed out after 600s`), so the file gives it an hour. What it finds out stays in `/raid/compiled`, and every start after it is much faster:
+The very first start takes 22 minutes, because vLLM compiles its kernels for this GPU and tests which of them are the fastest. On its own, it would stop with `engine input registration timed out after 600s` after 10 minutes, so the file gives it an hour. What it finds out stays in `/raid/compiled`, and every start after it is much faster:
 
 ![Minutes until GLM 5.4 answers. The very first start takes 21:55: 1:08 to start vLLM, 1:37 to read the model, 5:49 to compile, 8:21 to test which kernels are the fastest and 5:00 to prepare the steps. Every start after it with the same flags takes 5:31](/img/blog/glm-5-4-on-gb300/start.png)
 
@@ -624,7 +624,7 @@ NAME       TYPE        …   PORT(S)    …
 glm-8gpu   ClusterIP   …   8000/TCP   …
 ```
 
-That's your endpoint! Every pod in the cluster can use `http://glm-8gpu.inference:8000/v1`, and it speaks the OpenAI API. From your laptop, open a port to it first:
+That's your endpoint! Every pod in the cluster finds it at `http://glm-8gpu.inference:8000/v1` and can talk to it with the OpenAI API. From your laptop, open a port to it first:
 
 ```bash
 kubectl -n inference port-forward svc/glm-8gpu 18000:8000 >/dev/null 2>&1 &
@@ -681,7 +681,11 @@ In every line of this table, 4 GPUs with speculative decoding beat 8 GPUs withou
 
 For one person, the second server makes it a third faster, 387 instead of 293. Why not twice as fast? The vLLM team [explains it](https://vllm.ai/blog/2026-12-23-glm54-day0): with few users, a step is mostly small pieces of work and the GPUs talking to each other after every layer. A second server doesn't make that shorter.
 
-With 128 people and DFlash2, two servers are even slower than one! I didn't trust that and ran it twice, with the same result. It's the image: with the one from the day before, the same 8 GPUs wrote 8,181 tokens per second, but only 258 for one person. This model is a few days old and so is its image, so try both ways again when you get a newer one. (Do you have many users and want to try the older one? It's `vllm/vllm-openai@sha256:bde579c2994540ae6b205f1fa139b0323893f207f5499236687dd7e4652e4238`.)
+With 128 people and DFlash2, two servers are even slower than one! I didn't trust that and ran it twice, with the same result. It's the image: with the one from the day before, the same 8 GPUs wrote 8,181 tokens per second, but only 258 for one person. This model is a few days old and so is its image, so try both ways again when you get a newer one. And if you have many users, try the older one, too. This is what goes into both `image` lines of the file then:
+
+```yaml
+image: docker.io/vllm/vllm-openai@sha256:bde579c2994540ae6b205f1fa139b0323893f207f5499236687dd7e4652e4238
+```
 
 If you only want more tokens, run one copy on each server. Two copies with 64 people each would be at 7,874 tokens per second (that's twice the 3,937 from the table, I didn't run it), and if one server dies, the other copy goes on.
 
@@ -740,7 +744,11 @@ computedomain.resource.nvidia.com "glm-8gpu" deleted from inference namespace
 …
 ```
 
-If you stopped after the part with 4 GPUs, this one is enough: `kubectl -n inference delete deployment/glm service/glm`.
+If you stopped after the part with 4 GPUs, this is enough:
+
+```bash
+kubectl -n inference delete deployment/glm service/glm
+```
 
 Then close the port on your laptop and delete the namespace. The second line deletes everything in it, so leave that one out if something else runs there:
 
