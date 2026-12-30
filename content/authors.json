@@ -642,5 +642,13 @@
       "github": "https://github.com/ekam-walia"
     },
     "postCount": 1
+  },
+  "appmo": {
+    "handle": "appmo",
+    "name": "The Appmo team",
+    "bio": "We work on Appmo, an AI app with an OpenAI-compatible API for developers.",
+    "socials": {
+      "website": "https://appmo.com/developers"
+    }
   }
 }
