@@ -642,5 +642,13 @@
       "github": "https://github.com/ekam-walia"
     },
     "postCount": 1
+  },
+  "zuch-huang": {
+    "handle": "zuch-huang",
+    "name": "Zuch Huang",
+    "bio": "Zuch works on Cloudbrowser and writes about Chrome automation and browser infrastructure.",
+    "socials": {
+      "github": "https://github.com/laotoutou"
+    }
   }
 }
