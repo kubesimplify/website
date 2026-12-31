@@ -67,6 +67,7 @@
 /blog/day-5-docker-compose-how-docker-actually-gets-used                               /day-5-docker-compose-how-docker-actually-gets-used  301!
 /blog/day-5-local-llm-inference-engines-wrappers-and-what-to-pick                      /day-5-local-llm-inference-engines-wrappers-and-what-to-pick  301!
 /blog/day-6-run-an-llm-on-your-laptop-with-docker                                      /day-6-run-an-llm-on-your-laptop-with-docker  301!
+/blog/day-6-which-local-llm-should-you-run-models-that-fit-your-hardware               /day-6-which-local-llm-should-you-run-models-that-fit-your-hardware  301!
 /blog/day-7-ship-it-and-what-comes-next                                                /day-7-ship-it-and-what-comes-next  301!
 /blog/deploy-a-maven-project-on-a-tomcat-server-using-jenkins-and-aws                  /deploy-a-maven-project-on-a-tomcat-server-using-jenkins-and-aws  301!
 /blog/deploy-a-simple-server-using-aws-terraform                                       /deploy-a-simple-server-using-aws-terraform  301!
@@ -303,6 +304,7 @@
 /day-5-docker-compose-how-docker-actually-gets-used                               /blog/day-5-docker-compose-how-docker-actually-gets-used  200!
 /day-5-local-llm-inference-engines-wrappers-and-what-to-pick                      /blog/day-5-local-llm-inference-engines-wrappers-and-what-to-pick  200!
 /day-6-run-an-llm-on-your-laptop-with-docker                                      /blog/day-6-run-an-llm-on-your-laptop-with-docker  200!
+/day-6-which-local-llm-should-you-run-models-that-fit-your-hardware               /blog/day-6-which-local-llm-should-you-run-models-that-fit-your-hardware  200!
 /day-7-ship-it-and-what-comes-next                                                /blog/day-7-ship-it-and-what-comes-next  200!
 /deploy-a-maven-project-on-a-tomcat-server-using-jenkins-and-aws                  /blog/deploy-a-maven-project-on-a-tomcat-server-using-jenkins-and-aws  200!
 /deploy-a-simple-server-using-aws-terraform                                       /blog/deploy-a-simple-server-using-aws-terraform  200!

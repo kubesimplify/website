@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 650" role="img" aria-labelledby="title desc">
+<title id="title">Two ways your model fits</title><desc id="desc">DGX Spark has 128 GB shared by CPU and GPU. RTX PRO 6000 Blackwell Server Edition has 96 GB dedicated GPU memory separate from host RAM. Account for weights, context cache, runtime buffers, and spare room before loading.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#132f28}.heading{font-size:34px;font-weight:800}.label{font-size:28px;font-weight:750}.detail{font-size:24px;fill:#29483e}.note{font-size:23px;fill:#29483e}.small{font-size:21px;fill:#29483e}</style>
+<rect x="0" y="0" width="720" height="650" rx="28" fill="#f2f8f4"/>
+<text class="heading" x="32" y="53">Which memory pool are you filling?</text>
+<rect x="30" y="76" width="660" height="172" rx="20" fill="#fff" stroke="#537f6a" stroke-width="2"/>
+<text class="label" x="52" y="116">DGX Spark</text>
+<rect x="52" y="135" width="616" height="87" rx="13" fill="#d4efe0"/>
+<text class="label" x="70" y="170">128 GB shared memory</text><text class="detail" x="70" y="203">CPU, GPU, OS and apps share it.</text>
+<rect x="30" y="263" width="660" height="198" rx="20" fill="#fff" stroke="#537f6a" stroke-width="2"/>
+<text class="detail" style="font-weight:750" x="52" y="305">RTX PRO 6000 Blackwell Server Edition</text>
+<rect x="52" y="328" width="366" height="97" rx="13" fill="#dbeafb"/><rect x="432" y="328" width="236" height="97" rx="13" fill="#eaeef0"/>
+<text class="label" x="70" y="367">96 GB GPU VRAM</text><text class="small" x="70" y="399">Dedicated to the GPU</text>
+<text class="label" x="450" y="367">Host RAM</text><text class="small" x="450" y="399">Separate pool</text>
+<text class="note" x="52" y="448">Boxes show layout, not relative capacity.</text>
+<rect x="30" y="480" width="660" height="141" rx="20" fill="#153e32"/>
+<text x="52" y="523" font-size="28" font-weight="800" style="fill:#fff">Budget for more than the download</text>
+<text x="52" y="566" font-size="27" style="fill:#e1f4e9">Weights + cache + runtime buffers</text>
+<text x="52" y="600" font-size="27" style="fill:#e1f4e9">+ room for the rest of your workload</text>
+</svg>

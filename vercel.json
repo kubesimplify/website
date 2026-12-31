@@ -317,6 +317,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/day-6-which-local-llm-should-you-run-models-that-fit-your-hardware",
+      "destination": "https://blog.kubesimplify.com/day-6-which-local-llm-should-you-run-models-that-fit-your-hardware",
+      "permanent": true
+    },
+    {
       "source": "/blog/day-7-ship-it-and-what-comes-next",
       "destination": "https://blog.kubesimplify.com/day-7-ship-it-and-what-comes-next",
       "permanent": true
@@ -1647,6 +1652,17 @@
     {
       "source": "/day-6-run-an-llm-on-your-laptop-with-docker",
       "destination": "https://blog.kubesimplify.com/day-6-run-an-llm-on-your-laptop-with-docker",
+      "permanent": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "kubesimplify.com"
+        }
+      ]
+    },
+    {
+      "source": "/day-6-which-local-llm-should-you-run-models-that-fit-your-hardware",
+      "destination": "https://blog.kubesimplify.com/day-6-which-local-llm-should-you-run-models-that-fit-your-hardware",
       "permanent": true,
       "has": [
         {
